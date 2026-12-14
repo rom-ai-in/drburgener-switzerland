@@ -10,14 +10,14 @@ import { StoreToolbar } from "@modules/store/components/store-refinements/toolba
 import StoreSearchBox from "@modules/store/components/store-search-box"
 import { Reveal } from "@modules/common/components/reveal"
 
-const PRODUCT_LIMIT = 12
+const PRODUCT_LIMIT = 24
 
 /**
  * Page boutique — stratégie « plein écran » à la Louis Vuitton :
  * - la grille produits occupe TOUTE la largeur (plus de sidebar desktop) ;
  * - les filtres vivent dans un drawer droit qui s'ouvre sur la moitié de
- *   la page (voir StoreToolbar → FiltersDrawer, pattern headlessui Dialog
- *   inline comme le drawer panier) ;
+ *   la page (voir StoreToolbar → FiltersDrawer, panneau toujours monté
+ *   avec slide CSS + inert — les sélections survivent à la fermeture) ;
  * - le tri reste visible dans la toolbar (desktop) et dans le drawer (mobile).
  */
 const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
