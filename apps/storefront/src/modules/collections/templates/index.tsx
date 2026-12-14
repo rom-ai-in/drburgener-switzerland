@@ -1,6 +1,3 @@
-import { Suspense } from "react"
-
-import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import SortSelect from "@modules/store/components/sort-select"
 import { getServerT } from "@lib/i18n/server"
@@ -50,21 +47,13 @@ export default async function CollectionTemplate({
         <SortSelect current={sortBy} />
       </div>
 
-      <Suspense
-        fallback={
-          <SkeletonProductGrid
-            numberOfProducts={collection.products?.length ?? 12}
-          />
-        }
-      >
-        <PaginatedProducts
-          sortBy={sortBy}
-          page={pageNumber}
-          collectionId={collection.id}
-          countryCode={countryCode}
-          optionValueIds={optionValueIds}
-        />
-      </Suspense>
+      <PaginatedProducts
+        sortBy={sortBy}
+        page={pageNumber}
+        collectionId={collection.id}
+        countryCode={countryCode}
+        optionValueIds={optionValueIds}
+      />
     </div>
   )
 }

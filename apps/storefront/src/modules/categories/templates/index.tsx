@@ -1,9 +1,7 @@
 import { catName } from "@lib/i18n/core"
 import { getServerT } from "@lib/i18n/server"
 import { notFound } from "next/navigation"
-import { Suspense } from "react"
 
-import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import SortSelect from "@modules/store/components/sort-select"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -111,21 +109,13 @@ export default async function CategoryTemplate({
         <SortSelect current={sort} />
       </div>
 
-      <Suspense
-        fallback={
-          <SkeletonProductGrid
-            numberOfProducts={category.products?.length ?? 12}
-          />
-        }
-      >
-        <PaginatedProducts
-          sortBy={sort}
-          page={pageNumber}
-          categoryId={category.id}
-          countryCode={countryCode}
-          optionValueIds={optionValueIds}
-        />
-      </Suspense>
+      <PaginatedProducts
+        sortBy={sort}
+        page={pageNumber}
+        categoryId={category.id}
+        countryCode={countryCode}
+        optionValueIds={optionValueIds}
+      />
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 import { useT } from "@lib/i18n"
 import { clx } from "@modules/common/components/ui"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 /**
  * Pagination serveur (catégories / collections) — modèle Louis Vuitton :
@@ -23,10 +23,11 @@ export function Pagination({
   const t = useT()
   const router = useRouter()
   const pathname = usePathname()
-  const searchParams = useSearchParams()
 
   const handlePageChange = (newPage: number) => {
-    const params = new URLSearchParams(searchParams)
+    // window.location.search au moment du clic — aucun hook de lecture
+    // d'URL côté SSR (risque d'hydratation), comportement identique.
+    const params = new URLSearchParams(window.location.search)
     params.set("page", newPage.toString())
     router.push(`${pathname}?${params.toString()}`)
   }
