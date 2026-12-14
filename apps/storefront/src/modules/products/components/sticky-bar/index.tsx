@@ -56,7 +56,7 @@ export default function StickyBar({
             <img
               src={product.thumbnail}
               alt={product.title}
-              className="h-14 w-14 object-cover"
+              className="h-14 w-14 object-contain bg-ivory-deep/40"
               loading="lazy"
               decoding="async"
             />

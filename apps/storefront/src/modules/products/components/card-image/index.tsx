@@ -35,7 +35,7 @@ export default function CardImage({ src, alt }: { src: string; alt: string }) {
       decoding="async"
       draggable={false}
       onError={() => setFailed(true)}
-      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[900ms] ease-luxury group-hover:scale-[1.05]"
+      className="absolute inset-0 h-full w-full object-contain object-center transition-transform duration-[900ms] ease-luxury group-hover:scale-[1.03]"
     />
   )
 }

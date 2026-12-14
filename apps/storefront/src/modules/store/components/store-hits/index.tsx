@@ -91,7 +91,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
             hit.handle ? (
               <li key={hit.objectID} className="group" data-testid="product-wrapper">
                 {/* Image — 4/5, zoom ease-luxury, voile + barre d'ajout rapide */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep/50">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-deep/40">
                   <LocalizedClientLink
                     href={`/products/${hit.handle}`}
                     className="block h-full w-full"

@@ -24,7 +24,7 @@ export default async function ProductPreview({
       data-testid="product-wrapper"
     >
       {/* Image — language carte commune : 4/5, zoom 900 ms ease-luxury, voile */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep/50">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-deep/40">
         {image ? (
           <CardImage src={image} alt={product.title || ""} />
         ) : (
