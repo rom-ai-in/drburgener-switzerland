@@ -10,6 +10,7 @@ import { getServerT } from "@lib/i18n/server"
 import { toJsonLd } from "@lib/util/product-structured-data"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@lib/util/site"
 import { buildRegionsReturnPolicies } from "@lib/util/store-policies"
+import { Reveal, RevealGroup } from "@modules/common/components/reveal"
 
 export const dynamic = "force-dynamic"
 
@@ -144,7 +145,7 @@ export default async function Home(props: {
       {/* ── Manifesto ── */}
       <section className="bg-ivory py-20 small:py-32">
         <div className="content-container">
-          <div className="mx-auto max-w-3xl text-center">
+          <Reveal className="mx-auto max-w-3xl text-center">
             <p className="mb-7 flex items-center justify-center gap-3 text-[0.62rem] font-medium uppercase tracking-[0.34em] text-gold-deep">
               <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
               {t("home.manifesto.eyebrow")}
@@ -157,22 +158,22 @@ export default async function Home(props: {
             <p className="mx-auto mt-9 max-w-xl text-[0.85rem] leading-relaxed text-ink-soft">
               {t("home.manifesto.copy")}
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ── Explore the maison ── */}
       <section className="bg-ivory-deep py-16 small:py-24">
         <div className="content-container">
-          <div className="mb-11 text-center">
+          <Reveal className="mb-11 text-center">
             <p className="mb-3 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-deep">
               {t("home.destinations.eyebrow")}
             </p>
             <h2 className="font-display text-3xl font-light text-ink small:text-[2.75rem]">
               {t("home.destinations.title")}
             </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-5 small:grid-cols-3">
+          </Reveal>
+          <RevealGroup className="grid grid-cols-1 gap-5 small:grid-cols-3">
             {DESTINATIONS.map((d) => (
               <LocalizedClientLink
                 key={d.href}
@@ -209,14 +210,14 @@ export default async function Home(props: {
                 </div>
               </LocalizedClientLink>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* ── The Collection ── */}
       <section className="bg-ivory py-16 small:py-24">
         <div className="content-container">
-          <div className="mb-10 flex items-end justify-between gap-6">
+          <Reveal className="mb-10 flex items-end justify-between gap-6">
             <div>
               <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold-deep">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
@@ -232,29 +233,32 @@ export default async function Home(props: {
             >
               {t("common.viewAll")}
             </LocalizedClientLink>
-          </div>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-14 small:grid-cols-3 lg:grid-cols-4">
+          </Reveal>
+          <RevealGroup
+            as="ul"
+            className="grid grid-cols-2 gap-x-6 gap-y-14 small:grid-cols-3 lg:grid-cols-4"
+          >
             {products.map((product) => (
               <li key={product.id}>
                 <ProductPreview product={product} region={region} />
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </div>
       </section>
 
       {/* ── The Campaign — triptyque lifestyle ── */}
       <section className="bg-ivory-deep py-16 small:py-24" data-testid="campaign-section">
         <div className="content-container">
-          <div className="mb-11 text-center">
+          <Reveal className="mb-11 text-center">
             <p className="mb-3 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-deep">
               {t("home.campaign.eyebrow")}
             </p>
             <h2 className="font-display text-3xl font-light text-ink small:text-[2.75rem]">
               {t("home.campaign.title")}
             </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-6 small:grid-cols-3">
+          </Reveal>
+          <RevealGroup className="grid grid-cols-1 gap-6 small:grid-cols-3">
             {CAMPAIGN.map((c) => (
               <figure key={c.img} className="group">
                 <div className="relative aspect-[3/4] w-full overflow-hidden">
@@ -277,14 +281,14 @@ export default async function Home(props: {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* ── The Savoir-faire ── */}
       <section className="bg-ivory py-16 small:py-24" data-testid="savoir-faire-section">
         <div className="content-container">
-          <div className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
+          <RevealGroup className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
             <div className="relative aspect-[4/3] w-full overflow-hidden small:aspect-[4/5]">
               <Image
                 src={CRAFT_IMG}
@@ -313,14 +317,14 @@ export default async function Home(props: {
                 {t("home.craft.cta")}
               </LocalizedClientLink>
             </div>
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* ── The Burgener Clinic ── */}
       <section className="bg-noir py-20 text-white small:py-28">
         <div className="content-container">
-          <div className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
+          <RevealGroup className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <Image
                 src={MAISON_IMG}
@@ -349,7 +353,7 @@ export default async function Home(props: {
                 {t("home.clinic.cta")}
               </LocalizedClientLink>
             </div>
-          </div>
+          </RevealGroup>
         </div>
       </section>
     </>

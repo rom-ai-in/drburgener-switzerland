@@ -36,6 +36,13 @@ export default async function RootLayout(props: {
             __html: `(function(){try{var m=document.cookie.match(/(?:^|; )_medusa_locale=([^;]+)/);var l=m?decodeURIComponent(m[1]):'en-US';var e=document.documentElement;e.lang=l;e.dir=(l.toLowerCase().indexOf('ar')===0)?'rtl':'ltr';}catch(x){}})();`,
           }}
         />
+        {/* Sans JS (ou IO indisponible) : le système de scroll-reveal ne doit
+            jamais masquer le contenu — override de sécurité. */}
+        <noscript>
+          <style>
+            {`[data-reveal], .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }`}
+          </style>
+        </noscript>
       </head>
       <body className="bg-ivory text-ink font-sans antialiased">
         <I18nProvider locale={locale}>

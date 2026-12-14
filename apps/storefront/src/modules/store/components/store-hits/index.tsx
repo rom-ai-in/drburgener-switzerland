@@ -11,6 +11,7 @@ import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-g
 import CardImage from "@modules/products/components/card-image"
 import QuickAdd from "@modules/store/components/quick-add"
 import SearchPagination from "./pagination"
+import { RevealGroup } from "@modules/common/components/reveal"
 import HitPrice, { HitPricing } from "./price"
 
 type ProductHit = Hit<
@@ -83,7 +84,8 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
           </p>
         </div>
       ) : (
-        <ul
+        <RevealGroup
+          as="ul"
           className="grid w-full grid-cols-2 items-start gap-x-3 gap-y-12 small:grid-cols-3 small:gap-x-4 small:gap-y-16"
           data-testid="products-list"
         >
@@ -136,7 +138,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
               </li>
             ) : null
           )}
-        </ul>
+        </RevealGroup>
       )}
       <SearchPagination />
     </>

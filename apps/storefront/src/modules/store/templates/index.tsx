@@ -8,6 +8,7 @@ import { useT } from "@lib/i18n"
 import StoreHits from "@modules/store/components/store-hits"
 import { StoreToolbar } from "@modules/store/components/store-refinements/toolbar"
 import StoreSearchBox from "@modules/store/components/store-search-box"
+import { Reveal } from "@modules/common/components/reveal"
 
 const PRODUCT_LIMIT = 12
 
@@ -26,7 +27,7 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
     <div className="bg-ivory-paper" data-testid="category-container">
       {/* ── En-tête éditorial ── */}
       <section className="border-b border-hairline bg-ivory-deep/40">
-        <div className="content-container flex flex-col items-center px-6 py-14 text-center small:py-20">
+        <Reveal className="content-container flex flex-col items-center px-6 py-14 text-center small:py-20">
           <p className="text-[0.58rem] font-semibold uppercase tracking-[0.34em] text-gold-deep">
             {t("store.eyebrow")}
           </p>
@@ -40,7 +41,7 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
             {t("store.copy")}
           </p>
           <span aria-hidden className="mt-9 h-px w-16 bg-gold-soft" />
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Grille plein écran + toolbar (possède le drawer de filtres) ── */}

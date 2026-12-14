@@ -1,4 +1,5 @@
 import { getServerT } from "@lib/i18n/server"
+import { Reveal, RevealGroup } from "@modules/common/components/reveal"
 
 // Le rituel de la maison — quatre gestes, icônes thin-stroke or,
 // numérotation serifgold, sépareurs hairline. Façon editoriale Louis Vuitton.
@@ -66,7 +67,7 @@ export default async function ProductRitual() {
     >
       <div className="content-container py-16 small:py-24">
         {/* En-tête éditorial */}
-        <div className="flex flex-col gap-y-5 small:flex-row small:items-end small:justify-between small:gap-x-16">
+        <Reveal className="flex flex-col gap-y-5 small:flex-row small:items-end small:justify-between small:gap-x-16">
           <div>
             <p className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
               {t("nav.side.maison")} · Savoir-faire
@@ -84,12 +85,15 @@ export default async function ProductRitual() {
           >
             {t("pdp.ritual.copy")}
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 h-px w-full bg-hairline" aria-hidden="true" />
 
         {/* Quatre gestes — numéros serif or + icônes + séparateurs hairline */}
-        <ol className="grid grid-cols-1 gap-y-12 small:grid-cols-2 medium:grid-cols-4 medium:gap-y-0">
+        <RevealGroup
+          as="ol"
+          className="grid grid-cols-1 gap-y-12 small:grid-cols-2 medium:grid-cols-4 medium:gap-y-0"
+        >
           {STEPS.map((step, i) => (
             <li
               key={step.n}
@@ -119,7 +123,7 @@ export default async function ProductRitual() {
               </p>
             </li>
           ))}
-        </ol>
+        </RevealGroup>
       </div>
     </section>
   )

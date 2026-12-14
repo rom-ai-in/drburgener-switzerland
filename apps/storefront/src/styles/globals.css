@@ -110,3 +110,50 @@
     @apply text-[32px] leading-[44px] font-semibold;
   }
 }
+
+/* ── Scroll-reveal (standard luxe : IO one-shot, opacity/transform only) ──
+   .reveal-stagger = conteneur RevealGroup : les enfants DIRECTS montent de
+   24 px en fade, cascade de 70 ms plafonnée à 420 ms (vague, pas métronome).
+   .is-revealed pose la classe quand le conteneur entre dans le viewport
+   (rootMargin -10 %, une seule fois). Reduced-motion + no-JS : contenu
+   visible immédiatement (override <noscript> dans le layout racine). */
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-stagger.is-revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger > *:nth-child(2) {
+  transition-delay: 70ms;
+}
+.reveal-stagger > *:nth-child(3) {
+  transition-delay: 140ms;
+}
+.reveal-stagger > *:nth-child(4) {
+  transition-delay: 210ms;
+}
+.reveal-stagger > *:nth-child(5) {
+  transition-delay: 280ms;
+}
+.reveal-stagger > *:nth-child(6) {
+  transition-delay: 350ms;
+}
+.reveal-stagger > *:nth-child(n + 7) {
+  transition-delay: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
