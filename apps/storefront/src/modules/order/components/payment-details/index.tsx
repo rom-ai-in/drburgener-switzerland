@@ -2,7 +2,7 @@
 
 import { Container, Heading, Text } from "@modules/common/components/ui"
 
-import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isManual, isStripeLike } from "@lib/constants"
 import Divider from "@modules/common/components/divider"
 import { convertToLocale } from "@lib/util/money"
 import { useT } from "@lib/i18n"
@@ -35,7 +35,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                 className="text-sm text-ink-soft"
                 data-testid="payment-method"
               >
-                {getPaymentInfo(payment.provider_id)?.title ||
+                {isManual(payment.provider_id) ? t("checkout.paymentManual") : getPaymentInfo(payment.provider_id)?.title ||
                   payment.provider_id}
               </Text>
             </div>

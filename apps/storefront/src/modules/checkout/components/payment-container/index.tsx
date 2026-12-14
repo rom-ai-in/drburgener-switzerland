@@ -5,6 +5,7 @@ import React, { useContext } from "react"
 import Radio from "@modules/common/components/radio"
 
 import { getPaymentInfo, isManual } from "@lib/constants"
+import { useT } from "@lib/i18n"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import SkeletonCardDetails from "@modules/skeletons/components/skeleton-card-details"
 import { PaymentElement } from "@stripe/react-stripe-js"
@@ -25,6 +26,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
   children,
 }) => {
   const isDevelopment = process.env.NODE_ENV === "development"
+  const t = useT()
   const paymentInfo = getPaymentInfo(paymentProviderId)
 
   return (
@@ -44,7 +46,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
         <div className="flex items-center gap-x-4">
           <Radio checked={selectedPaymentOptionId === paymentProviderId} />
           <Text className="text-[0.95rem]">
-            {paymentInfo?.title || paymentProviderId}
+            {isManual(paymentProviderId) ? t("checkout.paymentManual") : (paymentInfo?.title || paymentProviderId)}
           </Text>
           {isManual(paymentProviderId) && isDevelopment && (
             <PaymentTest className="hidden small:block" />

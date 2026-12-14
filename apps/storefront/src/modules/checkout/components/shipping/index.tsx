@@ -392,7 +392,7 @@ const Shipping: React.FC<ShippingProps> = ({
             {cart && (cart.shipping_methods?.length ?? 0) > 0 && (
               <div className="flex flex-col w-1/3">
                 <Text className="text-[0.95rem] font-medium text-ink mb-1">
-                  Method
+                  {t("checkout.shippingMethod")}
                 </Text>
                 <Text className="text-sm text-ink-soft">
                   {cart.shipping_methods!.at(-1)!.name}{" "}

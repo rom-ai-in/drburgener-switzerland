@@ -1,6 +1,6 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isManual, isStripeLike } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -217,7 +217,7 @@ const Payment = ({
                   className="text-sm text-ink-soft"
                   data-testid="payment-method-summary"
                 >
-                  {getPaymentInfo(activeSession?.provider_id)?.title ||
+                  {isManual(activeSession?.provider_id) ? t("checkout.paymentManual") : getPaymentInfo(activeSession?.provider_id)?.title ||
                     activeSession?.provider_id}
                 </Text>
               </div>

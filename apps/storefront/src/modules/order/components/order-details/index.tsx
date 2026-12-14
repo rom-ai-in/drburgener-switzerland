@@ -2,7 +2,7 @@
 
 import { HttpTypes } from "@medusajs/types"
 import { Text } from "@modules/common/components/ui"
-import { useT } from "@lib/i18n"
+import { useLocale, useT } from "@lib/i18n"
 
 type OrderDetailsProps = {
   order: HttpTypes.StoreOrder
@@ -11,6 +11,7 @@ type OrderDetailsProps = {
 
 const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
   const t = useT()
+  const locale = useLocale()
   const formatStatus = (str: string) => {
     const formatted = str.split("_").join(" ")
 
@@ -25,7 +26,7 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
       <Text className="mt-2 text-[0.9rem] text-ink-soft">
         {t("order.orderDate")}{" "}
         <span data-testid="order-date">
-          {new Date(order.created_at).toDateString()}
+          {new Date(order.created_at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
         </span>
       </Text>
       <Text className="mt-2 text-[0.9rem] text-gold-deep">

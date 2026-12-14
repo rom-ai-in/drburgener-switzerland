@@ -10,6 +10,7 @@ import type {
   SubmitActions,
 } from "@adyen/adyen-web"
 import { isAdyen } from "@lib/constants"
+import { useT } from "@lib/i18n"
 import { AdyenPaymentResult, submitAdyenPayment } from "@lib/data/adyen"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
@@ -34,6 +35,7 @@ const AdyenPaymentButton = ({
   notReady,
   "data-testid": dataTestId,
 }: AdyenPaymentButtonProps) => {
+  const t = useT()
   const containerRef = useRef<HTMLDivElement>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const { countryCode } = useParams()
@@ -144,7 +146,7 @@ const AdyenPaymentButton = ({
   if (notReady) {
     return (
       <Button disabled size="large" data-testid={dataTestId}>
-        Place order
+        {t("checkout.placeOrder")}
       </Button>
     )
   }
