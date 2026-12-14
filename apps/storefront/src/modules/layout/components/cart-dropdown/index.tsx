@@ -121,7 +121,7 @@ const CartDropdown = ({
               leaveTo="translate-x-full"
             >
               <DialogPanel
-                className="flex h-full w-screen max-w-[440px] flex-col bg-ivory-paper text-ink shadow-[-40px_0_90px_-40px_rgba(20,17,12,0.45)]"
+                className="flex h-full w-screen max-w-[440px] flex-col bg-ivory-paper text-ink shadow-[-20px_0_50px_-25px_rgba(20,17,12,0.12)]"
                 data-testid="nav-cart-dropdown"
               >
                 {/* en-tête */}

@@ -211,6 +211,12 @@ const es: Record<string, string> = {
   "cart.shipping": "Envío",
   "cart.vatIncluded": "IVA incluido",
   "cart.total": "Total",
+  "cart.nudge.unlocked": "Envío de regalo desbloqueado",
+  "cart.nudge.unlock": "Desbloquea el envío de regalo",
+  "cart.nudge.remaining": "Solo {amount} para conseguirlo",
+  "cart.nudge.viewCart": "Ver carrito",
+  "cart.nudge.viewProducts": "Descubra la colección",
+  "cart.nudge.close": "Cerrar",
   "cart.checkout": "Ir a pagar",
   "cart.freeNote": "Envío gratuito desde CHF 1 000 · Muestras exclusivas con cada pedido",
 

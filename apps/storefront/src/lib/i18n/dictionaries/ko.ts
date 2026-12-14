@@ -211,6 +211,12 @@ const ko: Record<string, string> = {
   "cart.shipping": "배송",
   "cart.vatIncluded": "부가세 포함",
   "cart.total": "합계",
+  "cart.nudge.unlocked": "무료 배송이 해제되었습니다",
+  "cart.nudge.unlock": "무료 배송 잠금 해제",
+  "cart.nudge.remaining": "{amount} 남았습니다",
+  "cart.nudge.viewCart": "장바구니 보기",
+  "cart.nudge.viewProducts": "컬렉션 보기",
+  "cart.nudge.close": "닫기",
   "cart.checkout": "결제하기",
   "cart.freeNote": "CHF 1,000 이상 무료 배송 · 모든 주문에 전용 샘플 증정",
 

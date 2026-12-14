@@ -211,6 +211,12 @@ const it: Record<string, string> = {
   "cart.shipping": "Spedizione",
   "cart.vatIncluded": "IVA inclusa",
   "cart.total": "Totale",
+  "cart.nudge.unlocked": "Consegna omaggio sbloccata",
+  "cart.nudge.unlock": "Sblocca la consegna omaggio",
+  "cart.nudge.remaining": "Mancano solo {amount}",
+  "cart.nudge.viewCart": "Vedi carrello",
+  "cart.nudge.viewProducts": "Scopri la collezione",
+  "cart.nudge.close": "Chiudi",
   "cart.checkout": "Vai alla cassa",
   "cart.freeNote": "Consegna gratuita sopra CHF 1 000 · Campioni esclusivi con ogni ordine",
 

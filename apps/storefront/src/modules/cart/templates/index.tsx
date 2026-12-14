@@ -32,8 +32,8 @@ const CartTemplate = async ({
                 {t("cart.itemsIn", { count: itemCount })}
               </p>
             </div>
-            <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
-              <div className="flex flex-col bg-ivory-paper py-6 gap-y-6">
+            <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-16">
+              <div className="flex flex-col py-6 gap-y-6">
                 {!customer && (
                   <>
                     <SignInPrompt />
@@ -46,7 +46,7 @@ const CartTemplate = async ({
                 <div className="flex flex-col gap-y-8 sticky top-12">
                   {cart && cart.region && (
                     <>
-                      <div className="bg-ivory-paper py-6">
+                      <div className="py-6">
                         <Summary cart={cart} />
                       </div>
                     </>

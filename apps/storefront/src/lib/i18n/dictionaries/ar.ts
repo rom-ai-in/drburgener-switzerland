@@ -211,6 +211,12 @@ const ar: Record<string, string> = {
   "cart.shipping": "الشحن",
   "cart.vatIncluded": "ضريبة القيمة المضافة مضمّنة",
   "cart.total": "المجموع",
+  "cart.nudge.unlocked": "تم فتح الشحن المجاني",
+  "cart.nudge.unlock": "افتح الشحن المجاني",
+  "cart.nudge.remaining": "يتبقى {amount} فقط",
+  "cart.nudge.viewCart": "عرض السلة",
+  "cart.nudge.viewProducts": "اكتشف المجموعة",
+  "cart.nudge.close": "إغلاق",
   "cart.checkout": "إتمام الشراء",
   "cart.freeNote": "شحن مجاني فوق CHF 1,000 · عينات حصرية مع كل طلب",
 

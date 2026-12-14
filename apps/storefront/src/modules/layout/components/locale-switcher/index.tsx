@@ -94,7 +94,7 @@ export default function LocaleSwitcher({
       </ListboxButton>
 
       <ListboxOptions
-        className="absolute right-0 top-full z-50 mt-3 w-56 border border-hairline bg-ivory-paper py-2 shadow-[0_24px_60px_-24px_rgba(20,17,12,0.35)] focus:outline-none"
+        className="absolute right-0 top-full z-50 mt-3 w-56 border border-hairline bg-ivory-paper py-2 shadow-[0_12px_32px_-16px_rgba(20,17,12,0.12)] focus:outline-none"
         data-testid="locale-switcher-options"
       >
         {locales.map((l) => (

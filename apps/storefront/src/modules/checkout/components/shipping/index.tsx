@@ -154,7 +154,7 @@ const Shipping: React.FC<ShippingProps> = ({
   }, [isOpen])
 
   return (
-    <div className="bg-white">
+    <div className="border-t border-hairline pt-8">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"

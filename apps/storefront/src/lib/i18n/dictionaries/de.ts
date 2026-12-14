@@ -211,6 +211,12 @@ const de: Record<string, string> = {
   "cart.shipping": "Versand",
   "cart.vatIncluded": "inkl. MwSt.",
   "cart.total": "Total",
+  "cart.nudge.unlocked": "Komplimentärer Versand freigeschaltet",
+  "cart.nudge.unlock": "Komplimentären Versand freischalten",
+  "cart.nudge.remaining": "Nur noch {amount}",
+  "cart.nudge.viewCart": "Warenkorb ansehen",
+  "cart.nudge.viewProducts": "Kollektion entdecken",
+  "cart.nudge.close": "Schließen",
   "cart.checkout": "Zur Kasse",
   "cart.freeNote": "Kostenloser Versand ab CHF 1 000 · Exklusive Samples zu jeder Bestellung",
 

@@ -211,6 +211,12 @@ const fr: Record<string, string> = {
   "cart.shipping": "Livraison",
   "cart.vatIncluded": "Dont TVA",
   "cart.total": "Total",
+  "cart.nudge.unlocked": "Livraison offerte débloquée",
+  "cart.nudge.unlock": "Débloquez la livraison offerte",
+  "cart.nudge.remaining": "Plus que {amount}",
+  "cart.nudge.viewCart": "Voir le panier",
+  "cart.nudge.viewProducts": "Découvrir la collection",
+  "cart.nudge.close": "Fermer",
   "cart.checkout": "Passer au paiement",
   "cart.freeNote": "Livraison offerte dès CHF 1 000 · Échantillons exclusifs avec chaque commande",
 

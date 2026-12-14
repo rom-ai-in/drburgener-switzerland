@@ -211,6 +211,12 @@ const en: Record<string, string> = {
   "cart.shipping": "Shipping",
   "cart.vatIncluded": "VAT included",
   "cart.total": "Total",
+  "cart.nudge.unlocked": "Complimentary delivery unlocked",
+  "cart.nudge.unlock": "Unlock complimentary delivery",
+  "cart.nudge.remaining": "Only {amount} away",
+  "cart.nudge.viewCart": "View cart",
+  "cart.nudge.viewProducts": "Discover the collection",
+  "cart.nudge.close": "Close",
   "cart.checkout": "Continue to checkout",
   "cart.freeNote": "Complimentary delivery over CHF 1,000 · Exclusive samples with every order",
 

@@ -211,6 +211,12 @@ const ja: Record<string, string> = {
   "cart.shipping": "配送",
   "cart.vatIncluded": "VAT込み",
   "cart.total": "合計",
+  "cart.nudge.unlocked": "送料無料が解禁されました",
+  "cart.nudge.unlock": "送料無料を解禁する",
+  "cart.nudge.remaining": "あと{amount}です",
+  "cart.nudge.viewCart": "カートを見る",
+  "cart.nudge.viewProducts": "コレクションを見る",
+  "cart.nudge.close": "閉じる",
   "cart.checkout": "レジへ進む",
   "cart.freeNote": "CHF 1,000 以上送料無料 · ご注文ごとに限定サンプル付き",
 

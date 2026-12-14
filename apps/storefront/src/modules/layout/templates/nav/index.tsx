@@ -185,7 +185,7 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
       data-testid="mega-panel"
       className="invisible absolute left-0 right-0 top-full z-50 -translate-y-2 opacity-0 transition-all duration-500 ease-luxury group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
     >
-      <div className="border-t border-gold/40 bg-ivory-paper shadow-[0_60px_120px_-40px_rgba(20,17,12,0.5)]">
+      <div className="border-t border-gold/40 bg-ivory-paper shadow-[0_20px_40px_-20px_rgba(20,17,12,0.12)]">
         <div
           aria-hidden
           className="h-px bg-gradient-to-r from-transparent via-gold-soft to-transparent"

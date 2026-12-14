@@ -76,7 +76,7 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
         aria-label="Search"
         data-testid="search-drawer"
         className={clx(
-          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-hairline bg-ivory-paper text-ink shadow-[-40px_0_90px_-40px_rgba(20,17,12,0.45)] transition-transform duration-300 ease-luxury",
+          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-hairline bg-ivory-paper text-ink shadow-[-20px_0_50px_-25px_rgba(20,17,12,0.12)] transition-transform duration-300 ease-luxury",
           isOpen ? "translate-x-0" : "translate-x-full"
         )}
       >

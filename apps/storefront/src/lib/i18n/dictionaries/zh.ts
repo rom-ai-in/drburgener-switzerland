@@ -211,6 +211,12 @@ const zh: Record<string, string> = {
   "cart.shipping": "配送",
   "cart.vatIncluded": "含增值税",
   "cart.total": "总计",
+  "cart.nudge.unlocked": "已解锁免费配送",
+  "cart.nudge.unlock": "解锁免费配送",
+  "cart.nudge.remaining": "还差{amount}",
+  "cart.nudge.viewCart": "查看购物车",
+  "cart.nudge.viewProducts": "探索系列",
+  "cart.nudge.close": "关闭",
   "cart.checkout": "去结算",
   "cart.freeNote": "满 CHF 1,000 即享免费配送 · 每单尊享专属小样",
 

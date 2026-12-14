@@ -211,6 +211,12 @@ const pt: Record<string, string> = {
   "cart.shipping": "Entrega",
   "cart.vatIncluded": "IVA incluído",
   "cart.total": "Total",
+  "cart.nudge.unlocked": "Entrega oferecida desbloqueada",
+  "cart.nudge.unlock": "Desbloqueie a entrega oferecida",
+  "cart.nudge.remaining": "Faltam apenas {amount}",
+  "cart.nudge.viewCart": "Ver carrinho",
+  "cart.nudge.viewProducts": "Descubra a coleção",
+  "cart.nudge.close": "Fechar",
   "cart.checkout": "Finalizar compra",
   "cart.freeNote": "Entrega gratuita acima de CHF 1 000 · Amostras exclusivas em cada pedido",
 
