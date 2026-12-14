@@ -18,6 +18,7 @@ import {
 import { HttpTypes } from "@medusajs/types"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
+import { useT } from "@lib/i18n"
 
 const Payment = ({
   cart,
@@ -26,6 +27,7 @@ const Payment = ({
   cart: HttpTypes.StoreCart
   availablePaymentMethods: { id: string }[]
 }) => {
+  const t = useT()
   const activeSession = cart.payment_collection?.payment_sessions?.find(
     (paymentSession) => paymentSession.status === "pending"
   )
@@ -123,7 +125,7 @@ const Payment = ({
             }
           )}
         >
-          Payment
+          {t("checkout.paymentStep")}
           {!isOpen && paymentReady && <CheckCircleSolid />}
         </Heading>
         {!isOpen && paymentReady && (
@@ -133,7 +135,7 @@ const Payment = ({
               className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
               data-testid="edit-payment-button"
             >
-              Edit
+              {t("checkout.edit")}
             </button>
           </Text>
         )}
@@ -199,7 +201,7 @@ const Payment = ({
           >
             {!activeSession && isStripeLike(selectedPaymentMethod)
               ? "Enter payment details"
-              : "Continue to review"}
+              : t("checkout.continueToReview")}
           </Button>
         </div>
 
