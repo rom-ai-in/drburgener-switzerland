@@ -258,7 +258,7 @@ const zh: Record<string, string> = {
 
   // ── 联系 ──
   "contact.title": "联络 Maison",
-  "contact.copy": "我们的团队，以配方的同样精度回应您。",
+
 
   // ── 搜索 ──
   "search.title": "搜索",

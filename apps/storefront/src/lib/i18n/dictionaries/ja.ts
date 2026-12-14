@@ -258,7 +258,7 @@ const ja: Record<string, string> = {
 
   // ── お問い合わせ ──
   "contact.title": "メゾンへのお問い合わせ",
-  "contact.copy": "チームは、処方と同じ精度でお答えします。",
+
 
   // ── 検索 ──
   "search.title": "検索",

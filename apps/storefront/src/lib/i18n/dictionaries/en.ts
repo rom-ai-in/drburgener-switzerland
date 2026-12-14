@@ -258,7 +258,7 @@ const en: Record<string, string> = {
 
   // ── Contact ──
   "contact.title": "Contact the Maison",
-  "contact.copy": "Our team responds with the same precision as our formulas.",
+
 
   // ── Search ──
   "search.title": "Search",

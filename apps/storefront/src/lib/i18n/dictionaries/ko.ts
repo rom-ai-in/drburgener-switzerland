@@ -258,7 +258,7 @@ const ko: Record<string, string> = {
 
   // ── 문의 ──
   "contact.title": "메종에 문의",
-  "contact.copy": "팀이 처방과 같은 정밀함으로 응답합니다.",
+
 
   // ── 검색 ──
   "search.title": "검색",
