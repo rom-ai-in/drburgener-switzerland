@@ -1,3 +1,5 @@
+import { catName } from "@lib/i18n/core"
+import { getServerT } from "@lib/i18n/server"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
@@ -15,7 +17,7 @@ import { SortOptions } from "@lib/util/sort-products"
  * ratio naturel pleine largeur avec reveal, pagination chevrons fins.
  * L'ancien sidebar RefinementList (starter) est supprimé.
  */
-export default function CategoryTemplate({
+export default async function CategoryTemplate({
   category,
   sortBy,
   page,
@@ -28,6 +30,7 @@ export default function CategoryTemplate({
   countryCode: string
   optionValueIds?: OptionValueIds
 }) {
+  const t = await getServerT()
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy
 
@@ -59,7 +62,7 @@ export default function CategoryTemplate({
                   className="transition-colors hover:text-gold-deep"
                   href={`/categories/${parent.handle}`}
                 >
-                  {parent.name}
+                  {catName(t, parent)}
                 </LocalizedClientLink>
                 <span aria-hidden>/</span>
               </span>
@@ -70,7 +73,7 @@ export default function CategoryTemplate({
           className="font-display text-4xl font-light leading-tight text-ink small:text-5xl"
           data-testid="category-page-title"
         >
-          {category.name}
+          {catName(t, category)}
         </h1>
         {category.description && (
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
@@ -89,7 +92,7 @@ export default function CategoryTemplate({
                   href={`/categories/${c.handle}`}
                   className="group flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-gold-deep"
                 >
-                  {c.name}
+                  {catName(t, c)}
                   <span
                     aria-hidden
                     className="translate-x-0 text-gold-soft opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"

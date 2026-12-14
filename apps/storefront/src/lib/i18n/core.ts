@@ -30,4 +30,18 @@ export function translate(
   return value
 }
 
+/**
+ * Nom de catégorie localisé : clé `cat.<handle>` du dictionnaire
+ * (Medusa ne résout PAS les traductions de catégories côté backend),
+ * fallback sur le nom DB si la clé est absente.
+ */
+export function catName(
+  t: TFunc,
+  category: { handle: string; name: string }
+): string {
+  const key = `cat.${category.handle}`
+  const value = t(key)
+  return value === key ? category.name : value
+}
+
 export type { LocaleCode }

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { getCategoryByHandle } from "@lib/data/categories"
 import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@lib/util/sort-products"
+import { catName } from "@lib/i18n/core"
+import { getServerT } from "@lib/i18n/server"
 import { parseOptionValueIds } from "@lib/util/product-option-filters"
 
 type Props = {
@@ -21,12 +23,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
   try {
     const productCategory = await getCategoryByHandle(params.category)
+    const t = await getServerT()
+    const catTitle = catName(t, productCategory)
 
-    const title = `${productCategory.name} | Dr Burgener Switzerland`
+    const title = `${catTitle} | Dr Burgener Switzerland`
 
     const description =
-      productCategory.description ??
-      `${productCategory.name} — Swiss longevity skincare by Dr Burgener.`
+      productCategory.description ||
+      `${catTitle} — Swiss longevity skincare by Dr Burgener.`
 
     return {
       title,
