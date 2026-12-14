@@ -63,12 +63,12 @@ export default async function SearchPage(props: Props) {
         </p>
       ) : (
         <ul
-          className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-10"
+          className="grid w-full grid-cols-2 items-start gap-x-3 gap-y-12 small:grid-cols-3 small:gap-x-4 small:gap-y-16"
           data-testid="search-results"
         >
           {response.products.map((product) => (
             <li key={product.id}>
-              <ProductPreview product={product} region={region} />
+              <ProductPreview product={product} region={region} natural />
             </li>
           ))}
         </ul>

@@ -1,11 +1,13 @@
 import { listProductsWithSort } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { OptionValueIds } from "@lib/util/product-option-filters"
+import { SortOptions } from "@lib/util/sort-products"
+import { RevealGroup } from "@modules/common/components/reveal"
 import ProductPreview from "@modules/products/components/product-preview"
 import { Pagination } from "@modules/store/components/pagination"
-import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
-const PRODUCT_LIMIT = 12
+/** Même densité que la grille du store (LV) : 24 produits par page. */
+const PRODUCT_LIMIT = 24
 
 type PaginatedProductsParams = {
   limit: number
@@ -15,6 +17,12 @@ type PaginatedProductsParams = {
   order?: string
 }
 
+/**
+ * Grille produit serveur — pages catégorie / collection.
+ * Même langage que le store LV : grille ratio naturel pleine largeur
+ * (jamais coupée), reveal en cascade, pagination chevrons fins.
+ * Zéro tri par prix.
+ */
 export default async function PaginatedProducts({
   sortBy,
   page,
@@ -33,7 +41,7 @@ export default async function PaginatedProducts({
   optionValueIds?: OptionValueIds
 }) {
   const queryParams: PaginatedProductsParams = {
-    limit: 12,
+    limit: PRODUCT_LIMIT,
   }
 
   if (collectionId) {
@@ -72,18 +80,19 @@ export default async function PaginatedProducts({
 
   return (
     <>
-      <ul
-        className="grid w-full grid-cols-2 gap-x-5 gap-y-10 small:grid-cols-3 small:gap-x-8 small:gap-y-14"
+      <RevealGroup
+        as="ul"
+        className="grid w-full grid-cols-2 items-start gap-x-3 gap-y-12 small:grid-cols-3 small:gap-x-4 small:gap-y-16"
         data-testid="products-list"
       >
         {products.map((p) => {
           return (
             <li key={p.id}>
-              <ProductPreview product={p} region={region} />
+              <ProductPreview product={p} region={region} natural />
             </li>
           )
         })}
-      </ul>
+      </RevealGroup>
       {totalPages > 1 && (
         <Pagination
           data-testid="product-pagination"

@@ -1,26 +1,29 @@
-import { ArrowUpRightMini } from "@medusajs/icons"
-import { Text } from "@modules/common/components/ui"
 import { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "404",
-  description: "Something went wrong",
+  title: "404 | Dr Burgener Switzerland",
 }
 
+/**
+ * 404 racine — hors du layout [countryCode] : chaînes FR statiques
+ * (pas de locale garantie ici), tokens luxe.
+ */
 export default function NotFound() {
   return (
-    <div className="flex flex-col gap-4 items-center justify-center min-h-[calc(100vh-64px)]">
-      <h1 className="text-2xl-semi text-ui-fg-base">Page not found</h1>
-      <p className="text-small-regular text-ui-fg-base">
-        The page you tried to access does not exist.
+    <div className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center gap-6 bg-ivory px-8">
+      <p className="font-display text-6xl font-light text-gold-soft">404</p>
+      <h1 className="font-display text-3xl font-light text-ink">
+        Page introuvable
+      </h1>
+      <p className="max-w-md text-center text-sm leading-relaxed text-ink-soft">
+        La page que vous avez tentée d'accéder n'existe pas.
       </p>
-      <Link className="flex gap-x-1 items-center group" href="/">
-        <Text className="text-ui-fg-interactive">Go to frontpage</Text>
-        <ArrowUpRightMini
-          className="group-hover:rotate-45 ease-in-out duration-150"
-          color="var(--fg-interactive)"
-        />
+      <Link
+        href="/"
+        className="border-b border-ink pb-1 text-[0.7rem] uppercase tracking-[0.25em] text-ink transition-colors duration-200 hover:border-gold-soft hover:text-gold-deep"
+      >
+        Retourner à l'accueil
       </Link>
     </div>
   )

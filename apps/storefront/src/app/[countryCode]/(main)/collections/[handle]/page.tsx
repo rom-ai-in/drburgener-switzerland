@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { getCollectionByHandle } from "@lib/data/collections"
 import CollectionTemplate from "@modules/collections/templates"
-import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { SortOptions } from "@lib/util/sort-products"
 import { parseOptionValueIds } from "@lib/util/product-option-filters"
 
 type Props = {
@@ -26,8 +26,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   const metadata = {
-    title: `${collection.title} | Medusa Store`,
-    description: `${collection.title} collection`,
+    title: `${collection.title} | Dr Burgener Switzerland`,
+    description: `${collection.title} — Swiss longevity skincare by Dr Burgener.`,
   } as Metadata
 
   return metadata

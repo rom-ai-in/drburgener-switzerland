@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { getCategoryByHandle } from "@lib/data/categories"
 import CategoryTemplate from "@modules/categories/templates"
-import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { SortOptions } from "@lib/util/sort-products"
 import { parseOptionValueIds } from "@lib/util/product-option-filters"
 
 type Props = {

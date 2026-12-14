@@ -1,114 +1,146 @@
 "use client"
 
+import { useT } from "@lib/i18n"
 import { clx } from "@modules/common/components/ui"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 
+/**
+ * Pagination serveur (catégories / collections) — modèle Louis Vuitton :
+ * chevrons fins ‹ › + numéros de page en texte pur, page active = or
+ * souligné fin. Préserve les autres paramètres d'URL (?sortBy,
+ * ?optionValueIds…). Les tokens starter (txt-xlarge-plus, text-ui-fg-*)
+ * sont supprimés.
+ */
 export function Pagination({
   page,
   totalPages,
-  'data-testid': dataTestid
+  "data-testid": dataTestid,
 }: {
   page: number
   totalPages: number
-  'data-testid'?: string
+  "data-testid"?: string
 }) {
+  const t = useT()
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  // Helper function to generate an array of numbers within a range
-  const arrayRange = (start: number, stop: number) =>
-    Array.from({ length: stop - start + 1 }, (_, index) => start + index)
-
-  // Function to handle page changes
   const handlePageChange = (newPage: number) => {
     const params = new URLSearchParams(searchParams)
     params.set("page", newPage.toString())
     router.push(`${pathname}?${params.toString()}`)
   }
 
-  // Function to render a page button
-  const renderPageButton = (
-    p: number,
-    label: string | number,
-    isCurrent: boolean
-  ) => (
+  const pageButton = (p: number, isCurrent: boolean) => (
     <button
       key={p}
-      className={clx("txt-xlarge-plus text-ui-fg-muted", {
-        "text-ui-fg-base hover:text-ui-fg-subtle": isCurrent,
-      })}
-      disabled={isCurrent}
+      type="button"
       onClick={() => handlePageChange(p)}
+      disabled={isCurrent}
+      aria-current={isCurrent ? "page" : undefined}
+      data-testid="pagination-page"
+      className={clx(
+        "flex h-11 min-w-[2.75rem] items-center justify-center px-1.5 text-[0.85rem] tracking-[0.08em] transition-colors duration-200",
+        isCurrent
+          ? "font-medium text-gold-deep underline decoration-gold-soft underline-offset-[6px]"
+          : "text-ink-soft hover:text-gold-deep"
+      )}
     >
-      {label}
+      {p}
     </button>
   )
 
-  // Function to render ellipsis
-  const renderEllipsis = (key: string) => (
+  const ellipsis = (key: string) => (
     <span
       key={key}
-      className="txt-xlarge-plus text-ui-fg-muted items-center cursor-default"
+      className="flex h-11 cursor-default items-center px-1 text-[0.8rem] text-ink-muted"
     >
-      ...
+      …
     </span>
   )
 
-  // Function to render page buttons based on the current page and total pages
+  const arrow = (direction: "prev" | "next") => {
+    const disabled = direction === "prev" ? page <= 1 : page >= totalPages
+    return (
+      <button
+        type="button"
+        onClick={() =>
+          handlePageChange(direction === "prev" ? page - 1 : page + 1)
+        }
+        disabled={disabled}
+        aria-label={
+          direction === "prev"
+            ? t("store.pagination.prev")
+            : t("store.pagination.next")
+        }
+        data-testid={`pagination-${direction}`}
+        className="flex h-11 w-9 items-center justify-center text-ink-soft transition-colors duration-200 hover:text-gold-deep disabled:cursor-default disabled:opacity-35 disabled:hover:text-ink-soft"
+      >
+        <svg
+          aria-hidden
+          className="h-4 w-4"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        >
+          {direction === "prev" ? (
+            <path d="M10 2L4 8l6 6" />
+          ) : (
+            <path d="M6 2l6 6-6 6" />
+          )}
+        </svg>
+      </button>
+    )
+  }
+
   const renderPageButtons = () => {
     const buttons = []
 
     if (totalPages <= 7) {
-      // Show all pages
-      buttons.push(
-        ...arrayRange(1, totalPages).map((p) =>
-          renderPageButton(p, p, p === page)
-        )
-      )
-    } else {
-      // Handle different cases for displaying pages and ellipses
-      if (page <= 4) {
-        // Show 1, 2, 3, 4, 5, ..., lastpage
-        buttons.push(
-          ...arrayRange(1, 5).map((p) => renderPageButton(p, p, p === page))
-        )
-        buttons.push(renderEllipsis("ellipsis1"))
-        buttons.push(
-          renderPageButton(totalPages, totalPages, totalPages === page)
-        )
-      } else if (page >= totalPages - 3) {
-        // Show 1, ..., lastpage - 4, lastpage - 3, lastpage - 2, lastpage - 1, lastpage
-        buttons.push(renderPageButton(1, 1, 1 === page))
-        buttons.push(renderEllipsis("ellipsis2"))
-        buttons.push(
-          ...arrayRange(totalPages - 4, totalPages).map((p) =>
-            renderPageButton(p, p, p === page)
-          )
-        )
-      } else {
-        // Show 1, ..., page - 1, page, page + 1, ..., lastpage
-        buttons.push(renderPageButton(1, 1, 1 === page))
-        buttons.push(renderEllipsis("ellipsis3"))
-        buttons.push(
-          ...arrayRange(page - 1, page + 1).map((p) =>
-            renderPageButton(p, p, p === page)
-          )
-        )
-        buttons.push(renderEllipsis("ellipsis4"))
-        buttons.push(
-          renderPageButton(totalPages, totalPages, totalPages === page)
-        )
+      for (let p = 1; p <= totalPages; p++) {
+        buttons.push(pageButton(p, p === page))
       }
+    } else if (page <= 4) {
+      for (let p = 1; p <= 5; p++) {
+        buttons.push(pageButton(p, p === page))
+      }
+      buttons.push(ellipsis("ellipsis1"))
+      buttons.push(pageButton(totalPages, totalPages === page))
+    } else if (page >= totalPages - 3) {
+      buttons.push(pageButton(1, 1 === page))
+      buttons.push(ellipsis("ellipsis2"))
+      for (let p = totalPages - 4; p <= totalPages; p++) {
+        buttons.push(pageButton(p, p === page))
+      }
+    } else {
+      buttons.push(pageButton(1, 1 === page))
+      buttons.push(ellipsis("ellipsis3"))
+      for (let p = page - 1; p <= page + 1; p++) {
+        buttons.push(pageButton(p, p === page))
+      }
+      buttons.push(ellipsis("ellipsis4"))
+      buttons.push(pageButton(totalPages, totalPages === page))
     }
 
     return buttons
   }
 
-  // Render the component
   return (
-    <div className="flex justify-center w-full mt-12">
-      <div className="flex gap-3 items-end" data-testid={dataTestid}>{renderPageButtons()}</div>
+    <div
+      className="mt-16 flex w-full justify-center"
+      data-testid={dataTestid}
+    >
+      <nav
+        className="flex items-center gap-1"
+        aria-label={t("store.pagination.label")}
+      >
+        {arrow("prev")}
+        {renderPageButtons()}
+        {arrow("next")}
+      </nav>
     </div>
   )
 }
+
+export default Pagination
