@@ -1,20 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { useCurrentRefinements, useStats } from "react-instantsearch"
+import { useCurrentRefinements, useSortBy, useStats } from "react-instantsearch"
 
 import { useT } from "@lib/i18n"
+import { getSortOptions } from "./attributes"
 import FiltersDrawer from "./filters-drawer"
-import { SortButtons } from "./sort-buttons"
-
-export { SortButtons }
 
 /**
- * Barre d'outils au-dessus de la grille (stratégie full-page LV) :
- * comptage de résultats à gauche, tri (desktop) + trigger « Filtres »
- * avec badge du nombre de filtres actifs à droite. Le toolbar POSSÈDE
- * l'état du drawer de filtres (pattern drawer panier : state + Dialog
- * inline, aucun portal entre composants).
+ * Toolbar — disposition LV : comptage de résultats à gauche, menu déroulant
+ * « Trier par » + trigger « Filtres » (badge du nombre actif) à droite.
+ * Le toolbar POSSÈDE l'état du drawer de filtres (pattern drawer panier :
+ * state + Dialog inline, aucun portal entre composants).
  */
 export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
   const t = useT()
@@ -24,6 +21,9 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
   const nbHits =
     typeof stats?.nbHits === "number" ? (stats.nbHits as number) : null
   const [filtersOpen, setFiltersOpen] = useState(false)
+
+  const sortOptions = getSortOptions(currencyCode)
+  const { currentRefinement, refine } = useSortBy({ items: sortOptions })
 
   return (
     <>
@@ -40,11 +40,42 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
             : t("store.productsCount", { count: nbHits })}
         </span>
 
-        <div className="flex w-full items-center gap-3 small:w-auto">
-          <SortButtons
-            currencyCode={currencyCode}
-            className="hidden small:flex"
-          />
+        <div className="flex w-full items-center gap-4 small:w-auto">
+          {/* Tri — menu déroulant (LV) */}
+          <label
+            className="relative flex items-center gap-2"
+            data-testid="sort-select-wrap"
+          >
+            <span className="hidden text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-muted small:inline">
+              {t("store.sortBy")}
+            </span>
+            <select
+              value={currentRefinement ?? sortOptions[0].value}
+              onChange={(event) => refine(event.target.value)}
+              aria-label={t("store.sortBy")}
+              data-testid="sort-select"
+              className="h-10 cursor-pointer appearance-none border-b border-hairline bg-transparent pl-1 pr-6 text-[0.72rem] uppercase tracking-[0.12em] text-ink outline-none transition-colors duration-200 hover:border-gold-deep focus:border-gold-deep"
+            >
+              {sortOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {t(option.label)}
+                </option>
+              ))}
+            </select>
+            <svg
+              aria-hidden
+              className="pointer-events-none absolute right-1 h-3 w-3 text-ink-muted"
+              viewBox="0 0 12 12"
+              fill="none"
+            >
+              <path
+                d="M2.5 4.5L6 8l3.5-3.5"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+            </svg>
+          </label>
+
           {/* Trigger « Filtres » — tous viewports, badge du nombre actif (LV) */}
           <button
             type="button"
