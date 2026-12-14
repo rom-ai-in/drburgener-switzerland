@@ -27,7 +27,7 @@ export default function ProductPrice({
   const selectedPrice = variant ? variantPrice : cheapestPrice
 
   if (!selectedPrice) {
-    return <div className="block w-32 h-9 bg-gray-100 animate-pulse" />
+    return <div className="block w-32 h-9 bg-ivory-deep animate-pulse" />
   }
 
   const vatAmount = Math.round(
@@ -52,7 +52,7 @@ export default function ProductPrice({
       {selectedPrice.price_type === "sale" && (
         <>
           <p>
-            <span className="text-ui-fg-subtle">{t("store.offer")}: </span>
+            <span className="text-ink-soft">{t("store.offer")}: </span>
             <span
               className="line-through"
               data-testid="original-product-price"
@@ -61,7 +61,7 @@ export default function ProductPrice({
               {selectedPrice.original_price}
             </span>
           </p>
-          <span className="text-ui-fg-interactive">
+          <span className="text-gold-deep">
             -{selectedPrice.percentage_diff}%
           </span>
         </>

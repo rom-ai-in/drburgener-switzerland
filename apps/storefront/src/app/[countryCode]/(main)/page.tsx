@@ -194,10 +194,10 @@ export default async function Home(props: {
                     <p className="text-[0.56rem] font-medium uppercase tracking-[0.3em] text-gold-soft">
                       {t(d.eyebrowKey)}
                     </p>
-                    <h3 className="mt-2 font-display text-2xl font-light text-white small:text-3xl">
+                    <h3 className="mt-2 font-display text-2xl font-light text-ivory small:text-3xl">
                       {t(d.titleKey)}
                     </h3>
-                    <p className="mt-3 flex items-center gap-2 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-white/85">
+                    <p className="mt-3 flex items-center gap-2 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ivory/85">
                       {t(d.ctaKey)}
                       <span
                         aria-hidden="true"
@@ -312,7 +312,7 @@ export default async function Home(props: {
               </p>
               <LocalizedClientLink
                 href="/categories/luxurious-vitamin-c-radiance-skincare"
-                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-ink px-9 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-white"
+                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-ink px-9 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-ivory"
               >
                 {t("home.craft.cta")}
               </LocalizedClientLink>
@@ -322,7 +322,7 @@ export default async function Home(props: {
       </section>
 
       {/* ── The Burgener Clinic ── */}
-      <section className="bg-noir py-20 text-white small:py-28">
+      <section className="bg-noir py-20 text-ivory small:py-28">
         <div className="content-container">
           <RevealGroup className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
             <div className="relative aspect-[4/5] w-full overflow-hidden">
@@ -340,15 +340,15 @@ export default async function Home(props: {
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.clinic.eyebrow")}
               </p>
-              <h2 className="font-display text-3xl font-light leading-tight text-white small:text-5xl">
+              <h2 className="font-display text-3xl font-light leading-tight text-ivory small:text-5xl">
                 {t("home.clinic.title")}
               </h2>
-              <p className="mt-6 max-w-md text-[0.9rem] leading-relaxed text-white/70">
+              <p className="mt-6 max-w-md text-[0.9rem] leading-relaxed text-ivory/70">
                 {t("home.clinic.copy")}
               </p>
               <LocalizedClientLink
                 href="/contact"
-                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-gold bg-gold px-9 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
+                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-gold bg-gold px-9 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
               >
                 {t("home.clinic.cta")}
               </LocalizedClientLink>

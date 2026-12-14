@@ -41,7 +41,7 @@ const SearchForm = async ({
         />
         <button
           type="submit"
-          className="shrink-0 border border-ink px-6 py-2.5 text-[0.62rem] font-medium uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-white"
+          className="shrink-0 border border-ink px-6 py-2.5 text-[0.62rem] font-medium uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-ivory"
         >
           {t("search.button")}
         </button>

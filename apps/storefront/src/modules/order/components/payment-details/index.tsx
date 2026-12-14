@@ -44,7 +44,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                 {t("order.paymentDetails")}
               </Text>
               <div className="flex gap-2 text-sm text-ink-soft items-center">
-                <Container className="flex items-center h-7 w-fit p-2 bg-ui-button-neutral-hover">
+                <Container className="flex items-center h-7 w-fit p-2 bg-ivory-deep">
                   {getPaymentInfo(payment.provider_id)?.icon}
                 </Container>
                 <Text data-testid="payment-amount">

@@ -186,7 +186,7 @@ export default function ProductActions({
 
           {selectedVariant && isValidVariant && (
             <p
-              className="text-small-regular text-ui-fg-subtle"
+              className="text-sm text-ink-soft"
               data-testid="product-availability"
             >
               {inStock ? t("common.inStock") : t("common.outOfStock")}

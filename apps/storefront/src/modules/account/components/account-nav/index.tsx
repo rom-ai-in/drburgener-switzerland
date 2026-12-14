@@ -51,7 +51,7 @@ const AccountNav = ({
                 {t("account.hello", { name: customer?.first_name ?? "" })}
               </p>
             </div>
-            <div className="text-base-regular">
+            <div className="text-[0.95rem]">
               <ul>
                 <li>
                   <LocalizedClientLink

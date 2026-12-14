@@ -22,7 +22,7 @@ const ItemsTemplate = async ({ cart }: ItemsTemplateProps) => {
       </div>
       <Table>
         <Table.Header className="border-t-0">
-          <Table.Row className="text-ui-fg-subtle txt-medium-plus">
+          <Table.Row className="text-ink-soft text-[0.95rem] font-medium">
             <Table.HeaderCell className="!pl-0">{t("cart.item")}</Table.HeaderCell>
             <Table.HeaderCell></Table.HeaderCell>
             <Table.HeaderCell>{t("common.quantity")}</Table.HeaderCell>

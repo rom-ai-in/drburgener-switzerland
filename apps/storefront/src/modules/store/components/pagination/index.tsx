@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation"
  * Pagination serveur (catégories / collections) — modèle Louis Vuitton :
  * chevrons fins ‹ › + numéros de page en texte pur, page active = or
  * souligné fin. Préserve les autres paramètres d'URL (?sortBy,
- * ?optionValueIds…). Les tokens starter (txt-xlarge-plus, text-ui-fg-*)
+ * ?optionValueIds…). Les tokens starter (font-display text-2xl font-light-plus, text-ink-*)
  * sont supprimés.
  */
 export function Pagination({

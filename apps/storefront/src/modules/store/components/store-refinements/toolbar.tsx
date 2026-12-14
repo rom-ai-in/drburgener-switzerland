@@ -87,7 +87,7 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
             {activeCount > 0 && (
               <span
                 data-testid="filters-count-badge"
-                className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold-deep px-1 text-[0.58rem] font-semibold text-white"
+                className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold-deep px-1 text-[0.58rem] font-semibold text-ivory"
               >
                 {activeCount}
               </span>

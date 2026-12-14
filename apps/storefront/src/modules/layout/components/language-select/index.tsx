@@ -127,10 +127,10 @@ const LanguageSelect = ({
         disabled={isPending}
       >
         <ListboxButton className="py-1 w-full">
-          <div className="txt-compact-small flex items-start gap-x-2">
+          <div className="text-xs flex items-start gap-x-2">
             <span>Language:</span>
             {current && (
-              <span className="txt-compact-small flex items-center gap-x-2">
+              <span className="text-xs flex items-center gap-x-2">
                 {current.countryCode && (
                   /* @ts-ignore */
                   <ReactCountryFlag
@@ -156,14 +156,14 @@ const LanguageSelect = ({
             leaveTo="opacity-0"
           >
             <ListboxOptions
-              className="absolute -bottom-[calc(100%-36px)] left-0 xsmall:left-auto xsmall:right-0 max-h-[442px] overflow-y-scroll z-[900] bg-ivory-paper border border-hairline shadow-[0_12px_32px_-16px_rgba(20,17,12,0.12)] text-small-regular uppercase text-black no-scrollbar rounded-rounded w-full"
+              className="absolute -bottom-[calc(100%-36px)] left-0 xsmall:left-auto xsmall:right-0 max-h-[442px] overflow-y-scroll z-[900] bg-ivory-paper border border-hairline shadow-[0_12px_32px_-16px_rgba(20,17,12,0.12)] text-sm uppercase text-ink no-scrollbar rounded-none w-full"
               static
             >
               {options.map((o) => (
                 <ListboxOption
                   key={o.code || "default"}
                   value={o}
-                  className="py-2 hover:bg-gray-200 px-3 cursor-pointer flex items-center gap-x-2"
+                  className="py-2 hover:bg-ivory-deep px-3 cursor-pointer flex items-center gap-x-2"
                 >
                   {o.countryCode ? (
                     /* @ts-ignore */

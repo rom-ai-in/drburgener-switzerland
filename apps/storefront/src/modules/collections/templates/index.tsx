@@ -9,7 +9,7 @@ import { SortOptions } from "@lib/util/sort-products"
  * Page collection — langage store LV : eyebrow + Cormorant + description,
  * tri select luxe (JAMAIS de prix), grille ratio naturel pleine largeur
  * avec reveal, pagination chevrons fins. L'ancien header starter
- * (`text-2xl-semi`) et le sidebar RefinementList sont supprimés.
+ * (`font-display text-2xl font-light`) et le sidebar RefinementList sont supprimés.
  */
 export default async function CollectionTemplate({
   sortBy,

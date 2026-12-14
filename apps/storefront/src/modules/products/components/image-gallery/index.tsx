@@ -77,7 +77,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
       {images.length > 3 && (
         <button
           onClick={() => setDisplayAll((current) => !current)}
-          className="border border-gold-deep px-4 py-2 text-xs text-gold-deep transition-colors duration-200 hover:bg-gold-deep hover:text-white"
+          className="border border-gold-deep px-4 py-2 text-xs text-gold-deep transition-colors duration-200 hover:bg-gold-deep hover:text-ivory"
         >
           {displayAll ? "—" : `+${images.length - 3}`}
         </button>
