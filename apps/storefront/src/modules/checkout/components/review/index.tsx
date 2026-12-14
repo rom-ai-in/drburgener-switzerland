@@ -11,7 +11,8 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const t = useT()
   const searchParams = useSearchParams()
 
-  const isOpen = searchParams.get("step") === "review"
+  const step = searchParams.get("step")
+  const isOpen = step ? step === "review" : true
 
   const paidByGiftcard = !!(
     (cart as unknown as Record<string, unknown>)?.gift_cards && ((cart as unknown as Record<string, unknown>)?.gift_cards as unknown[])?.length > 0 && cart?.total === 0
@@ -28,7 +29,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
+            "flex flex-row font-display text-2xl font-light small:text-3xl gap-x-2 items-baseline",
             {
               "opacity-50 pointer-events-none select-none": !isOpen,
             }
@@ -41,7 +42,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         <>
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
+              <Text className="text-[0.95rem] font-medium text-ink mb-1">
                 {t("checkout.legalNotice")}
               </Text>
             </div>

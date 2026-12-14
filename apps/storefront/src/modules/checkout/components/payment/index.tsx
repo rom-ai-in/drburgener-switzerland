@@ -43,7 +43,8 @@ const Payment = ({
   const router = useRouter()
   const pathname = usePathname()
 
-  const isOpen = searchParams.get("step") === "payment"
+  const step = searchParams.get("step")
+  const isOpen = step ? step === "payment" : true
 
   const setPaymentMethod = async (method: string) => {
     setError(null)
@@ -118,7 +119,7 @@ const Payment = ({
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
+            "flex flex-row font-display text-2xl font-light small:text-3xl gap-x-2 items-baseline",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && !paymentReady,
@@ -132,7 +133,7 @@ const Payment = ({
           <Text>
             <button
               onClick={handleEdit}
-              className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+              className="text-gold-deep hover:text-gold-deep"
               data-testid="edit-payment-button"
             >
               {t("checkout.edit")}
@@ -171,14 +172,14 @@ const Payment = ({
 
           {paidByGiftcard && (
             <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment method
+              <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                {t("checkout.paymentMethod")}
               </Text>
               <Text
-                className="txt-medium text-ui-fg-subtle"
+                className="text-sm text-ink-soft"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                {t("checkout.giftCard")}
               </Text>
             </div>
           )}
@@ -200,7 +201,7 @@ const Payment = ({
             data-testid="submit-payment-button"
           >
             {!activeSession && isStripeLike(selectedPaymentMethod)
-              ? "Enter payment details"
+              ? t("checkout.enterPaymentDetails")
               : t("checkout.continueToReview")}
           </Button>
         </div>
@@ -209,11 +210,11 @@ const Payment = ({
           {cart && paymentReady && activeSession ? (
             <div className="flex items-start gap-x-1 w-full">
               <div className="flex flex-col w-1/3">
-                <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Payment method
+                <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                  {t("checkout.paymentMethod")}
                 </Text>
                 <Text
-                  className="txt-medium text-ui-fg-subtle"
+                  className="text-sm text-ink-soft"
                   data-testid="payment-method-summary"
                 >
                   {getPaymentInfo(activeSession?.provider_id)?.title ||
@@ -221,32 +222,32 @@ const Payment = ({
                 </Text>
               </div>
               <div className="flex flex-col w-1/3">
-                <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Payment details
+                <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                  {t("checkout.paymentDetails")}
                 </Text>
                 <div
-                  className="flex gap-2 txt-medium text-ui-fg-subtle items-center"
+                  className="flex gap-2 text-sm text-ink-soft items-center"
                   data-testid="payment-details-summary"
                 >
-                  <Container className="flex items-center h-7 w-fit p-2 bg-ui-button-neutral-hover">
+                  <Container className="flex items-center h-7 w-fit p-2 bg-ivory-deep">
                     {getPaymentInfo(selectedPaymentMethod)?.icon || (
                       <CreditCard />
                     )}
                   </Container>
-                  <Text>Another step will appear</Text>
+                  <Text>{t("checkout.anotherStep")}</Text>
                 </div>
               </div>
             </div>
           ) : paidByGiftcard ? (
             <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment method
+              <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                {t("checkout.paymentMethod")}
               </Text>
               <Text
-                className="txt-medium text-ui-fg-subtle"
+                className="text-sm text-ink-soft"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                {t("checkout.giftCard")}
               </Text>
             </div>
           ) : null}
