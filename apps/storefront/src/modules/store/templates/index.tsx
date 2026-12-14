@@ -74,8 +74,8 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
           >
             <Configure hitsPerPage={PRODUCT_LIMIT} />
 
-            {/* Sidebar desktop — filtres raffinés */}
-            <aside className="hidden small:block small:w-[240px] small:shrink-0 small:pr-10">
+            {/* Sidebar desktop — filtres raffinés, STICKY sous le header */}
+            <aside className="sticky top-[120px] hidden max-h-[calc(100vh-140px)] small:block small:w-[240px] small:shrink-0 small:overflow-y-auto small:pr-10 no-scrollbar">
               <StoreRefinements currencyCode={currencyCode} />
             </aside>
 

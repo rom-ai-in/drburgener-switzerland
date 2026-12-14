@@ -9,6 +9,7 @@ import { useT } from "@lib/i18n"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import CardImage from "@modules/products/components/card-image"
+import QuickAdd from "@modules/store/components/quick-add"
 import SearchPagination from "./pagination"
 import HitPrice, { HitPricing } from "./price"
 
@@ -88,14 +89,14 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
         >
           {items.map((hit) =>
             hit.handle ? (
-              <li key={hit.objectID}>
-                <LocalizedClientLink
-                  href={`/products/${hit.handle}`}
-                  className="group block"
-                  data-testid="product-wrapper"
-                >
-                  {/* Image — language carte commune : 4/5, zoom 900 ms ease-luxury, voile */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep/50">
+              <li key={hit.objectID} className="group" data-testid="product-wrapper">
+                {/* Image — 4/5, zoom ease-luxury, voile + barre d'ajout rapide */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep/50">
+                  <LocalizedClientLink
+                    href={`/products/${hit.handle}`}
+                    className="block h-full w-full"
+                    data-testid="product-link"
+                  >
                     {hit.thumbnail ? (
                       <CardImage src={hit.thumbnail} alt={hit.title || ""} />
                     ) : null}
@@ -103,27 +104,31 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                       aria-hidden
                       className="pointer-events-none absolute inset-0 bg-noir/0 transition-colors duration-500 group-hover:bg-noir/[0.04]"
                     />
-                  </div>
+                  </LocalizedClientLink>
+                  <QuickAdd handle={hit.handle} />
+                </div>
 
-                  {/* Caption */}
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <h3
-                      className="min-w-0 flex-1 text-[0.88rem] font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
-                      data-testid="product-title"
-                    >
-                      {hit.title}
-                    </h3>
-                    <HitPrice hit={hit} currencyCode={currencyCode} />
-                  </div>
-
-                  {/* Découverte au survol */}
-                  <p
-                    aria-hidden
-                    className="mt-2.5 translate-y-1 text-[0.58rem] font-medium uppercase tracking-[0.26em] text-gold-deep opacity-0 transition-all duration-300 ease-luxury group-hover:translate-y-0 group-hover:opacity-100"
+                {/* Caption */}
+                <LocalizedClientLink
+                  href={`/products/${hit.handle}`}
+                  className="mt-5 flex items-baseline justify-between gap-4"
+                >
+                  <h3
+                    className="min-w-0 flex-1 text-[0.88rem] font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
+                    data-testid="product-title"
                   >
-                    {t("common.discover")}
-                  </p>
+                    {hit.title}
+                  </h3>
+                  <HitPrice hit={hit} currencyCode={currencyCode} />
                 </LocalizedClientLink>
+
+                {/* Découverte au survol */}
+                <p
+                  aria-hidden
+                  className="mt-2.5 translate-y-1 text-[0.58rem] font-medium uppercase tracking-[0.26em] text-gold-deep opacity-0 transition-all duration-300 ease-luxury group-hover:translate-y-0 group-hover:opacity-100"
+                >
+                  {t("common.discover")}
+                </p>
               </li>
             ) : null
           )}

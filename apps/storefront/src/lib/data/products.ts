@@ -6,6 +6,7 @@ import { sortProducts } from "@lib/util/sort-products"
 import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
+import { getLocale } from "./locale-actions"
 import { getRegion, retrieveRegion } from "./regions"
 
 type ProductListQueryParams = (HttpTypes.FindParams &
@@ -52,8 +53,11 @@ export const listProducts = async ({
     }
   }
 
+  const locale = await getLocale()
   const headers = {
     ...(await getAuthHeaders()),
+    // Traductions produits : Medusa résout la locale (table `translation`)
+    ...(locale ? { "x-medusa-locale": locale } : {}),
   }
 
   const next = {
