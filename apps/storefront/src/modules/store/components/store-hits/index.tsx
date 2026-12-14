@@ -84,21 +84,25 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
         </div>
       ) : (
         <ul
-          className="grid w-full grid-cols-2 gap-x-5 gap-y-10 small:grid-cols-3 small:gap-x-8 small:gap-y-14"
+          className="grid w-full grid-cols-2 items-start gap-x-3 gap-y-12 small:grid-cols-3 small:gap-x-4 small:gap-y-16"
           data-testid="products-list"
         >
           {items.map((hit) =>
             hit.handle ? (
               <li key={hit.objectID} className="group" data-testid="product-wrapper">
-                {/* Image — 4/5, zoom ease-luxury, voile + barre d'ajout rapide */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-deep/40">
+                {/* Image — ratio naturel pleine largeur, collées (LV), jamais coupées */}
+                <div className="relative w-full">
                   <LocalizedClientLink
                     href={`/products/${hit.handle}`}
-                    className="block h-full w-full"
+                    className="block w-full"
                     data-testid="product-link"
                   >
                     {hit.thumbnail ? (
-                      <CardImage src={hit.thumbnail} alt={hit.title || ""} />
+                      <CardImage
+                        src={hit.thumbnail}
+                        alt={hit.title || ""}
+                        natural
+                      />
                     ) : null}
                     <div
                       aria-hidden
@@ -111,7 +115,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                 {/* Caption */}
                 <LocalizedClientLink
                   href={`/products/${hit.handle}`}
-                  className="mt-5 flex items-baseline justify-between gap-4"
+                  className="mt-4 flex items-baseline justify-between gap-4"
                 >
                   <h3
                     className="min-w-0 flex-1 text-[0.88rem] font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"

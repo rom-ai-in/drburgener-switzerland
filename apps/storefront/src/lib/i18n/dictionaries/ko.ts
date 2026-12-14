@@ -155,6 +155,8 @@ const ko: Record<string, string> = {
   "store.quickAdded": "담김",
   "store.sort.titleDesc": "제목: Z → A",
   "store.filter": "필터",
+  "store.refineTitle": "선택을 좁히기",
+  "store.sortBy": "정렬 기준",
   "store.filterAndSort": "필터 & 정렬",
   "store.viewResults": "결과 보기",
   "store.empty.title": "이 필터에 맞는 크리에이션이 없습니다",

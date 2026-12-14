@@ -155,6 +155,8 @@ const ar: Record<string, string> = {
   "store.quickAdded": "تمت الإضافة",
   "store.sort.titleDesc": "العنوان: Z → A",
   "store.filter": "تصفية",
+  "store.refineTitle": "تصفية التشكيلة",
+  "store.sortBy": "الترتيب حسب",
   "store.filterAndSort": "التصفية والفرز",
   "store.viewResults": "عرض النتائج",
   "store.empty.title": "لا يوجد إبداع يطابق عوامل التصفية هذه",

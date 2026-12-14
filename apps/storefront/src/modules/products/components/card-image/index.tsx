@@ -16,11 +16,24 @@ import PlaceholderImage from "@modules/common/icons/placeholder-image"
  *   au lieu d'une image cassée.
  */
 // eslint-disable-next-line @next/next/no-img-element
-export default function CardImage({ src, alt }: { src: string; alt: string }) {
+export default function CardImage({
+  src,
+  alt,
+  natural = false,
+}: {
+  src: string
+  alt: string
+  /** Ratio naturel pleine largeur — grille LV « collée », jamais coupée. */
+  natural?: boolean
+}) {
   const [failed, setFailed] = useState(false)
 
   if (failed || !src) {
-    return (
+    return natural ? (
+      <div className="flex aspect-[4/3] w-full items-center justify-center bg-ivory-deep/30">
+        <PlaceholderImage size={32} />
+      </div>
+    ) : (
       <div className="absolute inset-0 flex items-center justify-center">
         <PlaceholderImage size={32} />
       </div>
@@ -35,7 +48,11 @@ export default function CardImage({ src, alt }: { src: string; alt: string }) {
       decoding="async"
       draggable={false}
       onError={() => setFailed(true)}
-      className="absolute inset-0 h-full w-full object-contain object-center transition-transform duration-[900ms] ease-luxury group-hover:scale-[1.03]"
+      className={
+        natural
+          ? "h-auto w-full"
+          : "absolute inset-0 h-full w-full object-contain object-center transition-transform duration-[900ms] ease-luxury group-hover:scale-[1.03]"
+      }
     />
   )
 }

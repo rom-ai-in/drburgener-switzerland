@@ -155,6 +155,8 @@ const zh: Record<string, string> = {
   "store.quickAdded": "已加入",
   "store.sort.titleDesc": "名称：Z → A",
   "store.filter": "筛选",
+  "store.refineTitle": "精选系列",
+  "store.sortBy": "排序方式",
   "store.filterAndSort": "筛选与排序",
   "store.viewResults": "查看结果",
   "store.empty.title": "没有作品符合这些筛选条件",

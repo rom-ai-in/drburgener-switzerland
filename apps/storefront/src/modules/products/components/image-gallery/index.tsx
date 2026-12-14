@@ -52,14 +52,14 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
           onClick={() => setLightbox(index)}
           aria-label={`Ouvrir la photo ${index + 1}`}
           data-testid="gallery-image"
-          className="group relative block w-full cursor-zoom-in overflow-hidden bg-ivory-deep/30"
+          className="group relative block w-full cursor-zoom-in overflow-hidden"
         >
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img
             src={image.url!}
             alt=""
             loading={index > 1 ? "lazy" : undefined}
-            style={{ aspectRatio: "29 / 34", objectFit: "contain", width: "100%" }}
+            style={{ width: "100%", height: "auto" }}
             className="transition-transform duration-700 ease-luxury group-hover:scale-[1.015]"
           />
           <span

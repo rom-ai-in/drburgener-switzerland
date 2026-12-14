@@ -5,24 +5,28 @@ import CurrentRefinements from "./current-refinements"
 import OnSaleToggle from "./on-sale-toggle"
 import OptionRefinements from "./option-refinements"
 import RefinementGroup from "./refinement-group"
+import { useT } from "@lib/i18n"
 
 /**
- * Sidebar desktop + overlay mobile. Chaque bloc gère sa propre séparation
+ * Filtres du drawer (modèle LV). Chaque bloc gère sa propre séparation
  * (hairline) et se retire silencieusement quand la facette est vide — le
- * conteneur n'a donc jamais de bordure orpheline.
+ * conteneur n'a donc jamais de bordure orpheline. Titres traduits ×10.
  *
  * Filtre prix RETIRÉ (positionnement luxe : on ne filtre pas au prix).
- * Le tri a déménagé dans la toolbar (boutons au-dessus de la grille,
- * voir toolbar.tsx) : la sidebar ne porte plus que les filtres.
+ * Le tri vit dans la toolbar desktop + section dédiée du drawer (mobile).
  */
 const StoreRefinements = ({ currencyCode }: { currencyCode: string }) => {
+  const t = useT()
   return (
     <div className="flex flex-col" data-testid="store-refinements">
       <CurrentRefinements currencyCode={currencyCode} />
       <OptionRefinements />
       <OnSaleToggle currencyCode={currencyCode} />
-      <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title="Category" />
-      <RefinementGroup attribute={LABELS_ATTRIBUTE} title="Labels" />
+      <RefinementGroup
+        attribute={CATEGORY_ATTRIBUTE}
+        title={t("store.category")}
+      />
+      <RefinementGroup attribute={LABELS_ATTRIBUTE} title={t("store.labels")} />
     </div>
   )
 }

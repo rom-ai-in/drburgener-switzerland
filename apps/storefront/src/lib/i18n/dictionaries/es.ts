@@ -155,6 +155,8 @@ const es: Record<string, string> = {
   "store.quickAdded": "Añadido",
   "store.sort.titleDesc": "Título: Z → A",
   "store.filter": "Filtros",
+  "store.refineTitle": "Refinar la selección",
+  "store.sortBy": "Ordenar por",
   "store.filterAndSort": "Filtros & orden",
   "store.viewResults": "Ver resultados",
   "store.empty.title": "Ninguna creación coincide con estos filtros",

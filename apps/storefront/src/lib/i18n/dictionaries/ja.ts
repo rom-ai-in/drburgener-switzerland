@@ -155,6 +155,8 @@ const ja: Record<string, string> = {
   "store.quickAdded": "追加済み",
   "store.sort.titleDesc": "タイトル：Z → A",
   "store.filter": "フィルター",
+  "store.refineTitle": "セレクションを絞り込む",
+  "store.sortBy": "並び替え",
   "store.filterAndSort": "フィルター & ソート",
   "store.viewResults": "結果を見る",
   "store.empty.title": "このフィルターに合うクリエイションはありません",
