@@ -627,6 +627,22 @@ const en: Record<string, string> = {
   "checkout.ship.expressDesc": "Delivered within 24 hours.",
   "checkout.pay.awaiting": "Awaiting your transfer of {amount}",
   "checkout.pay.invoiceDue": "{amount} payable on receipt of the invoice",
+  "plp.breadcrumb": "Breadcrumb",
+  "plp.explore.eyebrow": "Continue exploring",
+  "plp.explore.title": "Explore the Maison’s worlds",
+  "plp.explore.all": "Shop the full collection",
+  "plp.alsoLike": "You may also like",
+  "plp.recent": "Recently viewed",
+  "plp.universes": "Our worlds",
+  "plp.help.title": "May we help you?",
+  "plp.help.consult": "Personal skin consultation",
+  "plp.help.consultCopy": "A few questions are enough to compose the ritual suited to your skin.",
+  "plp.help.consultCta": "Start the consultation",
+  "plp.help.advisor": "Client advisors",
+  "plp.help.advisorCopy": "Our team in Lausanne answers your questions about products, orders and rituals.",
+  "plp.help.delivery": "Delivery & returns",
+  "plp.help.deliveryCopy": "Complimentary delivery in Switzerland from CHF 1,000, with exclusive samples in every order.",
+  "plp.help.deliveryCta": "Delivery information",
 }
 
 export default en

@@ -29,7 +29,7 @@ const SKINCARE_COLUMNS: MenuColumn[] = [
       { labelKey: "nav.link.serums", handle: "luxury-facial-serums" },
       { labelKey: "nav.link.masks", handle: "luxury-face-masks" },
       { labelKey: "nav.link.peelings", handle: "luxury-facial-peelings" },
-      { labelKey: "nav.link.moisturisers", handle: "creams" },
+      { labelKey: "nav.link.moisturisers", handle: "cream" },
       { labelKey: "nav.link.eyeContour", handle: "eye-contour" },
       { labelKey: "nav.link.sunscreen", handle: "luxury-sunscreen-products" },
       { labelKey: "nav.link.bodyCare", handle: "body-care" },

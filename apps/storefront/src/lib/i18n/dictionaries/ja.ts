@@ -623,6 +623,22 @@ const ja: Record<string, string> = {
   "checkout.ship.expressDesc": "24時間以内にお届けします。",
   "checkout.pay.awaiting": "{amount} のお振込みをお待ちしております",
   "checkout.pay.invoiceDue": "{amount}（請求書到着後のお支払い）",
+  "plp.breadcrumb": "パンくずリスト",
+  "plp.explore.eyebrow": "さらに見る",
+  "plp.explore.title": "メゾンの世界を探索する",
+  "plp.explore.all": "すべてのコレクションを見る",
+  "plp.alsoLike": "こちらもおすすめ",
+  "plp.recent": "最近チェックしたアイテム",
+  "plp.universes": "カテゴリー",
+  "plp.help.title": "お手伝いできることはありますか？",
+  "plp.help.consult": "パーソナル肌診断",
+  "plp.help.consultCopy": "いくつかの質問に答えるだけで、あなたの肌に合うリチュアルをご提案します。",
+  "plp.help.consultCta": "診断をはじめる",
+  "plp.help.advisor": "カスタマーアドバイザー",
+  "plp.help.advisorCopy": "ローザンヌのチームが製品・ご注文・リチュアルに関するご質問にお答えします。",
+  "plp.help.delivery": "配送・返品",
+  "plp.help.deliveryCopy": "スイス国内はCHF 1,000以上で配送無料。すべてのご注文に限定サンプルをお付けします。",
+  "plp.help.deliveryCta": "配送について",
 }
 
 export default ja

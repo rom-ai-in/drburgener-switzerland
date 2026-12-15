@@ -4,6 +4,8 @@ import { notFound } from "next/navigation"
 import { getRegion } from "@lib/data/regions"
 import { getServerT } from "@lib/i18n/server"
 import StoreTemplate from "@modules/store/templates"
+import UniverseRail from "@modules/catalog/components/universe-rail"
+import ContinueExploring from "@modules/catalog/components/continue-exploring"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerT()
@@ -23,5 +25,11 @@ export default async function StorePage(props: {
     notFound()
   }
 
-  return <StoreTemplate currencyCode={region.currency_code} />
+  return (
+    <StoreTemplate
+      currencyCode={region.currency_code}
+      universes={<UniverseRail />}
+      after={<ContinueExploring countryCode={countryCode} showAlsoLike={false} />}
+    />
+  )
 }

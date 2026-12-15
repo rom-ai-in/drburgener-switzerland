@@ -1,6 +1,8 @@
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import SortSelect from "@modules/store/components/sort-select"
 import { getServerT } from "@lib/i18n/server"
+import Breadcrumbs from "@modules/catalog/components/breadcrumbs"
+import ContinueExploring from "@modules/catalog/components/continue-exploring"
 import { HttpTypes } from "@medusajs/types"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 import { SortOptions } from "@lib/util/sort-products"
@@ -28,32 +30,40 @@ export default async function CollectionTemplate({
   const pageNumber = page ? parseInt(page) : 1
 
   return (
-    <div className="content-container py-10 small:py-14">
-      {/* ── En-tête éditorial ── */}
-      <div className="mb-10 border-b border-hairline pb-7">
-        <p className="t-eyebrow">
-          {t("collections.eyebrow")}
-        </p>
-        <h1
-          className="mt-3 font-display text-4xl font-light leading-tight text-ink small:text-5xl"
-          data-testid="collection-page-title"
-        >
-          {collection.title}
-        </h1>
-      </div>
+    <div className="content-container">
+      <header className="pt-6 small:pt-8">
+        <Breadcrumbs
+          countryCode={countryCode}
+          label={t("plp.breadcrumb")}
+          items={[
+            { label: t("nav.home"), href: "/" },
+            { label: t("nav.side.boutique"), href: "/store" },
+            { label: collection.title },
+          ]}
+        />
+        <div className="border-b border-hairline pb-8 pt-8 small:pb-10 small:pt-12">
+          <p className="t-eyebrow">{t("collections.eyebrow")}</p>
+          <h1 className="mt-4 t-page-title" data-testid="collection-page-title">
+            {collection.title}
+          </h1>
+        </div>
+      </header>
 
-      {/* ── Tri — select luxe, zéro prix ── */}
-      <div className="mb-8 flex items-center justify-between gap-4">
+      <div className="flex h-14 items-center justify-end border-b border-hairline">
         <SortSelect current={sortBy} />
       </div>
 
-      <PaginatedProducts
-        sortBy={sortBy}
-        page={pageNumber}
-        collectionId={collection.id}
-        countryCode={countryCode}
-        optionValueIds={optionValueIds}
-      />
+      <div className="pb-16 pt-8 small:pb-24 small:pt-10">
+        <PaginatedProducts
+          sortBy={sortBy}
+          page={pageNumber}
+          collectionId={collection.id}
+          countryCode={countryCode}
+          optionValueIds={optionValueIds}
+        />
+      </div>
+
+      <ContinueExploring countryCode={countryCode} showAlsoLike={false} />
     </div>
   )
 }

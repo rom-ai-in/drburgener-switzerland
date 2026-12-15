@@ -623,6 +623,22 @@ const ar: Record<string, string> = {
   "checkout.ship.expressDesc": "يُسلَّم خلال 24 ساعة.",
   "checkout.pay.awaiting": "بانتظار تحويلك بقيمة {amount}",
   "checkout.pay.invoiceDue": "{amount} مستحقة الدفع عند استلام الفاتورة",
+  "plp.breadcrumb": "مسار التنقل",
+  "plp.explore.eyebrow": "تابع الاستكشاف",
+  "plp.explore.title": "اكتشف عوالم الدار",
+  "plp.explore.all": "تصفح المجموعة كاملة",
+  "plp.alsoLike": "قد يعجبك أيضًا",
+  "plp.recent": "شوهدت مؤخرًا",
+  "plp.universes": "عوالمنا",
+  "plp.help.title": "هل يمكننا مساعدتك؟",
+  "plp.help.consult": "استشارة شخصية للبشرة",
+  "plp.help.consultCopy": "بضعة أسئلة تكفي لتكوين الروتين المناسب لبشرتك.",
+  "plp.help.consultCta": "ابدأ الاستشارة",
+  "plp.help.advisor": "مستشارو العملاء",
+  "plp.help.advisorCopy": "يجيب فريقنا في لوزان عن أسئلتك حول المنتجات والطلبات والروتين.",
+  "plp.help.delivery": "التوصيل والإرجاع",
+  "plp.help.deliveryCopy": "توصيل مجاني داخل سويسرا ابتداءً من 1000 فرنك، مع عينات حصرية في كل طلب.",
+  "plp.help.deliveryCta": "معلومات التوصيل",
 }
 
 export default ar

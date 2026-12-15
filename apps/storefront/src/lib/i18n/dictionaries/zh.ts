@@ -623,6 +623,22 @@ const zh: Record<string, string> = {
   "checkout.ship.expressDesc": "24 小时内送达。",
   "checkout.pay.awaiting": "等待您的转账：{amount}",
   "checkout.pay.invoiceDue": "{amount}，收到发票后支付",
+  "plp.breadcrumb": "面包屑导航",
+  "plp.explore.eyebrow": "继续探索",
+  "plp.explore.title": "探索品牌的护肤世界",
+  "plp.explore.all": "浏览全部系列",
+  "plp.alsoLike": "您可能还喜欢",
+  "plp.recent": "最近浏览",
+  "plp.universes": "我们的系列",
+  "plp.help.title": "需要帮助吗？",
+  "plp.help.consult": "个性化肌肤咨询",
+  "plp.help.consultCopy": "只需回答几个问题，即可为您定制专属护肤仪式。",
+  "plp.help.consultCta": "开始咨询",
+  "plp.help.advisor": "客户顾问",
+  "plp.help.advisorCopy": "我们洛桑团队将解答您关于产品、订单与护肤仪式的问题。",
+  "plp.help.delivery": "配送与退货",
+  "plp.help.deliveryCopy": "瑞士境内满 CHF 1,000 免运费，每笔订单附赠专属小样。",
+  "plp.help.deliveryCta": "配送信息",
 }
 
 export default zh

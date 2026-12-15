@@ -627,6 +627,22 @@ const fr: Record<string, string> = {
   "checkout.ship.expressDesc": "Livrée sous 24 heures.",
   "checkout.pay.awaiting": "En attente de votre virement de {amount}",
   "checkout.pay.invoiceDue": "{amount} payable à réception de la facture",
+  "plp.breadcrumb": "Fil d’Ariane",
+  "plp.explore.eyebrow": "Poursuivre la découverte",
+  "plp.explore.title": "Explorer les univers de la Maison",
+  "plp.explore.all": "Voir toute la collection",
+  "plp.alsoLike": "Vous aimerez aussi",
+  "plp.recent": "Récemment consultés",
+  "plp.universes": "Nos univers",
+  "plp.help.title": "Pouvons-nous vous aider ?",
+  "plp.help.consult": "Consultation de peau personnalisée",
+  "plp.help.consultCopy": "Quelques questions suffisent pour composer le rituel adapté à votre peau.",
+  "plp.help.consultCta": "Commencer la consultation",
+  "plp.help.advisor": "Conseillers clientèle",
+  "plp.help.advisorCopy": "Notre équipe à Lausanne répond à vos questions sur les soins, les commandes et les rituels.",
+  "plp.help.delivery": "Livraison & retours",
+  "plp.help.deliveryCopy": "Livraison offerte en Suisse dès CHF 1 000, échantillons exclusifs dans chaque commande.",
+  "plp.help.deliveryCta": "Informations de livraison",
 }
 
 export default fr

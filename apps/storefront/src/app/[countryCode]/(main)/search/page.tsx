@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { getServerT } from "@lib/i18n/server"
+import ContinueExploring from "@modules/catalog/components/continue-exploring"
 import ProductPreview from "@modules/products/components/product-preview"
 import SearchForm from "@modules/search/components/search-form"
 
@@ -75,6 +76,9 @@ export default async function SearchPage(props: Props) {
           ))}
         </ul>
       )}
+      <div className="mt-16 small:mt-24">
+        <ContinueExploring countryCode={countryCode} showAlsoLike={false} />
+      </div>
     </div>
   )
 }

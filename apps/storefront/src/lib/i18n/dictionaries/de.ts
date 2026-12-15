@@ -627,6 +627,22 @@ const de: Record<string, string> = {
   "checkout.ship.expressDesc": "Zustellung innerhalb von 24 Stunden.",
   "checkout.pay.awaiting": "Ihre Überweisung von {amount} steht noch aus",
   "checkout.pay.invoiceDue": "{amount} zahlbar nach Erhalt der Rechnung",
+  "plp.breadcrumb": "Brotkrümelnavigation",
+  "plp.explore.eyebrow": "Weiter entdecken",
+  "plp.explore.title": "Die Welten der Maison entdecken",
+  "plp.explore.all": "Die gesamte Kollektion",
+  "plp.alsoLike": "Das könnte Ihnen auch gefallen",
+  "plp.recent": "Zuletzt angesehen",
+  "plp.universes": "Unsere Welten",
+  "plp.help.title": "Dürfen wir Ihnen helfen?",
+  "plp.help.consult": "Persönliche Hautberatung",
+  "plp.help.consultCopy": "Wenige Fragen genügen, um das passende Ritual für Ihre Haut zusammenzustellen.",
+  "plp.help.consultCta": "Beratung starten",
+  "plp.help.advisor": "Kundenberatung",
+  "plp.help.advisorCopy": "Unser Team in Lausanne beantwortet Ihre Fragen zu Pflege, Bestellungen und Ritualen.",
+  "plp.help.delivery": "Lieferung & Rücksendung",
+  "plp.help.deliveryCopy": "Kostenlose Lieferung in der Schweiz ab CHF 1’000, exklusive Muster in jeder Bestellung.",
+  "plp.help.deliveryCta": "Lieferinformationen",
 }
 
 export default de

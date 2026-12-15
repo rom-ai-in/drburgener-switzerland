@@ -623,6 +623,22 @@ const ko: Record<string, string> = {
   "checkout.ship.expressDesc": "24시간 이내 배송됩니다.",
   "checkout.pay.awaiting": "{amount} 이체를 기다리고 있습니다",
   "checkout.pay.invoiceDue": "{amount} 청구서 수령 후 결제",
+  "plp.breadcrumb": "현재 위치",
+  "plp.explore.eyebrow": "계속 둘러보기",
+  "plp.explore.title": "메종의 세계 둘러보기",
+  "plp.explore.all": "전체 컬렉션 보기",
+  "plp.alsoLike": "함께 보면 좋은 제품",
+  "plp.recent": "최근 본 제품",
+  "plp.universes": "카테고리",
+  "plp.help.title": "도움이 필요하신가요?",
+  "plp.help.consult": "맞춤 피부 상담",
+  "plp.help.consultCopy": "몇 가지 질문만으로 피부에 맞는 리추얼을 구성해 드립니다.",
+  "plp.help.consultCta": "상담 시작하기",
+  "plp.help.advisor": "고객 상담",
+  "plp.help.advisorCopy": "로잔 팀이 제품, 주문, 리추얼에 관한 문의에 답변해 드립니다.",
+  "plp.help.delivery": "배송 및 반품",
+  "plp.help.deliveryCopy": "스위스 내 CHF 1,000 이상 무료 배송, 모든 주문에 한정 샘플 증정.",
+  "plp.help.deliveryCta": "배송 안내",
 }
 
 export default ko

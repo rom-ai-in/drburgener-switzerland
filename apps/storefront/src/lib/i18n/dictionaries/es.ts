@@ -627,6 +627,22 @@ const es: Record<string, string> = {
   "checkout.ship.expressDesc": "Entrega en 24 horas.",
   "checkout.pay.awaiting": "A la espera de su transferencia de {amount}",
   "checkout.pay.invoiceDue": "{amount} a pagar a la recepción de la factura",
+  "plp.breadcrumb": "Ruta de navegación",
+  "plp.explore.eyebrow": "Siga descubriendo",
+  "plp.explore.title": "Explore los universos de la Maison",
+  "plp.explore.all": "Ver toda la colección",
+  "plp.alsoLike": "También le puede gustar",
+  "plp.recent": "Vistos recientemente",
+  "plp.universes": "Nuestros universos",
+  "plp.help.title": "¿Podemos ayudarle?",
+  "plp.help.consult": "Consulta personalizada de la piel",
+  "plp.help.consultCopy": "Bastan unas preguntas para componer el ritual adecuado para su piel.",
+  "plp.help.consultCta": "Iniciar la consulta",
+  "plp.help.advisor": "Asesores de clientes",
+  "plp.help.advisorCopy": "Nuestro equipo en Lausana responde a sus preguntas sobre productos, pedidos y rituales.",
+  "plp.help.delivery": "Envío y devoluciones",
+  "plp.help.deliveryCopy": "Envío gratuito en Suiza a partir de CHF 1.000, muestras exclusivas en cada pedido.",
+  "plp.help.deliveryCta": "Información de envío",
 }
 
 export default es

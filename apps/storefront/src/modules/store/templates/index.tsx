@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import type { SearchClient } from "instantsearch.js"
 import { Configure, InstantSearch } from "react-instantsearch"
 
@@ -20,7 +21,17 @@ const PRODUCT_LIMIT = 24
  *   avec slide CSS + inert — les sélections survivent à la fermeture) ;
  * - le tri reste visible dans la toolbar (desktop) et dans le drawer (mobile).
  */
-const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
+const StoreTemplate = ({
+  currencyCode,
+  universes,
+  after,
+}: {
+  currencyCode: string
+  /** tuiles d'univers (rendu serveur) sous l'en-tête */
+  universes?: React.ReactNode
+  /** suite de page (rendu serveur) : historique, services… */
+  after?: React.ReactNode
+}) => {
   const t = useT()
 
   return (
@@ -44,6 +55,10 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
         </Reveal>
       </section>
 
+      {universes && (
+        <div className="content-container pt-10 small:pt-12">{universes}</div>
+      )}
+
       {/* ── Grille plein écran + toolbar (possède le drawer de filtres) ── */}
       <div className="content-container py-10 small:py-14">
         <InstantSearch
@@ -61,6 +76,7 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
           </div>
         </InstantSearch>
       </div>
+      {after && <div className="content-container pt-4">{after}</div>}
     </div>
   )
 }

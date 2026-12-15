@@ -2,18 +2,26 @@ import { catName } from "@lib/i18n/core"
 import { getServerT } from "@lib/i18n/server"
 import { notFound } from "next/navigation"
 
+import { getCatalogMap } from "@lib/data/catalog-map"
+import { Universe, universeOf, universeHref } from "@lib/catalog/universes"
+import Breadcrumbs, { Crumb } from "@modules/catalog/components/breadcrumbs"
+import CategoryRail from "@modules/catalog/components/category-rail"
+import ContinueExploring from "@modules/catalog/components/continue-exploring"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import SortSelect from "@modules/store/components/sort-select"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 import { SortOptions } from "@lib/util/sort-products"
 
 /**
- * Page catégorie — langage store LV : en-tête éditorial (breadcrumb +
- * Cormorant + description), tri select luxe (JAMAIS de prix), grille
- * ratio naturel pleine largeur avec reveal, pagination chevrons fins.
- * L'ancien sidebar RefinementList (starter) est supprimé.
+ * Page catégorie — parcours Louis Vuitton, jamais d'impasse :
+ *  1. fil d'Ariane (Accueil / Boutique / univers / catégorie) + JSON-LD ;
+ *  2. surtitre univers + titre + description ;
+ *  3. carrousel des catégories sœurs (tuiles visuelles, courante en or) ;
+ *  4. barre collante : nombre de créations + tri (jamais de prix) ;
+ *  5. grille ratio naturel + pagination ;
+ *  6. suite : vous aimerez aussi · récemment consultés · autres univers ·
+ *     services de la maison.
  */
 export default async function CategoryTemplate({
   category,
@@ -28,94 +36,122 @@ export default async function CategoryTemplate({
   countryCode: string
   optionValueIds?: OptionValueIds
 }) {
-  const t = await getServerT()
-  const pageNumber = page ? parseInt(page) : 1
-  const sort = sortBy
-
   if (!category || !countryCode) notFound()
 
-  const parents = [] as HttpTypes.StoreProductCategory[]
+  const [t, map] = await Promise.all([getServerT(), getCatalogMap()])
+  const pageNumber = page ? parseInt(page) : 1
 
-  const getParents = (category: HttpTypes.StoreProductCategory) => {
-    if (category.parent_category) {
-      parents.push(category.parent_category)
-      getParents(category.parent_category)
-    }
+  // univers éditorial ; une catégorie à enfants (arborescence Medusa) devient
+  // son propre univers
+  const children = (category.category_children ?? []).filter(Boolean)
+  const universe: Universe | undefined = children.length
+    ? {
+        key: category.handle,
+        titleKey: `cat.${category.handle}`,
+        landing: category.handle,
+        handles: [category.handle, ...children.map((c) => c.handle)],
+      }
+    : universeOf(category.handle)
+
+  const parents: HttpTypes.StoreProductCategory[] = []
+  for (let p = category.parent_category; p; p = p.parent_category)
+    parents.unshift(p)
+
+  const title = catName(t, category)
+  const universeTitle = universe
+    ? children.length
+      ? title
+      : t(universe.titleKey)
+    : undefined
+
+  const crumbs: Crumb[] = [
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.side.boutique"), href: "/store" },
+    ...parents.map((p) => ({
+      label: catName(t, p),
+      href: `/categories/${p.handle}`,
+    })),
+  ]
+  if (
+    universe &&
+    !children.length &&
+    !parents.length &&
+    universe.landing !== category.handle
+  ) {
+    crumbs.push({ label: t(universe.titleKey), href: universeHref(universe) })
   }
+  crumbs.push({ label: title })
 
-  getParents(category)
+  const count =
+    map.get(category.handle)?.count ?? category.products?.length ?? 0
 
   return (
-    <div
-      className="content-container py-10 small:py-14"
-      data-testid="category-container"
-    >
-      {/* ── En-tête éditorial ── */}
-      <div className="mb-10 border-b border-hairline pb-7">
-        {parents.length > 0 && (
-          <div className="mb-3 flex flex-row items-center gap-2 t-label">
-            {parents.map((parent) => (
-              <span key={parent.id} className="flex items-center gap-2">
-                <LocalizedClientLink
-                  className="transition-colors hover:text-gold-deep"
-                  href={`/categories/${parent.handle}`}
-                >
-                  {catName(t, parent)}
-                </LocalizedClientLink>
-                <span aria-hidden>/</span>
-              </span>
-            ))}
+    <div data-testid="category-container">
+      <div className="content-container">
+        <header className="pt-6 small:pt-8">
+          <Breadcrumbs
+            items={crumbs}
+            countryCode={countryCode}
+            label={t("plp.breadcrumb")}
+          />
+          <div className="pb-8 pt-8 small:pb-10 small:pt-12">
+            {universeTitle && universeTitle !== title && (
+              <p className="t-eyebrow">{universeTitle}</p>
+            )}
+            <h1 className="mt-4 t-page-title" data-testid="category-page-title">
+              {title}
+            </h1>
+            {category.description && (
+              <p className="mt-5 max-w-2xl t-body">{category.description}</p>
+            )}
+          </div>
+        </header>
+
+        {universe && (
+          <div className="mb-10 small:mb-12">
+            <CategoryRail
+              universe={universe}
+              current={category.handle}
+              map={map}
+              t={t}
+            />
           </div>
         )}
-        <h1
-          className="font-display text-4xl font-light leading-tight text-ink small:text-5xl"
-          data-testid="category-page-title"
-        >
-          {catName(t, category)}
-        </h1>
-        {category.description && (
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
-            {category.description}
-          </p>
-        )}
       </div>
 
-      {/* ── Sous-catégories ── */}
-      {category.category_children && (
-        <div className="mb-9">
-          <ul className="grid grid-cols-1 gap-2.5 small:grid-cols-2">
-            {category.category_children?.map((c) => (
-              <li key={c.id}>
-                <LocalizedClientLink
-                  href={`/categories/${c.handle}`}
-                  className="group flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-gold-deep"
-                >
-                  {catName(t, c)}
-                  <span
-                    aria-hidden
-                    className="translate-x-0 text-gold-soft opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
-                  >
-                    →
-                  </span>
-                </LocalizedClientLink>
-              </li>
-            ))}
-          </ul>
+      {/* barre collante sous le header (compte + tri), limitée à la grille :
+          elle se retire avec les produits, jamais par-dessus la suite */}
+      <div>
+        <div className="sticky top-[104px] z-30 border-y border-hairline bg-ivory/95 backdrop-blur-sm">
+          <div className="content-container flex h-14 items-center justify-between gap-4">
+            <p className="t-label" data-testid="category-count">
+              {t("store.productsCount", { count })}
+            </p>
+            <SortSelect current={sortBy} />
+          </div>
         </div>
-      )}
 
-      {/* ── Tri — select luxe, zéro prix ── */}
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <SortSelect current={sort} />
+        <div className="content-container">
+          <div className="pb-16 pt-8 small:pb-24 small:pt-10">
+            <PaginatedProducts
+              sortBy={sortBy}
+              page={pageNumber}
+              categoryId={category.id}
+              countryCode={countryCode}
+              optionValueIds={optionValueIds}
+            />
+          </div>
+        </div>
       </div>
 
-      <PaginatedProducts
-        sortBy={sort}
-        page={pageNumber}
-        categoryId={category.id}
-        countryCode={countryCode}
-        optionValueIds={optionValueIds}
-      />
+      <div className="content-container">
+        <ContinueExploring
+          countryCode={countryCode}
+          categoryHandles={[category.handle]}
+          excludeIds={map.get(category.handle)?.productIds}
+          universe={universe?.key}
+        />
+      </div>
     </div>
   )
 }

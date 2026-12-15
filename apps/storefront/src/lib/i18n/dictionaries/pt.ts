@@ -627,6 +627,22 @@ const pt: Record<string, string> = {
   "checkout.ship.expressDesc": "Entrega em 24 horas.",
   "checkout.pay.awaiting": "A aguardar a sua transferência de {amount}",
   "checkout.pay.invoiceDue": "{amount} a pagar após receção da fatura",
+  "plp.breadcrumb": "Caminho de navegação",
+  "plp.explore.eyebrow": "Continue a descobrir",
+  "plp.explore.title": "Explore os universos da Maison",
+  "plp.explore.all": "Ver toda a coleção",
+  "plp.alsoLike": "Também poderá gostar",
+  "plp.recent": "Vistos recentemente",
+  "plp.universes": "Os nossos universos",
+  "plp.help.title": "Podemos ajudar?",
+  "plp.help.consult": "Consulta personalizada de pele",
+  "plp.help.consultCopy": "Bastam algumas perguntas para compor o ritual adequado à sua pele.",
+  "plp.help.consultCta": "Iniciar a consulta",
+  "plp.help.advisor": "Consultores de clientes",
+  "plp.help.advisorCopy": "A nossa equipa em Lausanne responde às suas questões sobre produtos, encomendas e rituais.",
+  "plp.help.delivery": "Entrega e devoluções",
+  "plp.help.deliveryCopy": "Entrega gratuita na Suíça a partir de CHF 1000, amostras exclusivas em cada encomenda.",
+  "plp.help.deliveryCta": "Informações de entrega",
 }
 
 export default pt
