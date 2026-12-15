@@ -33,6 +33,23 @@ export type SpaPartner = {
   country: string
   description: string
   image?: EditorialImage
+  /**
+   * URL `/maison/spas/<slug>` — CALCULÉ, jamais écrit dans les fichiers de
+   * langue : `withSpaSlugs()` (lib/content/editorial/spas.ts) le dérive du
+   * partenaire de même rang dans en.ts (spa-slug.ts) → identique ×10 langues.
+   */
+  slug?: string
+  /** Pays anglais en kebab-case (filtre `?country=` de /maison/spas) — calculé comme `slug`. */
+  countrySlug?: string
+}
+
+/** Texte long d'une page spa (copie du site d'origine, EN/FR uniquement). */
+export type SpaDetailNode =
+  | { type: "p"; text: string }
+  | { type: "list"; items: { term: string; text: string }[] }
+
+export type SpaDetail = {
+  blocks: { heading?: string; nodes: SpaDetailNode[] }[]
 }
 
 export type PressArticle = {

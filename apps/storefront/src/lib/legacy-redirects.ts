@@ -315,6 +315,97 @@ const CATEGORY_ARCHIVES: Record<string, string> = {
   "blogs": "/journal",
 }
 
+/** Legacy spa page segment (/spas/<country>/<hotel>/, EN + FR) -> /maison/spas/<slug>. */
+const SPA_HOTELS: Record<string, string> = {
+  "atlantis-hotel-dubai": "atlantis-the-palm-dubai",
+  "badrutts-palace-hotel-st-moritz": "badrutts-palace-hotel-st-moritz",
+  "burgenstock-hotel-alpine-spa": "burgenstock-hotel-alpine-spa-obburgen",
+  "chiva-som-hua-hin": "chiva-som-international-health-resort-hua-hin",
+  "chiva-som-international-health-resort-hua-hin": "chiva-som-international-health-resort-hua-hin",
+  "core-jeddah": "core-social-wellness-club-jeddah",
+  "core-social-wellness-club": "core-social-wellness-club-riyadh",
+  "core-social-wellness-club-jeddah": "core-social-wellness-club-jeddah",
+  "dangene-institute": "dangene-new-york",
+  "desert-rock-red-sea_en": "desert-rock-red-sea-umluj",
+  "dr-ramy-khoury-house-of-aeon": "house-of-aeon-beirut",
+  "four-seasons-bosphorus": "four-seasons-hotel-at-the-bosphorus-istanbul",
+  "four-seasons-hotel-abu-dhabi-at-al-maryah-island": "four-seasons-hotel-abu-dhabi",
+  "four-seasons-hotel-des-bergues-geneva": "four-seasons-hotel-des-bergues-geneva",
+  "four-seasons-hotel-des-bergues-geneva-2": "four-seasons-hotel-des-bergues-geneva",
+  "four-seasons-hotel-du-grand-cap-ferrat-seasonal": "four-seasons-grand-hotel-saint-jean-cap-ferrat",
+  "four-seasons-hotel-dubai": "four-seasons-resort-jumeirah-beach-dubai",
+  "four-seasons-hotel-george-v-paris": "four-seasons-hotel-george-v-paris",
+  "four-seasons-hotel-istanbul-at-the-bosphorus": "four-seasons-hotel-at-the-bosphorus-istanbul",
+  "four-seasons-hotel-london-at-tower-bridge": "four-seasons-hotel-tower-bridge-london",
+  "four-seasons-red-sea-at-shura-island": "four-seasons-red-sea-coast-shura-island",
+  "hotel-royal-savoy-lausanne": "hotel-royal-savoy-lausanne",
+  "house-of-aeon-beirut": "house-of-aeon-beirut",
+  "https-drburgener-com-spas-thailand-waldorf-astoria-bangkok": "waldorf-astoria-bangkok",
+  "isabel-kuwait": "isabel-kuwait-city",
+  "isabelles": "isabel-kuwait-city",
+  "island-shangri-la-hong-kong": "island-shangri-la-hong-kong",
+  "neovie-concept-beirut": "neovie-concept-beirut",
+  "raffles-al-areen-palace": "raffles-al-areen-palace-manama",
+  "raffles-jeddah": "raffles-jeddah",
+  "raffles-sentosa-singapore": "raffles-sentosa-singapore",
+  "retraite-privee-de-thuwal_fr": "thuwal-private-retreat",
+  "royal-atlantis": "atlantis-the-royal-dubai",
+  "royal-mansour-tamuda-bay": "royal-mansour-tamuda-bay-tetouan",
+  "shebara-resort-mer-rouge": "shebara-resort-red-sea-umluj",
+  "shebara-resort-red-sea": "shebara-resort-red-sea-umluj",
+  "six-senses-crans-montana-seasonal": "six-senses-crans-montana",
+  "six-senses-dubai": "six-senses-the-palm-dubai",
+  "six-senses-london": "six-senses-london",
+  "soins-de-luxe-four-seasons-grand-cap-ferrat-soins-saisonniers": "four-seasons-grand-hotel-saint-jean-cap-ferrat",
+  "the-alpina-hotel-gstaad-seasonal": "the-alpina-hotel-gstaad",
+  "the-raffles-doha": "the-raffles-doha",
+  "the-ritz-carlton-amaala": "the-ritz-carlton-red-sea-amaala",
+  "the-ritz-carlton-difc": "the-ritz-carlton-difc-dubai",
+  "the-royal-mansour": "the-royal-mansour-marrakesh",
+  "thuwal-private-retreat_en": "thuwal-private-retreat",
+  "velaa-private-island": "velaa-private-island-noonu-atoll",
+  "vella-private-island": "velaa-private-island-noonu-atoll",
+  "vendome-1-hotel": "vendome-1-hotel-paris",
+  "w-hotel-verbier": "w-hotel-verbier",
+  "waldorf-astoria-bangkok": "waldorf-astoria-bangkok",
+  "waldorf-astoria-osaka": "waldorf-astoria-osaka",
+}
+
+/** Legacy spa country segment (EN + FR WPML) -> ?country= filter of /maison/spas. */
+const SPA_COUNTRIES: Record<string, string> = {
+  "arabie-saoudite": "saudi-arabia",
+  "bahrain": "bahrain",
+  "bahrain-en": "bahrain",
+  "bahrain-en-2": "bahrain",
+  "emirats-arabes-unis-2": "united-arab-emirates",
+  "etats-unis": "united-states",
+  "france": "france",
+  "france2-en": "france",
+  "hong-kong": "hong-kong",
+  "japan": "japan",
+  "japon": "japan",
+  "kuwait": "kuwait",
+  "lebanon": "lebanon",
+  "liban": "lebanon",
+  "maldives": "maldives",
+  "maldives2": "maldives",
+  "maroc": "morocco",
+  "maroc-2": "morocco",
+  "morocco": "morocco",
+  "qatar": "qatar",
+  "qatar-en": "qatar",
+  "saudi-arabia": "saudi-arabia",
+  "singapore": "singapore",
+  "suisse": "switzerland",
+  "switzerland": "switzerland",
+  "thailand": "thailand",
+  "thailand2": "thailand",
+  "turkiye": "turkiye",
+  "united-arab-emirates": "united-arab-emirates",
+  "united-kingdom": "united-kingdom",
+  "united-states-en": "united-states",
+}
+
 /** First segments of the new routes: /fr/<one of these> is a live page (France region), never legacy. */
 const NEW_ROUTE_SEGMENTS = new Set<string>(["account", "cart", "categories", "checkout", "collections", "consultation", "contact", "journal", "maison", "order", "privacy", "products", "reset-password", "returns", "rituals", "search", "shipping", "store", "terms", "verify-account"])
 
@@ -324,6 +415,19 @@ const RITUAL_MAP = new Map(Object.entries(RITUALS))
 const POST_MAP = new Map(Object.entries(POSTS))
 const EXACT_MAP = new Map(Object.entries(EXACT))
 const CATEGORY_ARCHIVE_MAP = new Map(Object.entries(CATEGORY_ARCHIVES))
+const SPA_HOTEL_MAP = new Map(Object.entries(SPA_HOTELS))
+const SPA_COUNTRY_MAP = new Map(Object.entries(SPA_COUNTRIES))
+
+/** /spas/<country>[,<country2>]/<hotel>/ -> spa page, else country filter, else spa list. */
+function resolveSpa(country?: string, hotel?: string): string {
+  const slug = hotel ? SPA_HOTEL_MAP.get(hotel) : undefined
+  if (slug) return `/maison/spas/${slug}`
+  for (const c of (country || "").split(",")) {
+    const cs = SPA_COUNTRY_MAP.get(c)
+    if (cs) return `/maison/spas?country=${cs}`
+  }
+  return "/maison/spas"
+}
 
 const YEAR = /^(19|20)\d\d$/
 const WP_SITEMAP = /^\/(fr\/)?(sitemap_index|[a-z_]+-sitemap\d*)\.xml$/i
@@ -371,9 +475,11 @@ function resolveSegments(segs: string[]): string | null {
     case "boutique":
       return "/store"
     case "spas":
+      return resolveSpa(s[1], s[2])
     case "featured_item":
+      return resolveSpa(undefined, s[1])
     case "featured_item_category":
-      return "/maison/spas"
+      return resolveSpa(s[1])
     case "rituals":
     case "rituels": {
       const slug = s[1] ? RITUAL_MAP.get(s[1]) : undefined
@@ -462,4 +568,6 @@ export const LEGACY_DATA = {
   products: PRODUCTS,
   categories: CATEGORIES,
   exact: EXACT,
+  spaHotels: SPA_HOTELS,
+  spaCountries: SPA_COUNTRIES,
 }

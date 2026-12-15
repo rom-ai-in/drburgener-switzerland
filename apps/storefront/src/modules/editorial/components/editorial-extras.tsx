@@ -55,9 +55,12 @@ export async function EditorialProducts({
 export function EditorialPartners({
   partners,
   title,
+  discoverLabel,
 }: {
   partners?: SpaPartner[]
   title: string
+  /** libellé du lien vers la page du spa (cartes avec `slug`) */
+  discoverLabel?: string
 }) {
   if (!partners?.length) return null
   return (
@@ -65,7 +68,7 @@ export function EditorialPartners({
       <Reveal className="text-center">
         <h2 className="t-section-title">{title}</h2>
       </Reveal>
-      <SpaFinder partners={partners} />
+      <SpaFinder partners={partners} discoverLabel={discoverLabel} />
     </section>
   )
 }

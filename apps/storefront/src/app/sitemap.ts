@@ -7,6 +7,7 @@ import {
 } from "@lib/util/site"
 import type { MetadataRoute } from "next"
 import { getEditorialSource } from "@lib/content/editorial"
+import { spaSlug } from "@lib/content/editorial/spa-slug"
 
 // Le sitemap est généré à la requête : le build ne doit JAMAIS appeler
 // le backend (build de démo derrière tunnel Cloudflare = ETIMEDOUT au
@@ -66,9 +67,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: g === "rituals" ? 0.7 : 0.5,
       })),
   )
+  // Pages spa partenaires (slugs calculés sur la liste anglaise, ×10 langues)
+  const spaPaths = (editorial.maison.spas?.partners ?? []).map((p) => ({
+    path: `/maison/spas/${spaSlug(p)}`,
+    changeFrequency: "monthly" as Freq,
+    priority: 0.4,
+  }))
 
   const staticEntries = () =>
-    [...STATIC_PATHS, ...editorialPaths].map((s) => ({
+    [...STATIC_PATHS, ...editorialPaths, ...spaPaths].map((s) => ({
       url: `${origin}/${DEFAULT_COUNTRY_CODE}${s.path}`,
       lastModified: now,
       changeFrequency: s.changeFrequency,

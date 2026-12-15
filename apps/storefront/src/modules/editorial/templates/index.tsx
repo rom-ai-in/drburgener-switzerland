@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 
 import { getEditorial } from "@lib/content/editorial"
+import { withSpaSlugs } from "@lib/content/editorial/spas"
 import { getServerT } from "@lib/i18n/server"
 import ContactForm from "@modules/contact/components/contact-form"
 import type {
@@ -155,7 +156,11 @@ export async function EditorialPageTemplate({
       </nav>
       <EditorialHero page={page} />
       <EditorialSections page={page} stepLabel={L.step} discoverLabel={L.discover} />
-      <EditorialPartners partners={page.partners} title={L.partnersByCountry} />
+      <EditorialPartners
+        partners={page.partners && (await withSpaSlugs(page.partners))}
+        title={L.partnersByCountry}
+        discoverLabel={L.discover}
+      />
       <EditorialPress articles={page.articles} readLabel={L.readArticle} />
       <EditorialProducts
         handles={page.productHandles}
