@@ -176,7 +176,7 @@ const CartDropdown = ({
                 {cartState && cartState.items?.length ? (
                   <>
                     {/* articles */}
-                    <ul className="drawer-body no-scrollbar flex-1 overflow-y-auto">
+                    <ul className="drawer-body no-scrollbar flex-1 overflow-y-auto overscroll-contain">
                       {[...cartState.items]
                         .sort((a, b) =>
                           (a.created_at ?? "") > (b.created_at ?? "") ? -1 : 1

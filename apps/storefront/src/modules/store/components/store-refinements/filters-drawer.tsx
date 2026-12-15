@@ -95,7 +95,7 @@ const FiltersDrawer = ({
             </div>
 
             {/* corps — tri (mobile) puis filtres */}
-            <div className="drawer-body flex-1 overflow-y-auto pb-12 no-scrollbar">
+            <div className="drawer-body flex-1 overflow-y-auto overscroll-contain pb-12 no-scrollbar">
               <div className="border-b border-hairline py-6 small:hidden">
                 <span className="t-eyebrow mb-4 block">
                   {t("store.sortBy")}

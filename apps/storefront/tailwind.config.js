@@ -129,6 +129,10 @@ module.exports = {
         ],
       },
       keyframes: {
+        "overlay-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
         "page-in": {
           "0%": { opacity: "0", transform: "translateY(6px)" },
           "100%": { opacity: "1", transform: "none" },
@@ -209,6 +213,7 @@ module.exports = {
         },
       },
       animation: {
+        "overlay-in": "overlay-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards",
         "page-in": "page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards",
         ring: "ring 2.2s cubic-bezier(0.5, 0, 0.5, 1) infinite",
         "fade-in-right":

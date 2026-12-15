@@ -68,7 +68,7 @@ export default function NavigationProgress() {
         if (!active) return
         set(0, 0)
         bar.style.opacity = "1"
-        requestAnimationFrame(() => set(0.25, 400))
+        requestAnimationFrame(() => active && set(0.25, 400))
         trickle = window.setInterval(() => {
           // approche asymptotique de 92 % : ne paraît jamais « bloqué »
           set(value + (0.92 - value) * 0.12, 400)

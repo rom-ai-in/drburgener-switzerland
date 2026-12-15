@@ -8,6 +8,8 @@
     /* la gouttière de défilement reste réservée : ouvrir un calque (scroll
        verrouillé) ne fait plus « sauter » la page de 15 px */
     scrollbar-gutter: stable;
+    /* ancres et focus clavier jamais masqués sous le header collant */
+    scroll-padding-top: 7.5rem;
     -webkit-tap-highlight-color: transparent;
     text-size-adjust: 100%;
   }

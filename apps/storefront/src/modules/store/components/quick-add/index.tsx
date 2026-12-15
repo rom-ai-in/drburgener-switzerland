@@ -26,7 +26,7 @@ const QuickAdd = ({ handle }: { handle: string }) => {
     try {
       const variantId = await getDefaultVariantId(handle)
       if (!variantId) {
-        router.push(`/products/${handle}`)
+        router.push(`/${countryCode}/products/${handle}`)
         return
       }
       await addToCart({ variantId, quantity: 1, countryCode })
@@ -34,7 +34,7 @@ const QuickAdd = ({ handle }: { handle: string }) => {
       setState("added")
       setTimeout(() => setState("idle"), 1600)
     } catch {
-      router.push(`/products/${handle}`)
+      router.push(`/${countryCode}/products/${handle}`)
     }
   }
 

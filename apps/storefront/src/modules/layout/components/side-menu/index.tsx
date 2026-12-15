@@ -1,6 +1,5 @@
 "use client"
 
-import useToggleState from "@lib/hooks/use-toggle-state"
 import { useT } from "@lib/i18n"
 import { ArrowRightMini, XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
@@ -9,8 +8,7 @@ import { clx } from "@modules/common/components/ui"
 import { useEffect, useRef, useState } from "react"
 import { useOverlay } from "@lib/hooks/use-overlay"
 import { createPortal } from "react-dom"
-import CountrySelect from "../country-select"
-import LanguageSelect from "../language-select"
+import MenuPreferences from "./menu-preferences"
 import { Locale } from "@lib/data/locales"
 
 type SideMenuProps = {
@@ -68,8 +66,6 @@ const SideMenu = ({
   maisonItems = [],
 }: SideMenuProps) => {
   const t = useT()
-  const countryToggleState = useToggleState()
-  const languageToggleState = useToggleState()
   const [open, setOpen] = useState(false)
   // Lien choisi : le contenu du menu s'efface, le panneau reste en place
   // jusqu'à ce que la nouvelle page soit rendue (fermeture au changement de
@@ -171,7 +167,7 @@ const SideMenu = ({
               {/* Navigation — cascade fade-up */}
               <nav
                 className={clx(
-                  "drawer-body flex-1 overflow-y-auto pb-8 pt-7 transition-opacity duration-300 ease-luxury",
+                  "drawer-body no-scrollbar flex-1 overflow-y-auto overscroll-contain pb-8 pt-7 transition-opacity duration-300 ease-luxury",
                   leaving && "opacity-0"
                 )}
               >
@@ -228,46 +224,12 @@ const SideMenu = ({
 
               {/* Pied : langue, pays, copyright */}
               <div className="drawer-body border-t border-hairline py-5">
-                <div className="flex flex-col">
-                  {!!locales?.length && (
-                    <div
-                      className="flex min-h-[48px] items-center justify-between"
-                      onMouseEnter={languageToggleState.open}
-                      onMouseLeave={languageToggleState.close}
-                    >
-                      <LanguageSelect
-                        toggleState={languageToggleState}
-                        locales={locales}
-                        currentLocale={currentLocale}
-                      />
-                      <ArrowRightMini
-                        className={clx(
-                          "text-ink-muted transition-transform duration-150",
-                          languageToggleState.state ? "-rotate-90" : ""
-                        )}
-                      />
-                    </div>
-                  )}
-                  <div
-                    className="flex min-h-[48px] items-center justify-between"
-                    onMouseEnter={countryToggleState.open}
-                    onMouseLeave={countryToggleState.close}
-                  >
-                    {regions && (
-                      <CountrySelect
-                        toggleState={countryToggleState}
-                        regions={regions}
-                      />
-                    )}
-                    <ArrowRightMini
-                      className={clx(
-                        "text-ink-muted transition-transform duration-150",
-                        countryToggleState.state ? "-rotate-90" : ""
-                      )}
-                    />
-                  </div>
-                </div>
-                <span className="mt-4 block t-label">
+                <MenuPreferences
+                  locales={locales}
+                  currentLocale={currentLocale}
+                  regions={regions}
+                />
+                <span className="mt-5 block t-label">
                   © {new Date().getFullYear()} Dr Burgener Switzerland
                 </span>
               </div>

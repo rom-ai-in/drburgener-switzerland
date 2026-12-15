@@ -27,10 +27,10 @@ const Modal = ({
       <Dialog as="div" className="relative z-[75]" onClose={close}>
         <Transition.Child
           as={Fragment}
-          enter="ease-out duration-300"
+          enter="transition duration-500 ease-luxury"
           enterFrom="opacity-0"
           enterTo="opacity-100"
-          leave="ease-in duration-200"
+          leave="transition duration-300 ease-luxury"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
@@ -49,12 +49,12 @@ const Modal = ({
           >
             <Transition.Child
               as={Fragment}
-              enter="ease-out duration-300"
-              enterFrom="opacity-0 scale-95"
-              enterTo="opacity-100 scale-100"
-              leave="ease-in duration-200"
-              leaveFrom="opacity-100 scale-100"
-              leaveTo="opacity-0 scale-95"
+              enter="transition duration-500 ease-luxury"
+              enterFrom="opacity-0 translate-y-3"
+              enterTo="opacity-100 translate-y-0"
+              leave="transition duration-300 ease-luxury"
+              leaveFrom="opacity-100 translate-y-0"
+              leaveTo="opacity-0 translate-y-3"
             >
               <Dialog.Panel
                 data-testid={dataTestId}

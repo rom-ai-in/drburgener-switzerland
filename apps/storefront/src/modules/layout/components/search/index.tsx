@@ -67,7 +67,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto overscroll-contain">
         {!hasInput ? (
           <p
             className="px-6 py-8 text-center text-meta text-ink-muted"

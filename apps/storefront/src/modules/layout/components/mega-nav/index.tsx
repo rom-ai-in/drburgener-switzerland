@@ -41,6 +41,8 @@ export default function MegaNav({ items }: { items: MegaNavItem[] }) {
   // après un clic : pas de réouverture avant que le pointeur ne sorte
   const suppressed = useRef(false)
   const triggerRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+  // focus rendu au déclencheur par Échap : ne pas rouvrir le panneau
+  const skipFocusOpen = useRef(false)
   const pathname = usePathname()
 
   const clearTimers = () => {
@@ -82,6 +84,7 @@ export default function MegaNav({ items }: { items: MegaNavItem[] }) {
       if (e.key !== "Escape") return
       const id = active
       closeNow()
+      skipFocusOpen.current = true
       triggerRefs.current[id]?.focus()
     }
     document.addEventListener("keydown", onKey)
@@ -137,6 +140,10 @@ export default function MegaNav({ items }: { items: MegaNavItem[] }) {
                 href={item.href}
                 onClick={onLinkClick}
                 onFocus={(e: React.FocusEvent<HTMLAnchorElement>) => {
+                  if (skipFocusOpen.current) {
+                    skipFocusOpen.current = false
+                    return
+                  }
                   if (e.currentTarget.matches(":focus-visible")) {
                     clearTimers()
                     setActive(item.id)

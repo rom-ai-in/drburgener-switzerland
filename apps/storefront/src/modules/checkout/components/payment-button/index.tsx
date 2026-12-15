@@ -48,7 +48,8 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
           data-testid={dataTestId}
         />
       )
-    case isManual(paymentSession?.provider_id):
+    case isManual(paymentSession?.provider_id) ||
+      !!paymentSession?.provider_id?.startsWith("pp_bank-transfer"):
       return (
         <ManualTestPaymentButton notReady={notReady} data-testid={dataTestId} />
       )

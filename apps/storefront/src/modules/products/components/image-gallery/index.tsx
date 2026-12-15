@@ -3,7 +3,8 @@
 import { HttpTypes } from "@medusajs/types"
 import { useT } from "@lib/i18n"
 import { clx } from "@modules/common/components/ui"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { useOverlay } from "@lib/hooks/use-overlay"
 
 /**
  * Galerie PDP — maison de luxe.
@@ -25,21 +26,32 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
     [images.length]
   )
 
+  // Échap, scroll verrouillé, focus piégé/rendu : comportement canonique
+  const panelRef = useRef<HTMLDivElement>(null)
+  useOverlay({ open: lightbox !== null, onClose: close, panelRef })
+
+  // flèches clavier
   useEffect(() => {
     if (lightbox === null) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close()
       if (e.key === "ArrowRight") step(1)
       if (e.key === "ArrowLeft") step(-1)
     }
     document.addEventListener("keydown", onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    return () => {
-      document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = prev
-    }
-  }, [lightbox, close, step])
+    return () => document.removeEventListener("keydown", onKey)
+  }, [lightbox, step])
+
+  // balayage horizontal (mobile) : photo suivante / précédente
+  const touchX = useRef<number | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchX.current = e.touches[0]?.clientX ?? null
+  }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return
+    const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current
+    touchX.current = null
+    if (Math.abs(dx) > 48 && images.length > 1) step(dx < 0 ? 1 : -1)
+  }
 
   if (!images.length) return null
 
@@ -88,11 +100,15 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
       {/* ---------- LIGHTBOX ---------- */}
       {lightbox !== null && (
         <div
+          ref={panelRef}
           role="dialog"
           aria-modal="true"
+          aria-label={t("pdp.openPhoto", { n: lightbox + 1 })}
           data-testid="gallery-lightbox"
-          className="fixed inset-0 z-[90] flex flex-col bg-noir/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex animate-overlay-in flex-col bg-noir/95 backdrop-blur-sm"
           onClick={close}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
           {/* barre supérieure */}
           <div
@@ -137,10 +153,12 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
 
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
             <img
+              key={lightbox}
               src={images[lightbox].url!}
               alt=""
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[82vh] max-w-[88vw] object-contain"
+              className="max-h-[82vh] max-w-[88vw] animate-overlay-in select-none object-contain"
+              draggable={false}
             />
 
             <button

@@ -41,7 +41,7 @@ export default async function RootLayout(props: {
             jamais masquer le contenu — override de sécurité. */}
         <noscript>
           <style>
-            {`[data-reveal], .reveal-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }`}
+            {`[data-reveal], .reveal-stagger > *, [data-fade-img] { opacity: 1 !important; transform: none !important; transition: none !important; }`}
           </style>
         </noscript>
       </head>

@@ -117,18 +117,26 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
-        disabled={disabled || isLoading}
+        disabled={disabled}
         aria-busy={isLoading || undefined}
-        className={buttonVariants({ variant, size, className })}
+        aria-disabled={isLoading || undefined}
+        className={buttonVariants({
+          variant,
+          size,
+          // en cours : pleine opacité (≠ désactivé), clics neutralisés,
+          // largeur conservée (le libellé reste en place, masqué)
+          className: clsx("relative", isLoading && "pointer-events-none cursor-wait", className),
+        })}
         {...props}
+        onClick={isLoading ? (e) => e.preventDefault() : props.onClick}
       >
-        {isLoading ? (
-          <span
-            aria-hidden
-            className="h-3.5 w-3.5 animate-spin rounded-full border border-current border-t-transparent"
-          />
-        ) : (
-          children
+        {/* display:contents → mise en page des enfants inchangée ;
+            visibility héritée → libellé masqué sans changer la largeur */}
+        <span className={clsx("contents", isLoading && "invisible")}>{children}</span>
+        {isLoading && (
+          <span aria-hidden className="absolute inset-0 flex items-center justify-center">
+            <span className="h-3.5 w-3.5 animate-spin rounded-full border border-current border-t-transparent" />
+          </span>
         )}
       </button>
     )

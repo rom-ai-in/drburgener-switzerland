@@ -31,6 +31,7 @@ const SortSelect = ({ current }: { current?: SortOptions }) => {
       params.delete("sortBy")
     }
     const queryString = params.toString()
+    window.dispatchEvent(new Event("drb:navigate"))
     router.push(queryString ? `${pathname}?${queryString}` : pathname)
   }
 

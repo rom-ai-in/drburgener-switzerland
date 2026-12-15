@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
 import PlaceholderImage from "@modules/common/icons/placeholder-image"
 
@@ -27,6 +27,12 @@ export default function CardImage({
   natural?: boolean
 }) {
   const [failed, setFailed] = useState(false)
+  // fondu d'apparition au chargement (pas d'image qui « claque ») ; une
+  // image déjà en cache (complete avant hydratation) est montrée d'emblée
+  const [loaded, setLoaded] = useState(false)
+  const ref = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true)
+  }, [])
 
   if (failed || !src) {
     return natural ? (
@@ -47,12 +53,16 @@ export default function CardImage({
       loading="eager"
       decoding="async"
       draggable={false}
+      ref={ref}
+      data-fade-img
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={
+      className={[
         natural
-          ? "h-auto w-full"
-          : "absolute inset-0 h-full w-full object-contain object-center transition-transform duration-900 ease-luxury group-hover:scale-[1.03]"
-      }
+          ? "h-auto w-full transition-opacity duration-600 ease-luxury"
+          : "absolute inset-0 h-full w-full object-contain object-center transition-[opacity,transform] duration-900 ease-luxury group-hover:scale-[1.03]",
+        loaded ? "opacity-100" : "opacity-0",
+      ].join(" ")}
     />
   )
 }

@@ -1,7 +1,7 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
 import { getPaymentInfo, isStripeLike } from "@lib/constants"
-import { paymentTitle } from "@lib/util/payment-title"
+import { paymentDescription, paymentTitle } from "@lib/util/payment-title"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -233,7 +233,10 @@ const Payment = ({
                       <CreditCard />
                     )}
                   </Container>
-                  <Text>{t("checkout.anotherStep")}</Text>
+                  <Text>
+                    {paymentDescription(t, activeSession?.provider_id) ||
+                      t("checkout.anotherStep")}
+                  </Text>
                 </div>
               </div>
             </div>

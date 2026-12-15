@@ -29,6 +29,7 @@ export function Pagination({
     // d'URL côté SSR (risque d'hydratation), comportement identique.
     const params = new URLSearchParams(window.location.search)
     params.set("page", newPage.toString())
+    window.dispatchEvent(new Event("drb:navigate"))
     router.push(`${pathname}?${params.toString()}`)
   }
 
