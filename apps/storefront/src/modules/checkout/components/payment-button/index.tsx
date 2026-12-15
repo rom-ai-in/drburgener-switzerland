@@ -15,19 +15,35 @@ import { useT } from "@lib/i18n"
 type PaymentButtonProps = {
   cart: HttpTypes.StoreCart
   "data-testid": string
+  /** Champs obligatoires du checkout (CGV, « comment nous avez-vous connus ») non remplis */
+  blocked?: boolean
+  /** id de l'élément qui explique visiblement pourquoi le bouton est désactivé */
+  blockedReasonId?: string
+  /** Enregistre les champs complémentaires ; false = ne pas passer commande */
+  onBeforePlaceOrder?: () => Promise<boolean>
 }
+
+type GuardProps = Pick<
+  PaymentButtonProps,
+  "blocked" | "blockedReasonId" | "onBeforePlaceOrder"
+>
 
 const PaymentButton: React.FC<PaymentButtonProps> = ({
   cart,
   "data-testid": dataTestId,
+  blocked = false,
+  blockedReasonId,
+  onBeforePlaceOrder,
 }) => {
-    const t = useT()
+  const t = useT()
   const notReady =
     !cart ||
     !cart.shipping_address ||
     !cart.billing_address ||
     !cart.email ||
     (cart.shipping_methods?.length ?? 0) < 1
+
+  const guard: GuardProps = { blocked, blockedReasonId, onBeforePlaceOrder }
 
   const paymentSession = cart.payment_collection?.payment_sessions?.[0]
 
@@ -38,12 +54,13 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
           notReady={notReady}
           cart={cart}
           data-testid={dataTestId}
+          {...guard}
         />
       )
     case isAdyen(paymentSession?.provider_id):
       return (
         <AdyenPaymentButton
-          notReady={notReady}
+          notReady={notReady || blocked}
           cart={cart}
           data-testid={dataTestId}
         />
@@ -51,7 +68,11 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
     case isManual(paymentSession?.provider_id) ||
       !!paymentSession?.provider_id?.startsWith("pp_bank-transfer"):
       return (
-        <ManualTestPaymentButton notReady={notReady} data-testid={dataTestId} />
+        <ManualTestPaymentButton
+          notReady={notReady}
+          data-testid={dataTestId}
+          {...guard}
+        />
       )
     default:
       return <Button disabled>{t("checkout.selectPayment")}</Button>
@@ -62,11 +83,14 @@ const StripePaymentButton = ({
   cart,
   notReady,
   "data-testid": dataTestId,
+  blocked = false,
+  blockedReasonId,
+  onBeforePlaceOrder,
 }: {
   cart: HttpTypes.StoreCart
   notReady: boolean
   "data-testid"?: string
-}) => {
+} & GuardProps) => {
   const t = useT()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -88,11 +112,16 @@ const StripePaymentButton = ({
   const disabled = !stripe || !elements ? true : false
 
   const handlePayment = async () => {
-    if (!stripe || !elements || !cart) {
+    if (!stripe || !elements || !cart || blocked) {
       return
     }
 
     setSubmitting(true)
+
+    if (onBeforePlaceOrder && !(await onBeforePlaceOrder())) {
+      setSubmitting(false)
+      return
+    }
 
     await stripe
       .confirmPayment({
@@ -158,7 +187,9 @@ const StripePaymentButton = ({
   return (
     <>
       <Button
-        disabled={disabled || notReady}
+        disabled={disabled || notReady || blocked}
+        aria-disabled={disabled || notReady || blocked}
+        aria-describedby={blocked ? blockedReasonId : undefined}
         onClick={handlePayment}
         size="large"
         isLoading={submitting}
@@ -174,7 +205,12 @@ const StripePaymentButton = ({
   )
 }
 
-const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
+const ManualTestPaymentButton = ({
+  notReady,
+  blocked = false,
+  blockedReasonId,
+  onBeforePlaceOrder,
+}: { notReady: boolean; "data-testid"?: string } & GuardProps) => {
   const t = useT()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -189,8 +225,15 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
       })
   }
 
-  const handlePayment = () => {
+  const handlePayment = async () => {
+    if (blocked) return
+
     setSubmitting(true)
+
+    if (onBeforePlaceOrder && !(await onBeforePlaceOrder())) {
+      setSubmitting(false)
+      return
+    }
 
     onPaymentCompleted()
   }
@@ -198,7 +241,9 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
   return (
     <>
       <Button
-        disabled={notReady}
+        disabled={notReady || blocked}
+        aria-disabled={notReady || blocked}
+        aria-describedby={blocked ? blockedReasonId : undefined}
         isLoading={submitting}
         onClick={handlePayment}
         size="large"

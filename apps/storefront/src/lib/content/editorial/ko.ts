@@ -1043,6 +1043,7 @@ const content: EditorialContent = {
       articles: [
         {
           publication: "Harper’s Bazaar",
+          url: "/media/docs/15-05-2026-Harpers-Bazaar.pdf",
           title: "세계 스파 여행: 마라케시와 Royal Mansour Spa",
           date: "2026년 9월 30일",
           excerpt: "Harper’s Bazaar는 독자들을 마라케시로 안내하여, Dr Burgener Switzerland가 Haute Couture 웰니스 경험을 선보이는 Royal Mansour 스파의 내부를 소개합니다.",
@@ -1053,6 +1054,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Madame Figaro",
+          url: "/media/docs/19-05-2026-Madame-Figaro.pdf",
           title: "아름다운 휴식처: Royal Mansour",
           date: "2026년 9월 30일",
           excerpt: "Madame Figaro는 Beautiful Escapes 지면에서 Dr Burgener Switzerland의 Haute Couture 웰니스 경험이 펼쳐지는 Royal Mansour를 소개합니다.",
@@ -1063,6 +1065,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Do It In Paris",
+          url: "/media/docs/15-04-2026-Do-it-In-Paris.pdf",
           title: "Royal Mansour Marrakech: 궁극의 프린세스 경험",
           date: "2026년 9월 30일",
           excerpt: "Do It In Paris가 Royal Mansour Marrakech에서의 머무름과 Dr Burgener Switzerland 트리트먼트를 제공하는 그 스파의 이야기를 전합니다.",
@@ -1083,6 +1086,7 @@ const content: EditorialContent = {
         },
         {
           publication: "뉴스",
+          url: "/media/docs/CP_LIBAN_2026_EN.pdf",
           title: "Dr Burgener Switzerland, 레바논 론칭",
           date: "2026년 8월 27일",
           excerpt: "Dr Burgener Switzerland가 베이루트의 House of Aeon과 Neovie Concept에 진출하여, Dr Pauline Burgener의 고향에 스위스 스킨케어 과학을 전합니다.",
@@ -1093,6 +1097,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Focus — Made in Switzerland",
+          url: "/media/docs/2606_BIL_CHB_Made-in-Switzerland.pdf",
           title: "롱제비티 시대의 스위스 코스메틱",
           date: "2026년 7월 10일",
           excerpt: "Dr Pauline Burgener가 피부 롱제비티, 피부·마이크로바이옴·후성유전학 분석, 그리고 개인 맞춤에서 인공지능의 역할에 대해 이야기합니다. “노화를 멈출 수는 없지만, 더 아름답게 나이 들기 위해 삶의 방식에 변화를 줄 수는 있습니다.”",
@@ -1103,6 +1108,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Festival de Cannes",
+          url: "/media/docs/CP_Cannes_2026_EN.pdf",
           title: "칸 2026",
           date: "2026년 6월 15일",
           excerpt: "제79회 칸 영화제, 크루아제트의 Dr Burgener Switzerland.",

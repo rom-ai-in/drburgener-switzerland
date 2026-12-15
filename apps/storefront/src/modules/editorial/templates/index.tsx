@@ -2,11 +2,14 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 
 import { getEditorial } from "@lib/content/editorial"
+import { getServerT } from "@lib/i18n/server"
+import ContactForm from "@modules/contact/components/contact-form"
 import type {
   EditorialContent,
   EditorialPage,
 } from "@lib/content/editorial/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { buttonVariants } from "@modules/common/components/ui"
 import { Reveal, RevealGroup } from "@modules/common/components/reveal"
 import {
   EditorialCta,
@@ -18,6 +21,59 @@ import {
   EditorialPress,
   EditorialProducts,
 } from "@modules/editorial/components/editorial-extras"
+
+/** Menu des soins B-mediC (PDF du site actuel) + site de la clinique. */
+async function ClinicResources() {
+  const t = await getServerT()
+  return (
+    <section className="content-container section border-t border-hairline" data-testid="clinic-resources">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 small:grid-cols-2">
+        <div className="panel flex flex-col items-start gap-y-4">
+          <p className="t-eyebrow">B-mediC</p>
+          <h2 className="t-block-title">{t("clinic.menu.title")}</h2>
+          <p className="t-body">{t("clinic.menu.copy")}</p>
+          <a
+            href="/media/docs/20-05-2024_Drb_HC_MENU_B-MEDIC.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "secondary", className: "mt-2" })}
+          >
+            {t("clinic.menu.cta")}
+          </a>
+          <p className="t-meta">{t("clinic.menu.note")}</p>
+        </div>
+        <div className="panel flex flex-col items-start gap-y-4">
+          <p className="t-eyebrow">maison-b.ch</p>
+          <h2 className="t-block-title">{t("clinic.site.title")}</h2>
+          <p className="t-body">{t("clinic.site.copy")}</p>
+          <a
+            href="https://maison-b.ch"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "secondary", className: "mt-2" })}
+          >
+            {t("clinic.site.cta")}
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Demande de programme Haute Couture (formulaire du site actuel). */
+async function HauteCoutureRequest() {
+  const t = await getServerT()
+  return (
+    <section className="content-container section border-t border-hairline" data-testid="haute-couture-request">
+      <div className="mx-auto max-w-3xl">
+        <p className="t-eyebrow">Haute Couture</p>
+        <h2 className="t-section-title mt-4">{t("hc.request.title")}</h2>
+        <p className="t-body mt-5 max-w-xl">{t("hc.request.copy")}</p>
+        <ContactForm subject="Haute Couture" />
+      </div>
+    </section>
+  )
+}
 
 export type EditorialGroup = "maison" | "rituals" | "journal"
 
@@ -107,6 +163,8 @@ export async function EditorialPageTemplate({
         title={L.shopTheRitual}
       />
       <EditorialCta page={page} />
+      {group === "maison" && slug === "haute-couture" && <HauteCoutureRequest />}
+      {group === "maison" && slug === "clinic" && <ClinicResources />}
       <EditorialSiblings content={content} group={group} current={slug} />
     </article>
   )

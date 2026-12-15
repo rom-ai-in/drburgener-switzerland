@@ -4,6 +4,8 @@ import { getServerT } from "@lib/i18n/server"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Reveal } from "@modules/common/components/reveal"
 
+import FounderFilm from "./founder-film"
+
 /**
  * Le mot de la fondatrice — portrait de Dr Pauline Burgener à son bureau,
  * lettre à la première personne (texte du site actuel) et signature
@@ -48,7 +50,8 @@ export default async function FounderLetter() {
               <span className="t-meta mt-1 block">{t("home.founder.role")}</span>
             </figcaption>
           </figure>
-          <div className="mt-10">
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <FounderFilm />
             <LocalizedClientLink href="/maison/history" className="t-link">
               {t("home.founder.cta")}
             </LocalizedClientLink>

@@ -1,9 +1,7 @@
 import { getServerT } from "@lib/i18n/server"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { CONTACT } from "@lib/contact"
 
-const PHONE = "+41213290305"
-const PHONE_LABEL = "+41 21 329 03 05"
-const EMAIL = "moments@drburgener.com"
 
 /**
  * « Nous pouvons vous aider » (LV : « May we help you? ») — conseil de peau,
@@ -26,10 +24,10 @@ export default async function ClientServices() {
       copy: t("plp.help.advisorCopy"),
       cta: (
         <span className="flex flex-col items-start gap-y-1">
-          <a href={`tel:${PHONE}`} className="t-link">
-            {PHONE_LABEL}
+          <a href={CONTACT.phoneHref} className="t-link">
+            {CONTACT.phoneLabel}
           </a>
-          <a href={`mailto:${EMAIL}`} className="t-link">
+          <a href={`mailto:${CONTACT.email}`} className="t-link">
             {t("help.contact")}
           </a>
         </span>

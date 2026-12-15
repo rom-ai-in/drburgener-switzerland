@@ -1042,6 +1042,7 @@ const content: EditorialContent = {
       articles: [
         {
           publication: "Harper’s Bazaar",
+          url: "/media/docs/15-05-2026-Harpers-Bazaar.pdf",
           title: "环球水疗之旅：马拉喀什与 Royal Mansour Spa",
           date: "2026年9月30日",
           excerpt: "Harper’s Bazaar 带领读者走进马拉喀什 Royal Mansour 水疗中心，Dr Burgener Switzerland 在此呈献其 Haute Couture 养生体验。",
@@ -1052,6 +1053,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Madame Figaro",
+          url: "/media/docs/19-05-2026-Madame-Figaro.pdf",
           title: "美丽之旅：Royal Mansour",
           date: "2026年9月30日",
           excerpt: "Madame Figaro 在 Beautiful Escapes 专栏中介绍 Royal Mansour——Dr Burgener Switzerland Haute Couture 养生体验的所在之地。",
@@ -1062,6 +1064,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Do It In Paris",
+          url: "/media/docs/15-04-2026-Do-it-In-Paris.pdf",
           title: "Royal Mansour Marrakech：极致公主体验",
           date: "2026年9月30日",
           excerpt: "Do It In Paris 讲述了在 Royal Mansour Marrakech 的一次旅居及其水疗中心，那里提供 Dr Burgener Switzerland 护理。",
@@ -1082,6 +1085,7 @@ const content: EditorialContent = {
         },
         {
           publication: "品牌动态",
+          url: "/media/docs/CP_LIBAN_2026_EN.pdf",
           title: "Dr Burgener Switzerland 登陆黎巴嫩",
           date: "2026年8月27日",
           excerpt: "Dr Burgener Switzerland 登陆贝鲁特，入驻 House of Aeon 与 Neovie Concept，将瑞士护肤科学带到 Pauline Burgener 博士的出生之地。",
@@ -1092,6 +1096,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Focus — Made in Switzerland",
+          url: "/media/docs/2606_BIL_CHB_Made-in-Switzerland.pdf",
           title: "长寿时代的瑞士护肤",
           date: "2026年7月10日",
           excerpt: "Pauline Burgener 博士畅谈肌肤长效年轻、肌肤、微生物组与表观遗传学分析，以及人工智能在个性化中的作用。“我们无法阻止衰老，但可以改变生活方式，让自己更优雅地老去。”",
@@ -1102,6 +1107,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Festival de Cannes",
+          url: "/media/docs/CP_Cannes_2026_EN.pdf",
           title: "戛纳 2026",
           date: "2026年6月15日",
           excerpt: "Dr Burgener Switzerland 亮相第 79 届戛纳电影节，于十字大道之上。",

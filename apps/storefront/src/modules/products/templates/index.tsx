@@ -5,6 +5,7 @@ import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductRitual from "@modules/products/components/product-ritual"
 import ProductTabs from "@modules/products/components/product-tabs"
+import ShareProduct from "@modules/products/components/share-product"
 import ProductInfo from "@modules/products/templates/product-info"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
@@ -59,6 +60,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           <ProductActions product={product} region={region} />
           <ProductOnboardingCta />
           <ProductTabs product={product} />
+          <ShareProduct title={product.title ?? ""} image={product.thumbnail} />
         </div>
       </div>
 

@@ -1043,6 +1043,7 @@ const content: EditorialContent = {
       articles: [
         {
           publication: "Harper’s Bazaar",
+          url: "/media/docs/15-05-2026-Harpers-Bazaar.pdf",
           title: "世界のスパを巡る旅：マラケシュと Royal Mansour Spa",
           date: "2026年9月30日",
           excerpt: "Harper’s Bazaar は読者をマラケシュへと誘い、Dr Burgener Switzerland が Haute Couture ウェルネス体験を手がける Royal Mansour のスパの内側をご紹介しています。",
@@ -1053,6 +1054,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Madame Figaro",
+          url: "/media/docs/19-05-2026-Madame-Figaro.pdf",
           title: "美しき逃避行：Royal Mansour",
           date: "2026年9月30日",
           excerpt: "Madame Figaro は「Beautiful Escapes」のページで、Dr Burgener Switzerland による Haute Couture ウェルネス体験の舞台、Royal Mansour を取り上げています。",
@@ -1063,6 +1065,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Do It In Paris",
+          url: "/media/docs/15-04-2026-Do-it-In-Paris.pdf",
           title: "Royal Mansour Marrakech：究極のプリンセス体験",
           date: "2026年9月30日",
           excerpt: "Do It In Paris が、Royal Mansour Marrakech での滞在と、Dr Burgener Switzerland のトリートメントをご提供するそのスパについて綴っています。",
@@ -1083,6 +1086,7 @@ const content: EditorialContent = {
         },
         {
           publication: "ニュース",
+          url: "/media/docs/CP_LIBAN_2026_EN.pdf",
           title: "Dr Burgener Switzerland、レバノンに上陸",
           date: "2026年8月27日",
           excerpt: "Dr Burgener Switzerland はベイルートの House of Aeon と Neovie Concept に上陸し、Dr Pauline Burgener の生まれ故郷にスイスのスキンケアサイエンスをお届けします。",
@@ -1093,6 +1097,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Focus — Made in Switzerland",
+          url: "/media/docs/2606_BIL_CHB_Made-in-Switzerland.pdf",
           title: "ロンジェビティの時代のスイスコスメティクス",
           date: "2026年7月10日",
           excerpt: "Dr Pauline Burgener が、肌のロンジェビティ、肌・マイクロバイオーム・エピジェネティクスの分析、そしてパーソナライゼーションにおける人工知能の役割について語ります。「老化を止めることはできません。けれども、より美しく年齢を重ねるために、生き方に働きかけることはできるのです。」",
@@ -1103,6 +1108,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Festival de Cannes",
+          url: "/media/docs/CP_Cannes_2026_EN.pdf",
           title: "カンヌ 2026",
           date: "2026年6月15日",
           excerpt: "第79回カンヌ国際映画祭、クロワゼットに佇む Dr Burgener Switzerland。",

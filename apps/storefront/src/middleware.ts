@@ -1,5 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
+import { resolveLegacyRedirect } from "@lib/legacy-redirects"
 
 const BACKEND_URL =
   process.env.MEDUSA_BACKEND_URL || process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
@@ -100,6 +101,29 @@ async function getCountryCode(
  * Middleware to handle region selection and onboarding status.
  */
 export async function middleware(request: NextRequest) {
+  // Legacy WordPress/WooCommerce URLs (EN at root, FR under /fr/) -> permanent
+  // redirect to the new routes, before any country-prefix logic. Map lookups only.
+  const legacyTarget = resolveLegacyRedirect(
+    request.nextUrl.pathname,
+    request.nextUrl.search
+  )
+  if (legacyTarget) {
+    return NextResponse.redirect(new URL(legacyTarget, request.nextUrl.origin), 301)
+  }
+
+  // Slash final : retiré ici (skipTrailingSlashRedirect dans next.config) pour
+  // que les anciennes URL WordPress (« /product/x/ ») n'aient qu'UN saut 301.
+  if (
+    request.nextUrl.pathname.length > 1 &&
+    request.nextUrl.pathname.endsWith("/") &&
+    !request.nextUrl.pathname.startsWith("/_next")
+  ) {
+    // URL standard (et non nextUrl.clone() : NextURL remet le slash final)
+    const url = new URL(request.url)
+    url.pathname = url.pathname.replace(/\/+$/, "")
+    return NextResponse.redirect(url.toString(), 308)
+  }
+
   // A file name only, like /robots.txt. A "." in an earlier segment, like /_2010_.html/store, is a page.
   if (/\.[a-z0-9]+$/i.test(request.nextUrl.pathname)) {
     return NextResponse.next()

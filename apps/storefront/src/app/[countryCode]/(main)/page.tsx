@@ -17,6 +17,9 @@ import GoodSkincare from "@modules/home/components/good-skincare"
 import MaisonWorld from "@modules/home/components/maison-world"
 import PressStrip from "@modules/home/components/press-strip"
 import TreatmentFilms from "@modules/home/components/treatment-films"
+import GiftIdeas from "@modules/home/components/gift-ideas"
+import HauteCoutureBlock from "@modules/home/components/haute-couture"
+import TimeRenewPush from "@modules/home/components/time-renew"
 
 export const dynamic = "force-dynamic"
 
@@ -142,10 +145,16 @@ export default async function Home(props: {
         </div>
       </section>
 
+      <TimeRenewPush region={region} />
+
       <GoodSkincare />
 
+      <FounderLetter />
+
+      <GiftIdeas />
+
       {/* ── The Collection ── */}
-      <section className="section bg-ivory">
+      <section className="section bg-ivory-deep">
         <div className="content-container">
           <Reveal className="mb-10 flex items-end justify-between gap-6">
             <div>
@@ -177,12 +186,12 @@ export default async function Home(props: {
         </div>
       </section>
 
-      <FounderLetter />
+      <HauteCoutureBlock />
 
       <TreatmentFilms />
 
       {/* ── The Campaign — triptyque lifestyle ── */}
-      <section className="section bg-ivory-deep" data-testid="campaign-section">
+      <section className="section bg-ivory" data-testid="campaign-section">
         <div className="content-container">
           <Reveal className="mb-11 text-center">
             <p className="t-eyebrow mb-4">
@@ -244,12 +253,20 @@ export default async function Home(props: {
               <p className="mt-6 max-w-md text-body leading-relaxed text-ivory/75">
                 {t("home.clinic.copy")}
               </p>
-              <LocalizedClientLink
-                href="/contact"
-                className={buttonVariants({ variant: "inverse", className: "mt-10" })}
-              >
-                {t("home.clinic.cta")}
-              </LocalizedClientLink>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <LocalizedClientLink
+                  href="/maison/clinic"
+                  className={buttonVariants({ variant: "inverse" })}
+                >
+                  {t("home.clinic.cta")}
+                </LocalizedClientLink>
+                <LocalizedClientLink
+                  href="/consultation"
+                  className="t-link text-ivory decoration-ivory hover:text-gold-soft hover:decoration-gold-soft"
+                >
+                  {t("home.clinic.book")}
+                </LocalizedClientLink>
+              </div>
             </div>
           </RevealGroup>
         </div>

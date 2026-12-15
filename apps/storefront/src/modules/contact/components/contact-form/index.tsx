@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react"
 
+import { CONTACT } from "@lib/contact"
 import { useT } from "@lib/i18n"
 import { buttonVariants } from "@modules/common/components/ui"
 
@@ -11,46 +12,89 @@ const inputCls =
 
 const labelCls = "t-label mb-1.5 block"
 
-export default function ContactForm() {
+// créneaux de rappel du formulaire du site actuel
+const SLOTS = ["morning", "noon", "afternoon", "evening"] as const
+
+/**
+ * Formulaire de contact — mêmes champs que le site actuel (prénom*, nom,
+ * téléphone, e-mail*, créneau préféré, message). Envoi par le client
+ * e-mail (mailto) tant qu'aucun service d'envoi n'est branché.
+ */
+export default function ContactForm({ subject: subjectPrefix }: { subject?: string } = {}) {
   const t = useT()
   const [sent, setSent] = useState(false)
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
-    const name = String(f.get("name") ?? "")
-    const email = String(f.get("email") ?? "")
-    const message = String(f.get("message") ?? "")
-    const subject = encodeURIComponent(`Website contact — ${name}`)
-    const body = encodeURIComponent(`${message}\n\n—\n${name}\n${email}`)
-    window.location.href = `mailto:moments@drburgener.com?subject=${subject}&body=${body}`
+    const get = (k: string) => String(f.get(k) ?? "").trim()
+    const name = [get("first_name"), get("last_name")].filter(Boolean).join(" ")
+    const slot = get("slot")
+    const lines = [
+      get("message"),
+      "",
+      "—",
+      name,
+      get("email"),
+      get("phone"),
+      slot ? `${t("contact.slot")} : ${t(`contact.slot.${slot}`)}` : "",
+    ].filter((l, i) => l !== "" || i < 2)
+    const subject = encodeURIComponent(`${subjectPrefix ?? "Website contact"} — ${name}`)
+    const body = encodeURIComponent(lines.join("\n"))
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
     setSent(true)
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-y-7" data-testid="contact-form">
+    <form onSubmit={onSubmit} className="mt-8 grid grid-cols-1 gap-x-6 gap-y-7 small:grid-cols-2" data-testid="contact-form">
       <div>
-        <label htmlFor="cf-name" className={labelCls}>
-          {t("contact.name")}
+        <label htmlFor="cf-first" className={labelCls}>
+          {t("account.register.firstName")} *
         </label>
-        <input id="cf-name" name="name" required className={inputCls} placeholder={t("contact.yourName")} />
+        <input id="cf-first" name="first_name" required autoComplete="given-name" className={inputCls} />
+      </div>
+      <div>
+        <label htmlFor="cf-last" className={labelCls}>
+          {t("account.register.lastName")}
+        </label>
+        <input id="cf-last" name="last_name" autoComplete="family-name" className={inputCls} />
       </div>
       <div>
         <label htmlFor="cf-email" className={labelCls}>
-          {t("contact.email")}
+          {t("contact.email")} *
         </label>
         <input
           id="cf-email"
           name="email"
           type="email"
           required
+          autoComplete="email"
           className={inputCls}
           placeholder={t("contact.emailPlaceholder")}
         />
       </div>
       <div>
+        <label htmlFor="cf-phone" className={labelCls}>
+          {t("account.register.phone")}
+        </label>
+        <input id="cf-phone" name="phone" type="tel" autoComplete="tel" className={inputCls} />
+      </div>
+      <fieldset className="small:col-span-2">
+        <legend className={labelCls}>{t("contact.slot")}</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {SLOTS.map((s) => (
+            <label key={s} className="cursor-pointer">
+              <input type="radio" name="slot" value={s} className="peer sr-only" />
+              <span className="flex min-h-[44px] items-center border border-hairline px-4 text-xs uppercase tracking-caps text-ink-soft transition-colors duration-200 hover:border-gold-deep peer-checked:border-ink peer-checked:bg-ink peer-checked:text-ivory peer-focus-visible:ring-1 peer-focus-visible:ring-gold-deep">
+                {t(`contact.slot.${s}`)}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="small:col-span-2">
         <label htmlFor="cf-message" className={labelCls}>
-          {t("contact.message")}
+          {t("contact.message")} *
         </label>
         <textarea
           id="cf-message"
@@ -61,17 +105,16 @@ export default function ContactForm() {
           placeholder={t("contact.messagePlaceholder")}
         />
       </div>
-      <button
-        type="submit"
-        className={buttonVariants({ className: "self-start" })}
-      >
-        {t("contact.send")}
-      </button>
-      {sent && (
-        <p className="t-meta" data-testid="contact-form-sent">
-          {t("contact.sentNote")}
-        </p>
-      )}
+      <div className="flex flex-col items-start gap-y-4 small:col-span-2">
+        <button type="submit" className={buttonVariants()}>
+          {t("contact.send")}
+        </button>
+        {sent && (
+          <p className="t-meta" role="status" data-testid="contact-form-sent">
+            {t("contact.sentNote")}
+          </p>
+        )}
+      </div>
     </form>
   )
 }

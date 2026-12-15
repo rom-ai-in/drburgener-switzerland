@@ -15,6 +15,12 @@ import {
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "./locale-actions"
+import {
+  type CheckoutExtras,
+  isHeardAbout,
+  readCheckoutExtras,
+  toMetadataPatch,
+} from "@lib/util/checkout-extras"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -112,6 +118,59 @@ export async function updateCart(data: HttpTypes.StoreUpdateCart) {
       return cart
     })
     .catch(medusaError)
+}
+
+/**
+ * Enregistre les champs complémentaires du checkout dans `cart.metadata`
+ * (recopié dans `order.metadata` à la complétion). Lit d'abord la metadata
+ * courante (sans cache) et FUSIONNE : aucune autre clé n'est écrasée.
+ * L'horodatage CGV est posé côté serveur à la première acceptation, puis
+ * conservé ; décocher le supprime.
+ */
+export async function updateCheckoutExtras(
+  input: Omit<CheckoutExtras, "termsAcceptedAt"> & { termsAccepted: boolean }
+): Promise<{ ok: true; termsAcceptedAt: string } | { ok: false; error: string }> {
+  try {
+    const cartId = await getCartId()
+
+    if (!cartId) {
+      throw new Error("No existing cart found when saving checkout details")
+    }
+
+    const headers = {
+      ...(await getAuthHeaders()),
+    }
+
+    const { cart: current } = await sdk.client.fetch<HttpTypes.StoreCartResponse>(
+      `/store/carts/${cartId}`,
+      {
+        method: "GET",
+        query: { fields: "id,metadata" },
+        headers,
+        cache: "no-store",
+      }
+    )
+
+    const existing = (current?.metadata ?? {}) as Record<string, unknown>
+    const previous = readCheckoutExtras(existing)
+    const termsAcceptedAt = input.termsAccepted
+      ? previous.termsAcceptedAt || new Date().toISOString()
+      : ""
+
+    const patch = toMetadataPatch({
+      heardAbout: isHeardAbout(input.heardAbout) ? input.heardAbout : "",
+      heardAboutSpa: String(input.heardAboutSpa ?? ""),
+      orderNotes: String(input.orderNotes ?? ""),
+      newsletterOptIn: input.newsletterOptIn === true,
+      termsAcceptedAt,
+    })
+
+    await updateCart({ metadata: { ...existing, ...patch } })
+
+    return { ok: true, termsAcceptedAt }
+  } catch (e: unknown) {
+    return { ok: false, error: e instanceof Error ? e.message : String(e) }
+  }
 }
 
 export async function addToCart({

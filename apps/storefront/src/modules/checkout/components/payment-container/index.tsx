@@ -4,13 +4,12 @@ import React, { useContext } from "react"
 
 import Radio from "@modules/common/components/radio"
 
-import { getPaymentInfo, isManual } from "@lib/constants"
+import { getPaymentInfo } from "@lib/constants"
 import { useT } from "@lib/i18n"
 import { paymentDescription, paymentTitle } from "@lib/util/payment-title"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import SkeletonCardDetails from "@modules/skeletons/components/skeleton-card-details"
 import { PaymentElement } from "@stripe/react-stripe-js"
-import PaymentTest from "../payment-test"
 import { StripeContext } from "../payment-wrapper/stripe-wrapper"
 
 type PaymentContainerProps = {
@@ -26,7 +25,6 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
   disabled = false,
   children,
 }) => {
-  const isDevelopment = process.env.NODE_ENV === "development"
   const t = useT()
   const paymentInfo = getPaymentInfo(paymentProviderId)
 
@@ -56,17 +54,11 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
               </Text>
             )}
           </div>
-          {isManual(paymentProviderId) && isDevelopment && (
-            <PaymentTest className="hidden small:block" />
-          )}
         </div>
         <span className="justify-self-end text-ink">
           {paymentInfo?.icon}
         </span>
       </div>
-      {isManual(paymentProviderId) && isDevelopment && (
-        <PaymentTest className="small:hidden text-2xs" />
-      )}
       {children}
     </RadioGroupOption>
   )

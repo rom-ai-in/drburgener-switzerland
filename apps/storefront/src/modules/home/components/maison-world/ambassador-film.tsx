@@ -4,16 +4,24 @@ import Image from "next/image"
 import { useState } from "react"
 
 import { useT } from "@lib/i18n"
+import { useConsent } from "@lib/hooks/use-consent"
 
 const VIDEO_ID = "fRQoqQ0cLpc"
 
 /**
  * Film de l'ambassadrice — façade légère : poster local + bouton ; le lecteur
  * YouTube (domaine sans cookie) n'est chargé qu'au clic.
+ *
+ * Consentement : aucun contenu YouTube n'est chargé sans action. Le clic vaut
+ * accord explicite POUR CE FILM uniquement (non mémorisé, ne modifie pas le
+ * choix global). Tant que « marketing » n'est pas accordé, une mention sous
+ * le bouton prévient que la lecture passe par YouTube (Google).
  */
 export default function AmbassadorFilm() {
   const t = useT()
+  const { has } = useConsent()
   const [open, setOpen] = useState(false)
+  const needsNote = !has("marketing")
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-noir">
       {open ? (
@@ -29,6 +37,7 @@ export default function AmbassadorFilm() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t("home.world.ambPlay")}
+          aria-describedby={needsNote ? "drb-amb-consent-note" : undefined}
           className="group absolute inset-0 block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-soft"
         >
           <Image
@@ -48,6 +57,14 @@ export default function AmbassadorFilm() {
               <path d="M4 2.5v11l9-5.5z" />
             </svg>
           </span>
+          {needsNote && (
+            <span
+              id="drb-amb-consent-note"
+              className="absolute inset-x-0 bottom-0 block bg-noir/70 px-4 py-2.5 text-center text-xs leading-snug text-ivory"
+            >
+              {t("consent.youtubeNote")}
+            </span>
+          )}
         </button>
       )}
     </div>

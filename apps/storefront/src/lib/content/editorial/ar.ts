@@ -1042,6 +1042,7 @@ const content: EditorialContent = {
       articles: [
         {
           publication: "Harper’s Bazaar",
+          url: "/media/docs/15-05-2026-Harpers-Bazaar.pdf",
           title: "جولة حول العالم في المنتجعات الصحية: مراكش وRoyal Mansour Spa",
           date: "30 سبتمبر 2026",
           excerpt: "تصطحب Harper’s Bazaar قرّاءها إلى مراكش، داخل منتجع Royal Mansour الصحي، حيث توقّع Dr Burgener Switzerland تجربتها للعافية Haute Couture.",
@@ -1052,6 +1053,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Madame Figaro",
+          url: "/media/docs/19-05-2026-Madame-Figaro.pdf",
           title: "ملاذات جميلة: Royal Mansour",
           date: "30 سبتمبر 2026",
           excerpt: "في صفحات Beautiful Escapes، تسلّط Madame Figaro الضوء على Royal Mansour، الإطار الذي يحتضن تجربة العافية Haute Couture من Dr Burgener Switzerland.",
@@ -1062,6 +1064,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Do It In Paris",
+          url: "/media/docs/15-04-2026-Do-it-In-Paris.pdf",
           title: "Royal Mansour Marrakech: تجربة الأميرات المثلى",
           date: "30 سبتمبر 2026",
           excerpt: "تروي Do It In Paris حكاية إقامة في Royal Mansour Marrakech ومنتجعه الصحي، حيث تُقدَّم علاجات Dr Burgener Switzerland.",
@@ -1082,6 +1085,7 @@ const content: EditorialContent = {
         },
         {
           publication: "أخبار",
+          url: "/media/docs/CP_LIBAN_2026_EN.pdf",
           title: "Dr Burgener Switzerland تنطلق في لبنان",
           date: "27 أغسطس 2026",
           excerpt: "تصل Dr Burgener Switzerland إلى بيروت، في House of Aeon وNeovie Concept، حاملةً علومها السويسرية في العناية بالبشرة إلى البلد الذي وُلدت فيه الدكتورة Pauline Burgener.",
@@ -1092,6 +1096,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Focus — Made in Switzerland",
+          url: "/media/docs/2606_BIL_CHB_Made-in-Switzerland.pdf",
           title: "مستحضرات التجميل السويسرية في عصر طول العمر",
           date: "10 يوليو 2026",
           excerpt: "تتحدّث الدكتورة Pauline Burgener عن طول عمر البشرة، وتحليل البشرة والميكروبيوم وعلم التخلّق، ودور الذكاء الاصطناعي في التخصيص. «لا يمكننا إيقاف الشيخوخة، لكن بوسعنا أن نؤثّر في طريقة عيشنا لنتقدّم في العمر على نحو أفضل.»",
@@ -1102,6 +1107,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Festival de Cannes",
+          url: "/media/docs/CP_Cannes_2026_EN.pdf",
           title: "كان 2026",
           date: "15 يونيو 2026",
           excerpt: "Dr Burgener Switzerland في الدورة التاسعة والسبعين لمهرجان كان السينمائي، على الكروازيت.",

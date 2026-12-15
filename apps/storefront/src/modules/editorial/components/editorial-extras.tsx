@@ -1,4 +1,5 @@
 import { listProducts } from "@lib/data/products"
+import SpaFinder from "./spa-finder"
 import { getRegion } from "@lib/data/regions"
 import type { PressArticle, SpaPartner } from "@lib/content/editorial/types"
 import ProductPreview from "@modules/products/components/product-preview"
@@ -59,43 +60,12 @@ export function EditorialPartners({
   title: string
 }) {
   if (!partners?.length) return null
-  const groups = new Map<string, SpaPartner[]>()
-  partners.forEach((p) => {
-    groups.set(p.country, [...(groups.get(p.country) ?? []), p])
-  })
   return (
     <section className="content-container section border-t border-hairline" data-testid="editorial-partners">
       <Reveal className="text-center">
         <h2 className="t-section-title">{title}</h2>
       </Reveal>
-      <div className="mx-auto mt-14 max-w-5xl space-y-16">
-        {Array.from(groups.entries()).map(([country, list]) => (
-          <div key={country}>
-            <p className="t-eyebrow border-b border-hairline pb-4">{country}</p>
-            <ul className="mt-8 grid gap-x-10 gap-y-10 small:grid-cols-2">
-              {list.map((p) => (
-                <li key={p.name} className="flex gap-5">
-                  {p.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={p.image.src}
-                      alt={p.image.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-28 w-24 shrink-0 object-cover small:h-32 small:w-28"
-                    />
-                  )}
-                  <div>
-                    <h3 className="t-item-title">{p.name}</h3>
-                    <p className="t-label mt-1">{p.city}</p>
-                    <p className="t-body mt-3">{p.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <SpaFinder partners={partners} />
     </section>
   )
 }

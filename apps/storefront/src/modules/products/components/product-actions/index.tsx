@@ -13,6 +13,8 @@ import { isEqual } from "lodash"
 import { useParams, usePathname } from "next/navigation"
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
+import QuantityStepper from "@modules/common/components/quantity-stepper"
+import AdvisorLine from "./advisor-line"
 import MobileActions from "./mobile-actions"
 import StickyBar from "../sticky-bar"
 import { useRouter } from "next/navigation"
@@ -49,6 +51,7 @@ export default function ProductActions({
   )
   const [isUrlVariantApplied, setIsUrlVariantApplied] = useState(false)
   const [isAdding, setIsAdding] = useState(false)
+  const [quantity, setQuantity] = useState(1)
   const countryCode = useParams().countryCode as string
 
   const selectedVariant = useMemo(() => {
@@ -125,7 +128,7 @@ export default function ProductActions({
 
     await addToCart({
       variantId: selectedVariant.id,
-      quantity: 1,
+      quantity,
       countryCode,
     })
     notifyCartUpdated()
@@ -158,7 +161,7 @@ export default function ProductActions({
             name="variant_id"
             value={isValidVariant ? selectedVariant?.id ?? "" : ""}
           />
-          <input type="hidden" name="quantity" value="1" />
+          <input type="hidden" name="quantity" value={quantity} />
           <div>
             {(product.variants?.length ?? 0) > 1 && (
               <div className="flex flex-col gap-y-4">
@@ -200,26 +203,34 @@ export default function ProductActions({
             </p>
           )}
 
-          <Button
-            type="submit"
-            disabled={
-              !inStock ||
-              !selectedVariant ||
-              !!disabled ||
-              isAdding ||
-              !isValidVariant
-            }
-            variant="primary"
-            className="mt-6 w-full"
-            isLoading={isAdding}
-            data-testid="add-product-button"
-          >
-            {!selectedVariant
-              ? t("common.selectVariant")
-              : !inStock || !isValidVariant
-              ? t("common.outOfStock")
-              : t("pdp.addToBag")}
-          </Button>
+          <div className="mt-6 flex items-stretch gap-x-3">
+            <QuantityStepper
+              value={quantity}
+              onChange={setQuantity}
+              disabled={!inStock || !!disabled || isAdding || !isValidVariant}
+            />
+            <Button
+              type="submit"
+              disabled={
+                !inStock ||
+                !selectedVariant ||
+                !!disabled ||
+                isAdding ||
+                !isValidVariant
+              }
+              variant="primary"
+              className="min-w-0 flex-1"
+              isLoading={isAdding}
+              data-testid="add-product-button"
+            >
+              {!selectedVariant
+                ? t("common.selectVariant")
+                : !inStock || !isValidVariant
+                ? t("common.outOfStock")
+                : t("pdp.addToBag")}
+            </Button>
+          </div>
+          <AdvisorLine />
         </form>
         <MobileActions
           product={product}

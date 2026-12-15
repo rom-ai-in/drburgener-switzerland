@@ -19,7 +19,7 @@ const ENTRIES = [
 export default async function GoodSkincare() {
   const t = await getServerT()
   return (
-    <section className="section bg-ivory-deep" data-testid="good-skincare">
+    <section className="section bg-ivory" data-testid="good-skincare">
       <div className="content-container">
         <Reveal className="mb-11 text-center">
           <p className="t-eyebrow mb-4">{t("home.care.eyebrow")}</p>
@@ -32,7 +32,7 @@ export default async function GoodSkincare() {
               className="w-[72vw] shrink-0 snap-start xsmall:w-[44vw] small:w-auto small:min-w-0 small:flex-1"
             >
               <LocalizedClientLink href={e.href} className="group block">
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep">
                   <Image
                     src={e.img}
                     alt=""

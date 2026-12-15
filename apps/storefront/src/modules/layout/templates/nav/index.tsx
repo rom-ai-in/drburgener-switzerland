@@ -1,4 +1,5 @@
 import { Suspense } from "react"
+import AnnouncementBar from "@modules/layout/components/announcement-bar"
 
 import { getServerT } from "@lib/i18n/server"
 import type { TFunc } from "@lib/i18n/core"
@@ -354,21 +355,19 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-header">
       {/* ── Announcement bar ── */}
-      <div className="bg-noir text-champagne">
-        <div className="content-container flex h-8 items-center justify-center gap-4 whitespace-nowrap text-2xs font-medium uppercase tracking-caps-lg small:tracking-caps-xl">
-          <span>{t("announcement.delivery")}</span>
-          <span className="hidden text-gold-soft xsmall:inline" aria-hidden>
-            ·
-          </span>
-          <span className="hidden xsmall:inline">{t("announcement.samples")}</span>
-          <span className="hidden text-gold-soft medium:inline" aria-hidden>
-            ·
-          </span>
-          <span className="hidden medium:inline">
-            {t("announcement.clinic")}
-          </span>
-        </div>
-      </div>
+      <AnnouncementBar
+        messages={[
+          t("announcement.delivery"),
+          t("announcement.samples"),
+          t("announcement.clinic"),
+        ]}
+        mobileMessages={[
+          t("pdp.trust.delivery"),
+          t("announcement.world"),
+          t("announcement.samples"),
+          t("announcement.clinic"),
+        ]}
+      />
 
       {/* ── Header ── */}
       <header className="relative border-b border-hairline bg-ivory/95 backdrop-blur-md">

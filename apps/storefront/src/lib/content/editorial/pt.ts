@@ -1043,6 +1043,7 @@ const content: EditorialContent = {
       articles: [
         {
           publication: "Harper’s Bazaar",
+          url: "/media/docs/15-05-2026-Harpers-Bazaar.pdf",
           title: "A volta ao mundo dos spas: Marraquexe e o Royal Mansour Spa",
           date: "30 de setembro de 2026",
           excerpt: "A Harper’s Bazaar leva os seus leitores a Marraquexe, ao interior do Spa do Royal Mansour, onde a Dr Burgener Switzerland assina a sua experiência de bem-estar Haute Couture.",
@@ -1053,6 +1054,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Madame Figaro",
+          url: "/media/docs/19-05-2026-Madame-Figaro.pdf",
           title: "Evasões de beleza: Royal Mansour",
           date: "30 de setembro de 2026",
           excerpt: "Nas suas páginas Beautiful Escapes, a Madame Figaro apresenta o Royal Mansour, cenário da experiência de bem-estar Haute Couture da Dr Burgener Switzerland.",
@@ -1063,6 +1065,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Do It In Paris",
+          url: "/media/docs/15-04-2026-Do-it-In-Paris.pdf",
           title: "Royal Mansour Marrakech: a experiência de princesa por excelência",
           date: "30 de setembro de 2026",
           excerpt: "A Do It In Paris relata uma estadia no Royal Mansour Marrakech e no seu spa, onde são propostos os tratamentos Dr Burgener Switzerland.",
@@ -1083,6 +1086,7 @@ const content: EditorialContent = {
         },
         {
           publication: "News",
+          url: "/media/docs/CP_LIBAN_2026_EN.pdf",
           title: "A Dr Burgener Switzerland chega ao Líbano",
           date: "27 de agosto de 2026",
           excerpt: "A Dr Burgener Switzerland chega a Beirute, à House of Aeon e ao Neovie Concept, levando a sua ciência suíça do cuidado ao país natal da Dra. Pauline Burgener.",
@@ -1093,6 +1097,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Focus — Made in Switzerland",
+          url: "/media/docs/2606_BIL_CHB_Made-in-Switzerland.pdf",
           title: "A cosmética suíça na era da longevidade",
           date: "10 de julho de 2026",
           excerpt: "A Dra. Pauline Burgener fala sobre a longevidade cutânea, a análise da pele, do microbioma e da epigenética, e o papel da inteligência artificial na personalização. “Não podemos travar o envelhecimento, mas podemos agir sobre a forma como vivemos para envelhecer melhor.”",
@@ -1103,6 +1108,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Festival de Cannes",
+          url: "/media/docs/CP_Cannes_2026_EN.pdf",
           title: "Cannes 2026",
           date: "15 de junho de 2026",
           excerpt: "A Dr Burgener Switzerland no 79.º Festival de Cinema de Cannes, na Croisette.",

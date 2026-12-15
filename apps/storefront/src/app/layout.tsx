@@ -4,6 +4,8 @@ import { Suspense } from "react"
 import { resolveLocale } from "@lib/i18n/server"
 import { I18nProvider } from "@lib/i18n"
 import NavigationProgress from "@modules/layout/components/navigation-progress"
+import ConsentModeDefaults from "@modules/consent/components/consent-mode-defaults"
+import ConsentRoot from "@modules/consent/components/consent-root"
 import "styles/globals.css"
 
 export const metadata: Metadata = {
@@ -22,6 +24,9 @@ export default async function RootLayout(props: {
   return (
     <html lang={locale} dir={isRTL ? "rtl" : "ltr"} data-mode="light">
       <head>
+        {/* Consent Mode v2 « refusé » par défaut — rendu seulement si
+            NEXT_PUBLIC_GTM_ID est défini (rien en dev / démo). */}
+        <ConsentModeDefaults />
         <link rel="ucp" href="/.well-known/ucp" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -50,6 +55,7 @@ export default async function RootLayout(props: {
           <NavigationProgress />
         </Suspense>
         <I18nProvider locale={locale}>
+          <ConsentRoot />
           <main className="relative">{props.children}</main>
         </I18nProvider>
       </body>

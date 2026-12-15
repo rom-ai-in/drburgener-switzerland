@@ -1,7 +1,9 @@
 import { Metadata } from "next"
 
 import { getStorePolicies } from "@lib/data/store-policies"
+import { CONTACT } from "@lib/contact"
 import { getServerT } from "@lib/i18n/server"
+import RichContact from "@modules/policies/components/rich-contact"
 import {
   PoliciesUnavailable,
   PolicyPage,
@@ -27,19 +29,29 @@ export default async function ShippingPage(props: {
 
   return (
     <PolicyPage title={t("policies.shipping.title")}>
+      <p>{t("policies.shipping.p1")}</p>
+      <p>{t("policies.shipping.p2")}</p>
       {current ? (
-        <>
-          <p>
-            {t("policies.shipping.intro", { country: countryCode.toUpperCase() })}
-          </p>
-          <ShippingSummary policies={current} currencyCode={currencyCode} />
-          <p className="text-ink-muted">
-            {t("policies.shipping.checkoutNote")}
-          </p>
-        </>
+        <ShippingSummary policies={current} currencyCode={currencyCode} />
       ) : (
         <PoliciesUnavailable />
       )}
+      <p>{t("policies.shipping.p3")}</p>
+      <p>
+        <RichContact
+          text={t("policies.help")}
+          email={
+            <a href={`mailto:${CONTACT.email}`} className="t-link normal-case tracking-normal">
+              {CONTACT.email}
+            </a>
+          }
+          phone={
+            <a href={CONTACT.phoneHref} className="t-link normal-case tracking-normal">
+              {CONTACT.phoneLabel}
+            </a>
+          }
+        />
+      </p>
     </PolicyPage>
   )
 }

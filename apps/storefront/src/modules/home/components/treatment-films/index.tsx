@@ -17,7 +17,7 @@ const FILMS = [
 export default async function TreatmentFilms() {
   const t = await getServerT()
   return (
-    <section className="section bg-ivory" data-testid="treatment-films">
+    <section className="section bg-ivory-deep" data-testid="treatment-films">
       <div className="content-container">
         <Reveal className="mx-auto mb-11 max-w-2xl text-center">
           <p className="t-eyebrow mb-4">{t("home.films.eyebrow")}</p>

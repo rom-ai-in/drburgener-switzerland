@@ -1043,6 +1043,7 @@ const content: EditorialContent = {
       articles: [
         {
           publication: "Harper’s Bazaar",
+          url: "/media/docs/15-05-2026-Harpers-Bazaar.pdf",
           title: "A world tour of spas: Marrakech and the Royal Mansour Spa",
           date: "30 September 2026",
           excerpt: "Harper’s Bazaar takes its readers to Marrakech, inside the Spa of the Royal Mansour, where Dr Burgener Switzerland signs its Haute Couture wellness experience.",
@@ -1053,6 +1054,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Madame Figaro",
+          url: "/media/docs/19-05-2026-Madame-Figaro.pdf",
           title: "Beautiful escapes: Royal Mansour",
           date: "30 September 2026",
           excerpt: "In its Beautiful Escapes pages, Madame Figaro features the Royal Mansour, the setting of the Haute Couture wellness experience by Dr Burgener Switzerland.",
@@ -1063,6 +1065,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Do It In Paris",
+          url: "/media/docs/15-04-2026-Do-it-In-Paris.pdf",
           title: "Royal Mansour Marrakech: the ultimate princess experience",
           date: "30 September 2026",
           excerpt: "Do It In Paris tells the story of a stay at the Royal Mansour Marrakech and of its spa, where Dr Burgener Switzerland treatments are offered.",
@@ -1083,6 +1086,7 @@ const content: EditorialContent = {
         },
         {
           publication: "News",
+          url: "/media/docs/CP_LIBAN_2026_EN.pdf",
           title: "Dr Burgener Switzerland launches in Lebanon",
           date: "27 August 2026",
           excerpt: "Dr Burgener Switzerland arrives in Beirut, at House of Aeon and Neovie Concept, bringing its Swiss skincare science to the country where Dr Pauline Burgener was born.",
@@ -1093,6 +1097,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Focus — Made in Switzerland",
+          url: "/media/docs/2606_BIL_CHB_Made-in-Switzerland.pdf",
           title: "Swiss cosmetics in the age of longevity",
           date: "10 July 2026",
           excerpt: "Dr Pauline Burgener discusses skin longevity, analysis of the skin, microbiome and epigenetics, and the role of artificial intelligence in personalisation. “We cannot stop ageing, but we can act on the way we live to age better.”",
@@ -1103,6 +1108,7 @@ const content: EditorialContent = {
         },
         {
           publication: "Festival de Cannes",
+          url: "/media/docs/CP_Cannes_2026_EN.pdf",
           title: "Cannes 2026",
           date: "15 June 2026",
           excerpt: "Dr Burgener Switzerland at the 79th Cannes Film Festival, on the Croisette.",

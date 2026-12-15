@@ -2,6 +2,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { getServerT } from "@lib/i18n/server";
 import { getEditorial } from "@lib/content/editorial";
 import HouseServices from "@modules/layout/components/house-services";
+import ManageCookiesButton from "@modules/consent/components/manage-cookies-button";
+import { CONTACT } from "@lib/contact";
 
 // Curated collection menu — mirrors the header nav, links to /categories/[handle].
 // Brand names stay untranslated; descriptive names go through the i18n dictionary.
@@ -75,7 +77,19 @@ export default async function Footer() {
             <p className="mt-6 text-sm leading-relaxed text-ink-soft">
               {t("footer.brand")}
             </p>
-            <ul className="mt-8 flex items-center gap-x-2" aria-label={t("footer.follow")}>
+            <address className="mt-8 flex flex-col gap-y-1 not-italic">
+              <span className="t-label text-ink">{CONTACT.company}</span>
+              <span className="t-meta">
+                {CONTACT.street}, {CONTACT.postalCode} {CONTACT.city}
+              </span>
+              <a href={`mailto:${CONTACT.email}`} className="t-meta inline-flex min-h-[32px] items-center transition-colors hover:text-gold-deep">
+                {CONTACT.email}
+              </a>
+              <a href={CONTACT.phoneHref} className="t-meta inline-flex min-h-[32px] items-center transition-colors hover:text-gold-deep">
+                {CONTACT.phoneLabel}
+              </a>
+            </address>
+            <ul className="mt-6 flex items-center gap-x-2" aria-label={t("footer.follow")}>
               {SOCIAL.map((s) => (
                 <li key={s.name}>
                   <a
@@ -149,6 +163,9 @@ export default async function Footer() {
                     </LocalizedClientLink>
                   </li>
                 ))}
+                <li>
+                  <ManageCookiesButton className="inline-block py-1.5 text-start text-sm text-ink-soft transition-colors hover:text-gold-deep" />
+                </li>
               </ul>
             </div>
           </div>
