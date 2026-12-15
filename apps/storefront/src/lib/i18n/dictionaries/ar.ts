@@ -453,6 +453,8 @@ const ar: Record<string, string> = {
   "checkout.emptyCart": "سلتك فارغة",
   "checkout.emptyCartBody": "اكتشف المجموعة ودلّل نفسك بطقس خالد.",
   "checkout.emptyCartCta": "اكتشف المجموعة",
+  "checkout.country": "الدولة",
+  "checkout.useSavedAddress": "هل تريد استخدام أحد عناوينك المحفوظة؟",
   "order.variant": "النسخة: ",
   "checkout.backToCart": "العودة إلى السلة",
   "checkout.back": "عودة",

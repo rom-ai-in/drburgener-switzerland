@@ -453,6 +453,8 @@ const ja: Record<string, string> = {
   "checkout.emptyCart": "バッグは空です",
   "checkout.emptyCartBody": "コレクションから、時代を超えるケアを見つけましょう。",
   "checkout.emptyCartCta": "コレクションを見る",
+  "checkout.country": "国",
+  "checkout.useSavedAddress": "保存済みアドレスのいずれかを使用しますか？",
   "order.variant": "バリエーション：",
   "checkout.backToCart": "カートに戻る",
   "checkout.back": "戻る",

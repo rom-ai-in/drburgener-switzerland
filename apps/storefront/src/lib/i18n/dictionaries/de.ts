@@ -453,6 +453,8 @@ const de: Record<string, string> = {
   "checkout.emptyCart": "Ihr Warenkorb ist leer",
   "checkout.emptyCartBody": "Entdecken Sie die Kollektion und verwöhnen Sie sich mit einem zeitlosen Ritual.",
   "checkout.emptyCartCta": "Kollektion entdecken",
+  "checkout.country": "Land",
+  "checkout.useSavedAddress": "Möchten Sie eine Ihrer gespeicherten Adressen verwenden?",
   "order.variant": "Variante: ",
   "checkout.backToCart": "Zurück zum Warenkorb",
   "checkout.back": "Zurück",

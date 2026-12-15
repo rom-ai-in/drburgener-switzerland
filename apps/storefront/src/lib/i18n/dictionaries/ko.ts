@@ -453,6 +453,8 @@ const ko: Record<string, string> = {
   "checkout.emptyCart": "장바구니가 비어 있습니다",
   "checkout.emptyCartBody": "컬렉션에서 시간을 초월한 케어를 찾아보세요.",
   "checkout.emptyCartCta": "컬렉션 보기",
+  "checkout.country": "국가",
+  "checkout.useSavedAddress": "저장된 주소 중 하나를 사용하시겠습니까?",
   "order.variant": "버전: ",
   "checkout.backToCart": "장바구니로 돌아가기",
   "checkout.back": " 돌아가기",

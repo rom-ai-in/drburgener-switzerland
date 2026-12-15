@@ -453,6 +453,8 @@ const zh: Record<string, string> = {
   "checkout.emptyCart": "您的购物袋是空的",
   "checkout.emptyCartBody": "探索系列，为您送上跨越时光的护理仪式。",
   "checkout.emptyCartCta": "探索系列",
+  "checkout.country": "国家",
+  "checkout.useSavedAddress": "您想使用已保存的地址之一吗？",
   "order.variant": "规格：",
   "checkout.backToCart": "返回购物车",
   "checkout.back": "返回",

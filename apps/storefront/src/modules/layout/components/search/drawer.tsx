@@ -4,6 +4,7 @@ import { XMark } from "@medusajs/icons"
 import { clx } from "@modules/common/components/ui"
 import React, { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
+import { useT } from "@lib/i18n"
 
 type SearchDrawerProps = {
   isOpen: boolean
@@ -18,6 +19,7 @@ type SearchDrawerProps = {
  * ses transitions n'aboutissent pas dans un portal).
  */
 const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
+  const t = useT()
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
@@ -73,7 +75,7 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search"
+        aria-label={t("search.title")}
         data-testid="search-drawer"
         className={clx(
           "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-hairline bg-ivory-paper text-ink shadow-[-20px_0_50px_-25px_rgba(20,17,12,0.12)] transition-transform duration-300 ease-luxury",
@@ -82,12 +84,12 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
       >
         <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
           <h2 className="font-display text-base font-medium uppercase tracking-[0.28em] text-ink">
-            Search
+            {t("search.title")}
           </h2>
           <button
             type="button"
             onClick={close}
-            aria-label="Close search"
+            aria-label={t("common.close")}
             className="flex h-11 w-11 items-center justify-center text-ink-soft transition-colors hover:text-gold-deep"
             data-testid="close-search-drawer"
           >

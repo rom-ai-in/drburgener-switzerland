@@ -101,7 +101,7 @@ const ShippingAddress = ({
       {customer && (addressesInRegion?.length || 0) > 0 && (
         <Container className="mb-6 flex flex-col gap-y-4 p-5">
           <p className="text-sm">
-            {`Hi ${customer.first_name}, do you want to use one of your saved addresses?`}
+            {t("checkout.useSavedAddress")}
           </p>
           <AddressSelect
             addresses={customer.addresses}
@@ -114,7 +114,7 @@ const ShippingAddress = ({
           />
         </Container>
       )}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-7 small:grid-cols-2">
         <Input
           label={t("account.register.firstName")}
           name="shipping_address.first_name"
@@ -169,6 +169,7 @@ const ShippingAddress = ({
           data-testid="shipping-city-input"
         />
         <CountrySelect
+          label={t("checkout.country")}
           name="shipping_address.country_code"
           autoComplete="country"
           region={cart?.region}

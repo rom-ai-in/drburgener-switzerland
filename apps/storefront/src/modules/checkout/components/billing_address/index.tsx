@@ -31,7 +31,7 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-7 small:grid-cols-2">
         <Input
           label={t("account.register.firstName")}
           name="billing_address.first_name"
@@ -84,6 +84,7 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
           onChange={handleChange}
         />
         <CountrySelect
+          label={t("checkout.country")}
           name="billing_address.country_code"
           autoComplete="country"
           region={cart?.region}

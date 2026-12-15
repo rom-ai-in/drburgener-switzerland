@@ -1,5 +1,5 @@
 import { ChevronUpDown } from "@medusajs/icons"
-import { clx } from "@modules/common/components/ui"
+import { Label, clx } from "@modules/common/components/ui"
 import {
   SelectHTMLAttributes,
   forwardRef,
@@ -11,6 +11,7 @@ import {
 
 export type NativeSelectProps = {
   placeholder?: string
+  label?: string
   errors?: Record<string, unknown>
   touched?: Record<string, unknown>
 } & SelectHTMLAttributes<HTMLSelectElement>
@@ -21,7 +22,7 @@ export type NativeSelectProps = {
  */
 const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
   (
-    { placeholder = "Select...", defaultValue, className, children, ...props },
+    { placeholder = "Select...", label, required, defaultValue, className, children, ...props },
     ref
   ) => {
     const innerRef = useRef<HTMLSelectElement>(null)
@@ -41,7 +42,13 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
     }, [innerRef.current?.value])
 
     return (
-      <div>
+      <div className="flex flex-col w-full gap-1.5">
+        {label && (
+          <Label>
+            {label}
+            {required && <span className="text-rose-500"> *</span>}
+          </Label>
+        )}
         <div
           onFocus={() => innerRef.current?.focus()}
           onBlur={() => innerRef.current?.blur()}
@@ -56,6 +63,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
           <select
             ref={innerRef}
             defaultValue={defaultValue}
+            required={required}
             {...props}
             className="appearance-none flex-1 bg-transparent border-none py-2.5 pr-8 text-[0.95rem] text-ink outline-none cursor-pointer"
           >

@@ -453,6 +453,8 @@ const pt: Record<string, string> = {
   "checkout.emptyCart": "Sua sacola está vazia",
   "checkout.emptyCartBody": "Descubra a coleção e presenteie-se com um ritual atemporal.",
   "checkout.emptyCartCta": "Descobrir a coleção",
+  "checkout.country": "País",
+  "checkout.useSavedAddress": "Deseja usar um dos seus endereços salvos?",
   "order.variant": "Variante: ",
   "checkout.backToCart": "Voltar ao carrinho",
   "checkout.back": "Voltar",
