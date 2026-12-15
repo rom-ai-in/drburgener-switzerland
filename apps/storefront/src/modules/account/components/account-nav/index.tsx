@@ -95,7 +95,10 @@ const AccountNav = ({
 
       {/* Desktop */}
       <div className="hidden small:block" data-testid="account-nav">
-        <div className="pb-7">{greeting}</div>
+        {/* le « Bonjour {prénom} » est porté par le titre de la vue d'ensemble */}
+        <div className="pb-7">
+          <span className="t-eyebrow">{t("account.myAccount")}</span>
+        </div>
         <ul className="flex flex-col border-t border-hairline">
           <li className="border-b border-hairline">
             <AccountNavLink href="/account" route={route!} data-testid="overview-link">

@@ -3,6 +3,7 @@ import { clx } from "@modules/common/components/ui"
 import React, { Fragment } from "react"
 
 import { ModalProvider, useModal } from "@lib/context/modal-context"
+import { useT } from "@lib/i18n"
 import X from "@modules/common/icons/x"
 
 type ModalProps = {
@@ -81,15 +82,20 @@ const Modal = ({
 
 const Title: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { close } = useModal()
+  const t = useT()
 
   return (
-    <Dialog.Title className="flex items-center justify-between">
+    <Dialog.Title className="flex items-center justify-between gap-x-4">
       <div className="font-display text-2xl font-light text-ink">{children}</div>
-      <div>
-        <button onClick={close} data-testid="close-modal-button">
-          <X size={20} />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={close}
+        aria-label={t("common.close")}
+        className="drawer-close"
+        data-testid="close-modal-button"
+      >
+        <X size={20} />
+      </button>
     </Dialog.Title>
   )
 }
