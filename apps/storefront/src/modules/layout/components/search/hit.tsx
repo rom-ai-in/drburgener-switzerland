@@ -1,44 +1,46 @@
 "use client"
 
-import type { Hit as HitType } from "instantsearch.js"
-
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "@modules/products/components/thumbnail"
+import type { InstantSearchHit } from "@lib/search/types"
 import { typo } from "@lib/util/typography"
 
-export type ProductHit = HitType<{
-  title: string | null
-  handle: string | null
-  thumbnail: string | null
-}>
-
 type SearchHitProps = {
-  hit: ProductHit
+  hit: InstantSearchHit
+  index: number
   onNavigate?: () => void
 }
 
-const SearchHit = ({ hit, onNavigate }: SearchHitProps) => {
-  if (!hit.handle) {
-    return null
-  }
-
-  return (
-    <li>
-      <LocalizedClientLink
-        href={`/products/${hit.handle}`}
-        onClick={onNavigate}
-        className="group flex items-center gap-x-4 border-b border-hairline/50 px-6 py-4 transition-colors duration-200 hover:bg-ivory-deep"
-        data-testid="search-hit-link"
-      >
-        <div className="w-14 shrink-0">
-          <Thumbnail thumbnail={hit.thumbnail} size="square" alt="" />
-        </div>
-        <span className="t-product-name line-clamp-2 transition-colors duration-200 group-hover:text-gold-deep">
-          {typo(hit.title)}
-        </span>
-      </LocalizedClientLink>
-    </li>
-  )
-}
+/** Carte résultat de l'overlay : vignette carrée, nom en capitales fines, prix. */
+const SearchHit = ({ hit, index, onNavigate }: SearchHitProps) => (
+  <li
+    className="animate-page-in"
+    style={{ animationDelay: `${Math.min(index, 7) * 45}ms` }}
+  >
+    <LocalizedClientLink
+      href={`/products/${hit.handle}`}
+      onClick={onNavigate}
+      className="group block outline-none"
+      data-testid="search-hit-link"
+    >
+      <div className="transition-opacity duration-300 group-hover:opacity-90 group-focus-visible:ring-1 group-focus-visible:ring-gold-soft">
+        <Thumbnail thumbnail={hit.thumbnail} size="square" alt="" />
+      </div>
+      <p className="t-product-name mt-3 line-clamp-2 transition-colors duration-200 group-hover:text-gold-deep">
+        {typo(hit.title)}
+      </p>
+      {hit.price && (
+        <p className="mt-1 flex items-baseline gap-x-2">
+          {hit.originalPrice && (
+            <span className="text-meta text-ink-muted line-through">{hit.originalPrice}</span>
+          )}
+          <span className={hit.originalPrice ? "t-price !text-gold-deep" : "t-price"}>
+            {hit.price}
+          </span>
+        </p>
+      )}
+    </LocalizedClientLink>
+  </li>
+)
 
 export default SearchHit

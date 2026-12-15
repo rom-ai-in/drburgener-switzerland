@@ -797,6 +797,22 @@ const ko: Record<string, string> = {
   "plp.help.delivery": "배송 및 반품",
   "plp.help.deliveryCopy": "스위스 내 무료 배송, 해외는 CHF 1,000 이상 무료. CHF 1,000 이상 주문 시 독점 샘플 증정.",
   "plp.help.deliveryCta": "배송 안내",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "케어, 성분, 고민…",
+  "search.clear": "지우기",
+  "search.popularTitle": "인기 검색어",
+  "search.popular": "안티에이징 세럼|아이 케어|민감성 피부|페이스 크림|비타민 C|선물 세트",
+  "search.recentTitle": "최근 검색어",
+  "search.clearRecent": "지우기",
+  "search.featured": "베스트 셀렉션",
+  "search.suggestions": "카테고리",
+  "search.viewAll": "전체 보기",
+  "search.viewAllCount": "검색 결과 {count}개 모두 보기",
+  "search.viewAllCount_one": "검색 결과 보기",
+  "search.noResultsHint": "철자를 확인하시거나 고민을 그대로 입력해 보세요: '건성 피부', '광채', '다크서클'…",
+  "search.refine": "카테고리별 보기",
+  "search.all": "전체",
+  "search.queryTitle": "‘{query}’",
 }
 
 export default ko

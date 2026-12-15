@@ -801,6 +801,22 @@ const en: Record<string, string> = {
   "plp.help.delivery": "Delivery & returns",
   "plp.help.deliveryCopy": "Complimentary delivery in Switzerland and internationally from CHF 1,000; exclusive samples from CHF 1,000.",
   "plp.help.deliveryCta": "Delivery information",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "A treatment, an ingredient, a need…",
+  "search.clear": "Clear",
+  "search.popularTitle": "Popular searches",
+  "search.popular": "Anti-ageing serum|Eye contour|Sensitive skin|Face cream|Vitamin C|Gift sets",
+  "search.recentTitle": "Recent searches",
+  "search.clearRecent": "Clear",
+  "search.featured": "The essentials",
+  "search.suggestions": "Categories",
+  "search.viewAll": "View all",
+  "search.viewAllCount": "View all {count} results",
+  "search.viewAllCount_one": "View the result",
+  "search.noResultsHint": "Check the spelling, or simply describe what you need: “dry skin”, “radiance”, “dark circles”…",
+  "search.refine": "Refine by category",
+  "search.all": "All",
+  "search.queryTitle": "“{query}”",
 }
 
 export default en

@@ -801,6 +801,22 @@ const es: Record<string, string> = {
   "plp.help.delivery": "Envío y devoluciones",
   "plp.help.deliveryCopy": "Envío gratuito en Suiza y a nivel internacional desde CHF 1.000; muestras exclusivas desde CHF 1.000.",
   "plp.help.deliveryCta": "Información de envío",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "Un tratamiento, un activo, una necesidad…",
+  "search.clear": "Borrar",
+  "search.popularTitle": "Búsquedas populares",
+  "search.popular": "Sérum antiedad|Contorno de ojos|Piel sensible|Crema facial|Vitamina C|Cofres regalo",
+  "search.recentTitle": "Búsquedas recientes",
+  "search.clearRecent": "Borrar",
+  "search.featured": "Los imprescindibles",
+  "search.suggestions": "Categorías",
+  "search.viewAll": "Ver todo",
+  "search.viewAllCount": "Ver los {count} resultados",
+  "search.viewAllCount_one": "Ver el resultado",
+  "search.noResultsHint": "Compruebe la ortografía o describa simplemente lo que necesita: «piel seca», «luminosidad», «ojeras»…",
+  "search.refine": "Filtrar por categoría",
+  "search.all": "Todo",
+  "search.queryTitle": "«{query}»",
 }
 
 export default es

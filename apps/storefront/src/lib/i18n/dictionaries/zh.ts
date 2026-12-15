@@ -797,6 +797,22 @@ const zh: Record<string, string> = {
   "plp.help.delivery": "配送与退货",
   "plp.help.deliveryCopy": "瑞士境内免费配送，国际订单满 CHF 1,000 免运费；订单满 CHF 1,000 赠专属小样。",
   "plp.help.deliveryCta": "配送信息",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "护理、成分或需求……",
+  "search.clear": "清除",
+  "search.popularTitle": "热门搜索",
+  "search.popular": "抗老精华|眼部护理|敏感肌|面霜|维生素C|礼盒",
+  "search.recentTitle": "最近搜索",
+  "search.clearRecent": "清除",
+  "search.featured": "经典之选",
+  "search.suggestions": "类别",
+  "search.viewAll": "查看全部",
+  "search.viewAllCount": "查看全部 {count} 个结果",
+  "search.viewAllCount_one": "查看结果",
+  "search.noResultsHint": "请检查拼写，或直接描述您的需求：“干性肌肤”“光采”“黑眼圈”……",
+  "search.refine": "按类别筛选",
+  "search.all": "全部",
+  "search.queryTitle": "“{query}”",
 }
 
 export default zh

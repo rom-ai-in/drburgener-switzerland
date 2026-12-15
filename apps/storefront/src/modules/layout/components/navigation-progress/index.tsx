@@ -85,6 +85,8 @@ export default function NavigationProgress() {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return
+      // lien qui ouvre un calque au lieu de naviguer (ex. loupe de recherche)
+      if (a.hasAttribute("data-no-progress")) return
       const url = new URL(a.href, window.location.href)
       if (url.origin !== window.location.origin) return
       const here = new URL(window.location.href)

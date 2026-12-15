@@ -31,7 +31,7 @@ export default async function HauteCoutureBlock() {
             <p className="t-body mt-6 max-w-md">{t("home.hc.copy")}</p>
             <LocalizedClientLink
               href="/maison/haute-couture"
-              className={buttonVariants({ variant: "secondary", className: "mt-10" })}
+              className={buttonVariants({ variant: "secondary", className: "mt-10 max-w-full !whitespace-normal text-center xsmall:!whitespace-nowrap" })}
             >
               {t("home.hc.cta")}
             </LocalizedClientLink>

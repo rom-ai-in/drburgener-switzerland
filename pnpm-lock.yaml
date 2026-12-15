@@ -336,6 +336,9 @@ importers:
       lodash:
         specifier: ^4.17.21
         version: 4.18.1
+      meilisearch:
+        specifier: 0.64.0
+        version: 0.64.0
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -6932,6 +6935,10 @@ packages:
   media-typer@1.1.1:
     resolution: {integrity: sha512-yz3xRaG20c6/BOzvYoDaGtPmGscs7YivItZEEqe6GbwNfHuxu9YNmvnEkMzKldAGY4/80pRcQRZSEnhquk9XuQ==}
     engines: {node: '>= 0.8'}
+
+  meilisearch@0.64.0:
+    resolution: {integrity: sha512-jjuQjkrzM4rJ2F0cNzOR3TDr3/MVlMRb2YIwmpbRepyBIjiaRgkXiiwmQbjciuvwiN5xuSnFpylWxruNeRw8sA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
 
   merge-descriptors@2.0.0:
     resolution: {integrity: sha512-Snk314V5ayFLhp3fkUREub6WtjBfPdCPY1Ln8/8munuLuiYhsABgBVWsozAG+MWMbVEvcdcpbi9R7ww22l9Q3g==}
@@ -16505,6 +16512,8 @@ snapshots:
   media-typer@0.3.0: {}
 
   media-typer@1.1.1: {}
+
+  meilisearch@0.64.0: {}
 
   merge-descriptors@2.0.0: {}
 

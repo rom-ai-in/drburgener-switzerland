@@ -797,6 +797,22 @@ const ja: Record<string, string> = {
   "plp.help.delivery": "配送・返品",
   "plp.help.deliveryCopy": "スイス国内送料無料、海外はCHF 1,000以上で無料。CHF 1,000以上で限定サンプル付き。",
   "plp.help.deliveryCta": "配送について",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "お手入れ、成分、お悩み…",
+  "search.clear": "クリア",
+  "search.popularTitle": "人気の検索",
+  "search.popular": "エイジングケアセラム|目元ケア|敏感肌|フェイスクリーム|ビタミンC|ギフトセット",
+  "search.recentTitle": "最近の検索",
+  "search.clearRecent": "クリア",
+  "search.featured": "定番アイテム",
+  "search.suggestions": "カテゴリー",
+  "search.viewAll": "すべて見る",
+  "search.viewAllCount": "{count}件の結果をすべて見る",
+  "search.viewAllCount_one": "結果を見る",
+  "search.noResultsHint": "綴りをご確認いただくか、お悩みをそのまま入力してください：「乾燥肌」「ハリ・ツヤ」「クマ」…",
+  "search.refine": "カテゴリーで絞り込む",
+  "search.all": "すべて",
+  "search.queryTitle": "「{query}」",
 }
 
 export default ja

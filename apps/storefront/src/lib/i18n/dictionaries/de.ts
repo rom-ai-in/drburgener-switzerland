@@ -801,6 +801,22 @@ const de: Record<string, string> = {
   "plp.help.delivery": "Lieferung & Rücksendung",
   "plp.help.deliveryCopy": "Kostenlose Lieferung in der Schweiz und international ab CHF 1’000; exklusive Proben ab CHF 1’000.",
   "plp.help.deliveryCta": "Lieferinformationen",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "Eine Pflege, ein Wirkstoff, ein Bedürfnis…",
+  "search.clear": "Löschen",
+  "search.popularTitle": "Beliebte Suchen",
+  "search.popular": "Anti-Aging-Serum|Augenpflege|Empfindliche Haut|Gesichtscreme|Vitamin C|Geschenksets",
+  "search.recentTitle": "Letzte Suchen",
+  "search.clearRecent": "Löschen",
+  "search.featured": "Die Klassiker",
+  "search.suggestions": "Kategorien",
+  "search.viewAll": "Alle ansehen",
+  "search.viewAllCount": "Alle {count} Ergebnisse ansehen",
+  "search.viewAllCount_one": "Ergebnis ansehen",
+  "search.noResultsHint": "Prüfen Sie die Schreibweise oder beschreiben Sie einfach Ihr Anliegen: „trockene Haut“, „Ausstrahlung“, „Augenringe“…",
+  "search.refine": "Nach Kategorie filtern",
+  "search.all": "Alle",
+  "search.queryTitle": "„{query}“",
 }
 
 export default de

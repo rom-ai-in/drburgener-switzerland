@@ -801,6 +801,22 @@ const fr: Record<string, string> = {
   "plp.help.delivery": "Livraison & retours",
   "plp.help.deliveryCopy": "Livraison offerte en Suisse, et à l’international dès CHF 1 000 ; échantillons exclusifs dès CHF 1 000.",
   "plp.help.deliveryCta": "Informations de livraison",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "Un soin, un actif, un besoin…",
+  "search.clear": "Effacer",
+  "search.popularTitle": "Recherches populaires",
+  "search.popular": "Sérum anti-âge|Contour des yeux|Peau sensible|Crème visage|Vitamine C|Coffrets cadeaux",
+  "search.recentTitle": "Recherches récentes",
+  "search.clearRecent": "Effacer",
+  "search.featured": "Les incontournables",
+  "search.suggestions": "Catégories",
+  "search.viewAll": "Tout voir",
+  "search.viewAllCount": "Voir les {count} résultats",
+  "search.viewAllCount_one": "Voir le résultat",
+  "search.noResultsHint": "Vérifiez l'orthographe, ou décrivez simplement votre besoin : « peau sèche », « éclat », « cernes »…",
+  "search.refine": "Affiner par catégorie",
+  "search.all": "Tout",
+  "search.queryTitle": "« {query} »",
 }
 
 export default fr

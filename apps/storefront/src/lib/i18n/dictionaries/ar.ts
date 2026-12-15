@@ -797,6 +797,22 @@ const ar: Record<string, string> = {
   "plp.help.delivery": "التوصيل والإرجاع",
   "plp.help.deliveryCopy": "توصيل مجاني داخل سويسرا، ودوليًا ابتداءً من 1000 فرنك سويسري؛ عيّنات حصرية ابتداءً من 1000 فرنك سويسري.",
   "plp.help.deliveryCta": "معلومات التوصيل",
+  // ── Recherche globale (Meilisearch) ──
+  "search.overlayPlaceholder": "علاج، مكوّن فعّال، حاجة…",
+  "search.clear": "مسح",
+  "search.popularTitle": "عمليات البحث الشائعة",
+  "search.popular": "سيروم مضاد للشيخوخة|محيط العين|البشرة الحساسة|كريم الوجه|فيتامين C|مجموعات الهدايا",
+  "search.recentTitle": "عمليات البحث الأخيرة",
+  "search.clearRecent": "مسح",
+  "search.featured": "الأساسيات",
+  "search.suggestions": "الفئات",
+  "search.viewAll": "عرض الكل",
+  "search.viewAllCount": "عرض النتائج ({count})",
+  "search.viewAllCount_one": "عرض النتيجة",
+  "search.noResultsHint": "تحقّق من الإملاء، أو صِف حاجتك ببساطة: «بشرة جافة»، «إشراقة»، «الهالات السوداء»…",
+  "search.refine": "التصفية حسب الفئة",
+  "search.all": "الكل",
+  "search.queryTitle": "«{query}»",
 }
 
 export default ar
