@@ -12,7 +12,7 @@ export async function getDefaultVariantId(
 ): Promise<string | null> {
   if (!handle) return null
 
-  const { products } = await sdk.client.fetch<HttpTypes.StoreProductResponse>(
+  const { products } = await sdk.client.fetch<HttpTypes.StoreProductListResponse>(
     "/store/products",
     { query: { handle, fields: "*variants" } }
   )
@@ -21,7 +21,8 @@ export async function getDefaultVariantId(
   if (!variants.length) return null
 
   const inStock = variants.find(
-    (v) => (v.inventory_quantity ?? 0) > 0 || v.manage_inventory === false
+    (v: HttpTypes.StoreProductVariant) =>
+      (v.inventory_quantity ?? 0) > 0 || v.manage_inventory === false
   )
   return (inStock ?? variants[0]).id ?? null
 }

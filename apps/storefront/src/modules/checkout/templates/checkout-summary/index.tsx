@@ -12,7 +12,6 @@ const CheckoutSummary = async ({ cart }: { cart: HttpTypes.StoreCart }) => {
   return (
     <div className="sticky top-0 flex flex-col-reverse small:flex-col gap-y-8 py-8 small:py-0 ">
       <div className="w-full bg-ivory-paper flex flex-col">
-        <Divider className="my-6 small:hidden" />
         <Heading
           level="h2"
           className="flex flex-row items-baseline font-display text-3xl font-light text-ink"

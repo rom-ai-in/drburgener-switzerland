@@ -44,7 +44,7 @@ const QuickAdd = ({ handle }: { handle: string }) => {
       onClick={onAdd}
       data-testid="quick-add-button"
       aria-label={t("store.quickAdd")}
-      className="absolute inset-x-3 bottom-3 z-10 flex h-11 translate-y-2 items-center justify-center bg-noir/90 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-champagne opacity-0 backdrop-blur-sm transition-all duration-300 ease-luxury hover:bg-gold-deep focus:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
+      className="absolute inset-x-3 bottom-3 z-10 flex h-11 translate-y-0 items-center justify-center bg-noir/90 text-[0.62rem] font-medium uppercase tracking-[0.22em] text-champagne opacity-100 backdrop-blur-sm transition-all duration-300 ease-luxury hover:bg-gold-deep focus:opacity-100 small:translate-y-2 small:opacity-0 small:group-hover:translate-y-0 small:group-hover:opacity-100"
     >
       {state === "added"
         ? `✓ ${t("store.quickAdded")}`

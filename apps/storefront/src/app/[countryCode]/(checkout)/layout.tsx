@@ -14,14 +14,14 @@ export default async function CheckoutLayout({
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
             href="/cart"
-            className="text-small-semi text-ink flex items-center gap-x-2 uppercase flex-1 basis-0"
+            className="group flex flex-1 basis-0 items-center gap-x-2 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors hover:text-gold-deep"
             data-testid="back-to-cart-link"
           >
-            <ChevronDown className="rotate-90" size={16} />
-            <span className="mt-px hidden small:block text-sm text-ink-soft hover:text-ink">
+            <ChevronDown className="rotate-90 transition-transform duration-300 group-hover:-translate-x-0.5" size={14} />
+            <span className="hidden small:block">
               {t("checkout.backToCart")}
             </span>
-            <span className="mt-px block small:hidden text-sm text-ink-soft hover:text-ink">
+            <span className="block small:hidden">
               {t("checkout.back")}
             </span>
           </LocalizedClientLink>
