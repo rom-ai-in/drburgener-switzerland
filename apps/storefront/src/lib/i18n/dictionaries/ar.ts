@@ -621,6 +621,8 @@ const ar: Record<string, string> = {
   "checkout.ship.standardDesc": "يُسلَّم خلال 2–3 أيام عمل.",
   "checkout.ship.express": "توصيل سريع",
   "checkout.ship.expressDesc": "يُسلَّم خلال 24 ساعة.",
+  "checkout.pay.awaiting": "بانتظار تحويلك بقيمة {amount}",
+  "checkout.pay.invoiceDue": "{amount} مستحقة الدفع عند استلام الفاتورة",
 }
 
 export default ar

@@ -83,7 +83,7 @@ const fr: Record<string, string> = {
   "nav.link.supplements": "Compléments",
   "nav.link.allGifts": "Tous les coffrets",
   "nav.link.limitedEditions": "Éditions limitées",
-  "nav.link.giftSets": "Gift sets",
+  "nav.link.giftSets": "Coffrets cadeaux",
   "nav.link.timeRenew": "Time Renew",
   "nav.link.cleansingLine": "Ligne nettoyage",
   "nav.link.eyeContourLine": "Ligne contour des yeux",
@@ -625,6 +625,8 @@ const fr: Record<string, string> = {
   "checkout.ship.standardDesc": "Livrée en 2 à 3 jours ouvrés.",
   "checkout.ship.express": "Livraison express",
   "checkout.ship.expressDesc": "Livrée sous 24 heures.",
+  "checkout.pay.awaiting": "En attente de votre virement de {amount}",
+  "checkout.pay.invoiceDue": "{amount} payable à réception de la facture",
 }
 
 export default fr

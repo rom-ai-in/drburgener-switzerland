@@ -47,6 +47,22 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
               <p data-testid="payment-amount">
                 {isStripeLike(payment.provider_id) && payment.data?.card_last4
                   ? `•••• •••• •••• ${payment.data.card_last4}`
+                  : payment.provider_id?.startsWith("pp_bank-transfer") &&
+                    !payment.captured_at
+                  ? t("checkout.pay.awaiting", {
+                      amount: convertToLocale({
+                        amount: payment.amount,
+                        currency_code: order.currency_code,
+                      }),
+                    })
+                  : payment.provider_id === "pp_system_default" &&
+                    !payment.captured_at
+                  ? t("checkout.pay.invoiceDue", {
+                      amount: convertToLocale({
+                        amount: payment.amount,
+                        currency_code: order.currency_code,
+                      }),
+                    })
                   : t("order.paidAt", {
                       amount: convertToLocale({
                         amount: payment.amount,

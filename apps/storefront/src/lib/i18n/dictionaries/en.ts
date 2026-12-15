@@ -625,6 +625,8 @@ const en: Record<string, string> = {
   "checkout.ship.standardDesc": "Delivered in 2–3 working days.",
   "checkout.ship.express": "Express delivery",
   "checkout.ship.expressDesc": "Delivered within 24 hours.",
+  "checkout.pay.awaiting": "Awaiting your transfer of {amount}",
+  "checkout.pay.invoiceDue": "{amount} payable on receipt of the invoice",
 }
 
 export default en

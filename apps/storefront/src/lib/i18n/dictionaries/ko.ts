@@ -621,6 +621,8 @@ const ko: Record<string, string> = {
   "checkout.ship.standardDesc": "영업일 기준 2~3일 내 배송됩니다.",
   "checkout.ship.express": "특급 배송",
   "checkout.ship.expressDesc": "24시간 이내 배송됩니다.",
+  "checkout.pay.awaiting": "{amount} 이체를 기다리고 있습니다",
+  "checkout.pay.invoiceDue": "{amount} 청구서 수령 후 결제",
 }
 
 export default ko

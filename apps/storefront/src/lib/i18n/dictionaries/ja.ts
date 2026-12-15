@@ -63,7 +63,7 @@ const ja: Record<string, string> = {
   "nav.link.cleansing": "クレンジング",
   "nav.link.serums": "フェイシャルセラム",
   "nav.link.masks": "フェイスマスク",
-  "nav.link.peelings": "ピーリング & 角质ケア",
+  "nav.link.peelings": "ピーリング & 角質ケア",
   "nav.link.moisturisers": "保湿クリーム",
   "nav.link.eyeContour": "アイケア",
   "nav.link.sunscreen": "日焼け止め",
@@ -205,7 +205,7 @@ const ja: Record<string, string> = {
   "cat.luxurious-nourishing-skincare": "滋潤スキンケア",
   "cat.luxurious-repair-skincare": "修復スキンケア",
   "cat.luxurious-vitamin-c-radiance-skincare": "ビタミンCの輝きスキンケア",
-  "cat.luxury-exfoliants": "角质ケア",
+  "cat.luxury-exfoliants": "角質ケア",
   "cat.luxury-face-lotions": "高级フェイシャルローション",
   "cat.luxury-face-masks": "高级フェイスマスク",
   "cat.luxury-facial-peelings": "高级フェイシャルピーリング",
@@ -621,6 +621,8 @@ const ja: Record<string, string> = {
   "checkout.ship.standardDesc": "2〜3営業日でお届けします。",
   "checkout.ship.express": "速達配送",
   "checkout.ship.expressDesc": "24時間以内にお届けします。",
+  "checkout.pay.awaiting": "{amount} のお振込みをお待ちしております",
+  "checkout.pay.invoiceDue": "{amount}（請求書到着後のお支払い）",
 }
 
 export default ja

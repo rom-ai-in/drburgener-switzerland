@@ -621,6 +621,8 @@ const zh: Record<string, string> = {
   "checkout.ship.standardDesc": "2–3 个工作日内送达。",
   "checkout.ship.express": "快递配送",
   "checkout.ship.expressDesc": "24 小时内送达。",
+  "checkout.pay.awaiting": "等待您的转账：{amount}",
+  "checkout.pay.invoiceDue": "{amount}，收到发票后支付",
 }
 
 export default zh
