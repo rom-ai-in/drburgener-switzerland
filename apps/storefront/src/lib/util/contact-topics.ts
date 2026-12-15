@@ -1,17 +1,15 @@
 /**
- * Formulaire de contact guidé — sujets et questions propres à chaque sujet.
+ * Formulaire de contact guidé — sujets du service client Dr Burgener.
  * Les libellés sont dans les dictionnaires : `cs.topic.<sujet>`,
  * `cs.f.<champ>` et `cs.f.<champ>.<option>`. Même liste de sujets que le
  * backend (apps/backend/src/modules/contact-request/topics.ts).
  */
 export const CONTACT_TOPICS = [
-  "advice",
   "order",
-  "haute-couture",
-  "clinic",
+  "advice",
   "gift",
-  "business",
-  "press",
+  "haute-couture",
+  "account",
   "other",
 ] as const
 
@@ -32,66 +30,14 @@ export type TopicField = {
   autoComplete?: string
 }
 
+/** Seule précision demandée : le numéro de commande (facultatif). */
 export const TOPIC_FIELDS: Record<ContactTopic, TopicField[]> = {
-  advice: [
-    { id: "need", kind: "single", options: ["routine", "product", "ingredient"], required: true },
-    {
-      id: "skin",
-      kind: "single",
-      options: ["dry", "oily", "combination", "sensitive", "mature", "unsure"],
-    },
-    {
-      id: "concerns",
-      kind: "multi",
-      options: ["wrinkles", "radiance", "redness", "pigmentation", "dehydration", "darkCircles", "blemishes"],
-    },
-    { id: "product", kind: "text", placeholder: "cs.f.product.ph" },
-  ],
-  order: [
-    { id: "orderNumber", kind: "text", hint: "cs.f.orderNumber.hint" },
-    {
-      id: "orderTopic",
-      kind: "single",
-      options: ["tracking", "delivery", "return", "damaged", "change", "invoice"],
-      required: true,
-    },
-  ],
-  "haute-couture": [
-    { id: "hcStage", kind: "single", options: ["discover", "assessment", "renewal"], required: true },
-  ],
-  clinic: [
-    {
-      id: "treatments",
-      kind: "multi",
-      options: ["facial", "body", "assessment", "aesthetic", "regenerative", "surgery"],
-      required: true,
-    },
-    { id: "timing", kind: "single", options: ["week", "month", "flexible"] },
-  ],
-  gift: [
-    {
-      id: "occasion",
-      kind: "single",
-      options: ["birthday", "wedding", "thanks", "holidays", "other"],
-      required: true,
-    },
-    { id: "giftDate", kind: "date" },
-  ],
-  business: [
-    { id: "company", kind: "text", required: true, autoComplete: "organization" },
-    { id: "country", kind: "text", autoComplete: "country-name" },
-    {
-      id: "bizType",
-      kind: "single",
-      options: ["spa", "distribution", "corporate", "other"],
-      required: true,
-    },
-  ],
-  press: [
-    { id: "outlet", kind: "text", required: true, autoComplete: "organization" },
-    { id: "deadline", kind: "date" },
-  ],
-  other: [{ id: "subject", kind: "text", required: true }],
+  order: [{ id: "orderNumber", kind: "text", hint: "cs.f.orderNumber.hint" }],
+  advice: [],
+  gift: [],
+  "haute-couture": [],
+  account: [],
+  other: [],
 }
 
 export const CONTACT_SLOTS = ["morning", "noon", "afternoon", "evening"] as const

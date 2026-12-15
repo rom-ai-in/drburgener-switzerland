@@ -50,7 +50,7 @@ export type ConciergeCustomer = {
   phone?: string | null
 }
 
-const STEPS = ["topic", "details", "contact", "review"] as const
+const STEPS = ["topic", "details", "contact"] as const
 const DRAFT_KEY = "drb-contact-draft"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 // civilité + nom (« Madame Dupont ») dans les langues où l'usage s'y prête
@@ -76,9 +76,9 @@ const filled = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v.length > 0 : Boolean(v && v.trim())
 
 /**
- * Formulaire de contact guidé, en quatre temps : le sujet (qui trie la
- * demande), les précisions propres au sujet, les coordonnées, puis la
- * relecture. Brouillon gardé le temps de la visite (sessionStorage),
+ * Formulaire de contact guidé, en trois temps : le sujet (qui oriente la
+ * demande vers la bonne personne), le message, puis les coordonnées avec
+ * un rappel de la demande avant l'envoi. Brouillon gardé le temps de la visite (sessionStorage),
  * focus porté sur le titre de chaque étape, erreurs reliées aux champs.
  */
 export default function Concierge({
@@ -496,9 +496,20 @@ export default function Concierge({
           </div>
         )}
 
-        {/* ——— 3. Coordonnées ——— */}
-        {step === 2 && (
+        {/* ——— 3. Coordonnées + rappel + envoi ——— */}
+        {step === 2 && draft.topic && (
           <div className="mt-8">
+            <dl className="mb-10 divide-y divide-hairline border-y border-hairline">
+              <Summary label={t("cs.sum.request")} onEdit={lockTopic ? undefined : () => goTo(0)} editLabel={t("cs.edit")}>
+                {t(`cs.topic.${draft.topic}`)}
+                {typeof draft.details.orderNumber === "string" && draft.details.orderNumber.trim() && (
+                  <span className="text-ink-muted"> · {t("cs.f.orderNumber")} {draft.details.orderNumber.trim()}</span>
+                )}
+              </Summary>
+              <Summary label={t("cs.sum.message")} onEdit={() => goTo(1)} editLabel={t("cs.edit")}>
+                <p className="line-clamp-3 whitespace-pre-line">{draft.message.trim()}</p>
+              </Summary>
+            </dl>
             {customer?.email && (
               <p className="t-meta mb-8">
                 {t("cs.welcome", { name: customer.first_name || customer.email })}
@@ -627,53 +638,10 @@ export default function Concierge({
           </div>
         )}
 
-        {/* ——— 4. Relecture ——— */}
-        {step === 3 && draft.topic && (
-          <div className="mt-8">
-            <dl className="divide-y divide-hairline border-y border-hairline">
-              <Summary label={t("cs.sum.request")} onEdit={lockTopic ? undefined : () => goTo(0)} editLabel={t("cs.edit")}>
-                {t(`cs.topic.${draft.topic}`)}
-              </Summary>
-              {fields.some((f) => filled(draft.details[f.id])) && (
-                <Summary label={t("cs.sum.details")} onEdit={() => goTo(1)} editLabel={t("cs.edit")}>
-                  <ul className="flex flex-col gap-y-4">
-                    {fields
-                      .filter((f) => filled(draft.details[f.id]))
-                      .map((f) => {
-                        const v = draft.details[f.id]
-                        const shown =
-                          f.kind === "single" || f.kind === "multi"
-                            ? (Array.isArray(v) ? v : [v]).map((o) => t(`cs.f.${f.id}.${o}`)).join(", ")
-                            : String(v)
-                        return (
-                          <li key={f.id}>
-                            <span className="block text-meta text-ink-muted">{t(`cs.f.${f.id}`)}</span>
-                            {shown}
-                          </li>
-                        )
-                      })}
-                  </ul>
-                </Summary>
-              )}
-              <Summary label={t("cs.sum.message")} onEdit={() => goTo(1)} editLabel={t("cs.edit")}>
-                <p className="whitespace-pre-line">{draft.message.trim()}</p>
-              </Summary>
-              <Summary label={t("cs.sum.contact")} onEdit={() => goTo(2)} editLabel={t("cs.edit")}>
-                <p>{displayName}</p>
-                <p>{draft.email.trim()}</p>
-                {draft.phone.trim() && <p>{draft.phone.trim()}</p>}
-                <p className="text-ink-muted">
-                  {t(`cs.f.method.${draft.contact_method}`)}
-                  {draft.contact_method === "phone" && draft.slot ? ` · ${t(`contact.slot.${draft.slot}`)}` : ""}
-                </p>
-              </Summary>
-            </dl>
-            {sendError && (
-              <p className="panel-quiet mt-8 text-meta text-danger" role="alert" data-testid="concierge-error">
-                {sendError}
-              </p>
-            )}
-          </div>
+        {step === 2 && sendError && (
+          <p className="panel-quiet mt-8 text-meta text-danger" role="alert" data-testid="concierge-error">
+            {sendError}
+          </p>
         )}
 
         {/* ——— Navigation ——— */}
@@ -687,7 +655,7 @@ export default function Concierge({
             ) : (
               <span />
             )}
-            {step < 3 ? (
+            {step < 2 ? (
               <button
                 type="button"
                 onClick={next}
@@ -916,7 +884,7 @@ function Summary({
   children: ReactNode
 }) {
   return (
-    <div className="grid grid-cols-1 gap-y-2 py-6 xsmall:grid-cols-[160px_1fr_auto] xsmall:gap-x-6">
+    <div className="grid grid-cols-1 gap-y-2 py-5 xsmall:grid-cols-[140px_1fr_auto] xsmall:gap-x-6">
       <dt className="t-label pt-0.5">{label}</dt>
       <dd className="text-body text-ink">{children}</dd>
       {onEdit && (

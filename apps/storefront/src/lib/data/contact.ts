@@ -36,6 +36,7 @@ export async function submitContactRequest(
   } catch (e: unknown) {
     const err = e as { status?: number; response?: { status?: number } }
     const status = Number(err?.status ?? err?.response?.status ?? 0)
+    console.error(`[contact] envoi refusé (${status || "réseau"}) :`, (e as Error)?.message)
     if (status === 429) return { ok: false, error: "rate" }
     if (status === 400) return { ok: false, error: "invalid" }
     return { ok: false, error: "send" }

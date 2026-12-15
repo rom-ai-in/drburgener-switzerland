@@ -9,8 +9,8 @@ import Concierge from "@modules/contact/components/concierge"
 
 export const dynamic = "force-dynamic"
 
-// Consultation à la clinique de Lausanne (médiathèque du site actuel)
-const ASIDE_IMG = "/media/2024/05/clinique-consultation-notes.webp"
+// Conseillère Dr Burgener au téléphone (médiathèque du site actuel)
+const ASIDE_IMG = "/media/2024/06/bons-soins-la-marque.webp"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerT()
@@ -46,9 +46,9 @@ const jsonLd = {
 }
 
 const MORE = [
-  { key: "consult", href: "/consultation" },
-  { key: "clinic", href: "/maison/clinic" },
-  { key: "spas", href: "/maison/spas" },
+  { title: "cs.more.consult.title", body: "cs.more.consult.body", href: "/consultation" },
+  { title: "cs.topic.haute-couture", body: "cs.topic.haute-couture.desc", href: "/maison/haute-couture" },
+  { title: "cs.more.spas.title", body: "cs.more.spas.body", href: "/maison/spas" },
 ] as const
 
 const HELP = [
@@ -58,9 +58,9 @@ const HELP = [
 ] as const
 
 /**
- * Service client — formulaire guidé (sujet → précisions → coordonnées →
- * relecture), coordonnées de la maison et aide rapide, puis les autres
- * façons de nous rencontrer. `?topic=<sujet>&order=<n°>` pré-remplit.
+ * Service client Dr Burgener — trois façons de nous joindre (écrire,
+ * appeler, e-mail), formulaire guidé (sujet → message → coordonnées),
+ * aide rapide. `?topic=<sujet>&order=<n°>` pré-remplit le formulaire.
  */
 export default async function ContactPage(props: {
   searchParams: Promise<{ topic?: string; order?: string }>
@@ -82,10 +82,40 @@ export default async function ContactPage(props: {
         <p className="t-eyebrow">{t("cs.eyebrow")}</p>
         <h1 className="t-page-title mt-4">{t("cs.h1")}</h1>
         <p className="t-body mt-5 max-w-2xl">{t("cs.lead")}</p>
+
+        <ul className="mt-12 grid grid-cols-1 gap-px border border-hairline bg-hairline small:grid-cols-3">
+          <li className="flex flex-col bg-ivory-paper p-6 small:p-8">
+            <span className="t-label tabular-nums">01</span>
+            <h2 className="t-item-title mt-4">{t("cs.ch.write.title")}</h2>
+            <p className="t-meta mt-2 leading-relaxed">{t("cs.ch.write.body")}</p>
+            <a href="#contact-form" className="t-link mt-auto self-start pt-5">
+              {t("cs.ch.write.cta")}
+            </a>
+          </li>
+          <li className="flex flex-col bg-ivory-paper p-6 small:p-8">
+            <span className="t-label tabular-nums">02</span>
+            <h2 className="t-item-title mt-4">{t("cs.ch.call.title")}</h2>
+            <p className="t-meta mt-2 leading-relaxed">{t("cs.ch.call.body")}</p>
+            <a href={CONTACT.phoneHref} className="t-link mt-auto self-start pt-5" dir="ltr">
+              {CONTACT.phoneLabel}
+            </a>
+          </li>
+          <li className="flex flex-col bg-ivory-paper p-6 small:p-8">
+            <span className="t-label tabular-nums">03</span>
+            <h2 className="t-item-title mt-4">{t("cs.aside.email")}</h2>
+            <p className="t-meta mt-2 leading-relaxed">{t("cs.ch.email.body")}</p>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="t-link mt-auto self-start pt-5 normal-case tracking-normal"
+            >
+              {CONTACT.email}
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div className="content-container grid grid-cols-1 gap-16 pb-20 small:grid-cols-12 small:gap-x-16 small:pb-28">
-        <section className="small:col-span-8" aria-label={t("cs.eyebrow")}>
+        <section id="contact-form" className="scroll-mt-32 small:col-span-8" aria-label={t("cs.ch.write.title")}>
           <Concierge
             initialTopic={searchParams.topic}
             initialOrder={searchParams.order}
@@ -115,36 +145,19 @@ export default async function ContactPage(props: {
               />
             </div>
 
-            <h2 className="t-label mt-10">{t("cs.aside.title")}</h2>
-            <dl className="mt-5 flex flex-col gap-y-6 border-t border-hairline pt-6">
-              <div>
-                <dt className="t-meta">{t("cs.aside.phone")}</dt>
-                <dd className="mt-1">
-                  <a href={CONTACT.phoneHref} className="t-link" dir="ltr">
-                    {CONTACT.phoneLabel}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="t-meta">{t("cs.aside.email")}</dt>
-                <dd className="mt-1">
-                  <a href={`mailto:${CONTACT.email}`} className="t-link normal-case tracking-normal">
-                    {CONTACT.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="t-meta">{t("cs.aside.visit")}</dt>
-                <dd className="mt-1.5 text-body leading-relaxed text-ink">
-                  {CONTACT.company}
-                  <br />
-                  {CONTACT.street}
-                  <br />
-                  {CONTACT.postalCode} {CONTACT.city} · {t("contact.switzerland")}
-                </dd>
-              </div>
+            <p className="t-body mt-8">{t("cs.aside.reply")}</p>
+            <dl className="mt-8 border-t border-hairline pt-6">
+              <dt className="t-label">{t("contact.address")}</dt>
+              <dd className="mt-2 text-body leading-relaxed text-ink">
+                Dr Burgener Switzerland
+                <br />
+                {CONTACT.company}
+                <br />
+                {CONTACT.street}
+                <br />
+                {CONTACT.postalCode} {CONTACT.city} · {t("contact.switzerland")}
+              </dd>
             </dl>
-            <p className="t-meta mt-8 border-t border-hairline pt-6">{t("cs.aside.reply")}</p>
 
             <h2 className="t-label mt-10">{t("cs.aside.help")}</h2>
             <ul className="mt-4 border-t border-hairline">
@@ -174,10 +187,10 @@ export default async function ContactPage(props: {
           <p className="t-eyebrow">{t("cs.more.eyebrow")}</p>
           <ul className="mt-10 grid grid-cols-1 gap-12 small:grid-cols-3 small:gap-10">
             {MORE.map((m, i) => (
-              <li key={m.key} className="border-t border-hairline pt-6">
+              <li key={m.href} className="border-t border-hairline pt-6">
                 <span className="t-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="t-item-title mt-4">{t(`cs.more.${m.key}.title`)}</h3>
-                <p className="t-body mt-3">{t(`cs.more.${m.key}.body`)}</p>
+                <h3 className="t-item-title mt-4">{t(m.title)}</h3>
+                <p className="t-body mt-3">{t(m.body)}</p>
                 <LocalizedClientLink href={m.href} className="t-link mt-5">
                   {t("cs.more.cta")}
                 </LocalizedClientLink>
