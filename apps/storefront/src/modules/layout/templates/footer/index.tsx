@@ -1,6 +1,7 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
 import { getServerT } from "@lib/i18n/server";
 import { getEditorial } from "@lib/content/editorial";
+import HouseServices from "@modules/layout/components/house-services";
 
 // Curated collection menu — mirrors the header nav, links to /categories/[handle].
 // Brand names stay untranslated; descriptive names go through the i18n dictionary.
@@ -22,6 +23,26 @@ const CUSTOMER_CARE = [
   { labelKey: "footer.search", href: "/search" },
 ];
 
+// Réseaux officiels (liens du pied de page du site actuel)
+const SOCIAL = [
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/drburgener.switzerland/",
+    icon: (
+      <>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+      </>
+    ),
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/drburgener",
+    icon: <path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V8.9c0-.2.2-.4.4-.4Z" />,
+  },
+];
+
 export default async function Footer() {
   const t = await getServerT();
   const { content } = await getEditorial();
@@ -37,6 +58,7 @@ export default async function Footer() {
 
   return (
     <footer className="w-full border-t border-hairline bg-ivory-paper">
+      <HouseServices />
       <div className="content-container flex w-full flex-col py-16 xsmall:py-20">
         <div className="flex flex-col gap-y-12 small:flex-row small:items-start small:justify-between">
           {/* Brand */}
@@ -53,6 +75,23 @@ export default async function Footer() {
             <p className="mt-6 text-sm leading-relaxed text-ink-soft">
               {t("footer.brand")}
             </p>
+            <ul className="mt-8 flex items-center gap-x-2" aria-label={t("footer.follow")}>
+              {SOCIAL.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.name} — ${t("footer.follow")}`}
+                    className="-ml-2.5 flex h-11 w-11 items-center justify-center text-ink-soft transition-colors duration-200 hover:text-gold-deep"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {s.icon}
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Link columns */}
