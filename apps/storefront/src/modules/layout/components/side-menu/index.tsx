@@ -137,7 +137,7 @@ const SideMenu = ({
               data-open={open}
               data-testid="nav-menu-popup"
               className={clx(
-                "group/menu fixed inset-0 z-[60] flex flex-col bg-ivory-paper text-ink transition-[opacity,transform,visibility] ease-luxury",
+                "group/menu fixed inset-0 z-menu flex flex-col bg-ivory-paper text-ink transition-[opacity,transform,visibility] ease-luxury",
                 open
                   ? "visible translate-y-0 opacity-100 duration-500"
                   : "invisible -translate-y-3 opacity-0 duration-300"

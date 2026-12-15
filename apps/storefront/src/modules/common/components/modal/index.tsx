@@ -25,7 +25,7 @@ const Modal = ({
 }: ModalProps) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
-      <Dialog as="div" className="relative z-[75]" onClose={close}>
+      <Dialog as="div" className="relative z-modal" onClose={close}>
         <Transition.Child
           as={Fragment}
           enter="transition duration-500 ease-luxury"

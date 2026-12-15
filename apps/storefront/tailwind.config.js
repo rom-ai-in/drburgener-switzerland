@@ -24,6 +24,23 @@ module.exports = {
       "2xlarge": "1920px",
     },
     extend: {
+      // Échelle d'empilement canonique — une couche = un rôle. Ne jamais
+      // utiliser de z-index numérique dans les composants.
+      // (Un ancêtre sticky/transform/filter enferme le z-index : les barres
+      // fixes passent par un portail sur <body>.)
+      zIndex: {
+        raised: "10", // éléments posés sur une carte (ajout rapide, flèches)
+        dropdown: "20", // listes déroulantes inline
+        subnav: "30", // barre collante de page (compte + tri)
+        float: "40", // éléments flottants (pastille livraison offerte)
+        "bottom-bar": "45", // barre d'achat fixée en bas
+        header: "50", // en-tête collant + méga-menus
+        menu: "60", // menu mobile plein écran
+        drawer: "70", // tiroir panier
+        modal: "75", // modales, recherche
+        lightbox: "90", // filtres plein écran, visionneuse
+        progress: "100", // filet de navigation
+      },
       transitionProperty: {
         width: "width margin",
         height: "height",

@@ -1,4 +1,5 @@
 import { Dialog, Transition } from "@headlessui/react"
+import BottomBar from "@modules/common/components/bottom-bar"
 import { Button, clx } from "@modules/common/components/ui"
 import React, { Fragment, useMemo } from "react"
 
@@ -58,89 +59,79 @@ const MobileActions: React.FC<MobileActionsProps> = ({
 
   return (
     <>
-      <div
-        className={clx("small:hidden inset-x-0 bottom-0 fixed z-50", {
-          "pointer-events-none": !show,
-        })}
+      {/* barre d'achat mobile — portail + couche canonique (BottomBar) */}
+      <BottomBar
+        visible={show}
+        className="small:hidden"
+        data-testid="mobile-actions"
       >
-        <Transition
-          as={Fragment}
-          show={show}
-          enter="transition duration-500 ease-luxury"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="transition duration-300 ease-luxury"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
-        >
-          <div
-            className="bg-ivory-paper flex flex-col gap-y-3 justify-center items-center text-base p-4 h-full w-full border-t border-hairline"
-            data-testid="mobile-actions"
-          >
-            <div className="flex items-center gap-x-2">
-              <span data-testid="mobile-title">{typo(product.title)}</span>
-              <span>—</span>
-              {selectedPrice ? (
-                <div className="flex items-end gap-x-2 text-ink">
-                  {selectedPrice.price_type === "sale" && (
-                    <p>
-                      <span className="line-through text-sm">
-                        {selectedPrice.original_price}
-                      </span>
-                    </p>
-                  )}
-                  <span
-                    className={clx({
-                      "text-gold-deep":
-                        selectedPrice.price_type === "sale",
-                    })}
-                  >
-                    {selectedPrice.calculated_price}
+        <div className="flex flex-col gap-y-3 px-6 py-3">
+          <div className="flex items-baseline justify-between gap-x-4">
+            <span
+              className="t-product-name min-w-0 truncate"
+              data-testid="mobile-title"
+            >
+              {typo(product.title)}
+            </span>
+            {selectedPrice && (
+              <span className="flex shrink-0 items-baseline gap-x-2">
+                {selectedPrice.price_type === "sale" && (
+                  <span className="text-meta text-ink-muted line-through">
+                    {selectedPrice.original_price}
                   </span>
-                </div>
-              ) : (
-                <div></div>
-              )}
-            </div>
-            <div className={clx("grid grid-cols-2 w-full gap-x-4", {
-              "!grid-cols-1": isSimple
-            })}>
-              {!isSimple && <Button
+                )}
+                <span
+                  className={clx("t-price text-ink", {
+                    "!text-gold-deep": selectedPrice.price_type === "sale",
+                  })}
+                >
+                  {selectedPrice.calculated_price}
+                </span>
+              </span>
+            )}
+          </div>
+          <div
+            className={clx("grid w-full grid-cols-2 gap-x-3", {
+              "!grid-cols-1": isSimple,
+            })}
+          >
+            {!isSimple && (
+              <Button
                 type="button"
                 onClick={open}
                 variant="secondary"
-                className="w-full"
+                className="w-full px-4"
                 data-testid="mobile-actions-button"
               >
-                <div className="flex items-center justify-between w-full">
-                  <span>
+                <span className="flex w-full items-center justify-between gap-x-2">
+                  <span className="truncate">
                     {variant
-                      ? Object.values(options).join(" / ")
+                      ? Object.values(options).join(" / ")
                       : t("common.selectVariant")}
                   </span>
                   <ChevronDown />
-                </div>
-              </Button>}
-              <Button
-                type="button"
-                onClick={handleAddToCart}
-                disabled={!inStock || !variant}
-                className="w-full"
-                isLoading={isAdding}
-                data-testid="mobile-cart-button"
-              >
-                {!variant
-                  ? t("common.selectVariant")
-                  : !inStock
-                  ? t("common.outOfStock")
-                  : t("pdp.addToBag")}
+                </span>
               </Button>
-            </div>
+            )}
+            <Button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={!inStock || !variant}
+              className="w-full px-4"
+              isLoading={isAdding}
+              data-testid="mobile-cart-button"
+            >
+              {!variant
+                ? t("common.selectVariant")
+                : !inStock
+                ? t("common.outOfStock")
+                : t("pdp.addToBag")}
+            </Button>
           </div>
-        </Transition>
-      </div>
+        </div>
+      </BottomBar>
       <Transition appear show={state} as={Fragment}>
-        <Dialog as="div" className="relative z-[75]" onClose={close}>
+        <Dialog as="div" className="relative z-modal" onClose={close}>
           <Transition.Child
             as={Fragment}
             enter="transition duration-500 ease-luxury"

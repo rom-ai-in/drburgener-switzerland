@@ -3,7 +3,8 @@
 import { useT } from "@lib/i18n"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
-import { Button, clx } from "@modules/common/components/ui"
+import { Button } from "@modules/common/components/ui"
+import BottomBar from "@modules/common/components/bottom-bar"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { typo } from "@lib/util/typography"
 
@@ -37,22 +38,16 @@ export default function StickyBar({
   const visible = show && !!variant && isValidVariant && inStock
 
   return (
-    <div
-      className={clx(
-        "fixed inset-x-0 bottom-0 z-40 hidden border-t border-hairline bg-ivory-paper/95 backdrop-blur-md transition-all duration-500 ease-luxury small:block",
-        visible
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-full opacity-0"
-      )}
+    <BottomBar
+      visible={!!visible}
+      className="hidden small:block"
       data-testid="sticky-add-to-bag"
-      aria-hidden={!visible}
     >
       <div className="content-container flex h-[76px] items-center gap-x-5">
         {product.thumbnail && (
           <LocalizedClientLink
             href={`/products/${product.handle}`}
             className="shrink-0"
-            tabIndex={visible ? 0 : -1}
           >
             <img
               src={product.thumbnail}
@@ -85,12 +80,12 @@ export default function StickyBar({
           disabled={isAdding}
           isLoading={isAdding}
           variant="primary"
-          className="h-11 w-auto shrink-0 px-10"
+          className="w-auto shrink-0 px-10"
           data-testid="sticky-add-button"
         >
           {t("pdp.addToBag")}
         </Button>
       </div>
-    </div>
+    </BottomBar>
   )
 }

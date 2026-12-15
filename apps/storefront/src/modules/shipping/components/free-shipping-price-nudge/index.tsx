@@ -219,7 +219,7 @@ function FreeShippingPopup({
   return (
     <div
       className={clx(
-        "fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2 transition-all duration-500 ease-luxury",
+        "fixed bottom-[calc(1.25rem+var(--bottom-bar,0px))] right-5 z-float rtl:left-5 rtl:right-auto flex flex-col items-end gap-2 transition-all duration-500 ease-luxury",
         {
           "opacity-0 invisible delay-1000": price.target_reached,
           "opacity-0 invisible": isClosed,

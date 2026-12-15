@@ -41,7 +41,7 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
   return createPortal(
     <div
       className={clx(
-        "fixed inset-0 z-[75]",
+        "fixed inset-0 z-modal",
         "transition-[visibility] duration-500",
         isOpen ? "visible" : "invisible pointer-events-none"
       )}

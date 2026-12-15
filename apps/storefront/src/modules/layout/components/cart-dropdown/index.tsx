@@ -88,7 +88,7 @@ const CartDropdown = ({
   }, [totalItems])
 
   return (
-    <div className="h-full z-50">
+    <div className="h-full">
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -120,7 +120,7 @@ const CartDropdown = ({
         </span>
       </button>
 
-      <Dialog open={open} onClose={() => setOpen(false)} className="relative z-[70]">
+      <Dialog open={open} onClose={() => setOpen(false)} className="relative z-drawer">
         {/* voile */}
         <Transition
           show={open}

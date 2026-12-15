@@ -190,7 +190,7 @@ export default function MegaNav({ items }: { items: MegaNavItem[] }) {
                   if ((e.target as Element).closest("a")) onLinkClick()
                 }}
                 className={clx(
-                  "group/mega absolute left-0 right-0 top-full z-50 transition-[opacity,transform,visibility] ease-luxury",
+                  "group/mega absolute left-0 right-0 top-full z-header transition-[opacity,transform,visibility] ease-luxury",
                   open
                     ? "visible translate-y-0 opacity-100 duration-500"
                     : "invisible -translate-y-2 opacity-0 duration-300"
@@ -209,7 +209,7 @@ export default function MegaNav({ items }: { items: MegaNavItem[] }) {
         onPointerEnter={scheduleClose}
         onClick={closeNow}
         className={clx(
-          "absolute inset-x-0 top-full z-40 hidden h-[100dvh] bg-noir/20 transition-[opacity,visibility] duration-500 ease-luxury small:block",
+          "absolute inset-x-0 top-full z-float hidden h-[100dvh] bg-noir/20 transition-[opacity,visibility] duration-500 ease-luxury small:block",
           active ? "visible opacity-100" : "invisible opacity-0"
         )}
       />

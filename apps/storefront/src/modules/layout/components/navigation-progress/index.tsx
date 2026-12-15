@@ -113,7 +113,7 @@ export default function NavigationProgress() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5"
+      className="pointer-events-none fixed inset-x-0 top-0 z-progress h-0.5"
     >
       <div
         ref={barRef}

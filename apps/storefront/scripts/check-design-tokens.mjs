@@ -41,6 +41,11 @@ const RULES = [
     hint: "points de rupture canoniques : xsmall: small: medium: large:",
   },
   {
+    id: "numeric-z-index",
+    re: /(?<![\w-])-?z-(?:\[\d+\]|\d+)(?![\w-])/g,
+    hint: "échelle d'empilement nommée : z-raised/dropdown/subnav/float/bottom-bar/header/menu/drawer/modal/lightbox/progress",
+  },
+  {
     id: "link-wrapping-button",
     re: /<LocalizedClientLink[^>]*>\s*<Button\b/g,
     hint: "HTML invalide (<a><button>) : className={buttonVariants(...)} sur le lien",

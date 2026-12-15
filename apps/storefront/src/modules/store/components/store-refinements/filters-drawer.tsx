@@ -44,7 +44,7 @@ const FiltersDrawer = ({
   useOverlay({ open, onClose, panelRef, initialFocusRef: closeButtonRef })
 
   return (
-    <div className="relative z-[90]" aria-hidden={!open} inert={!open || undefined}>
+    <div className="relative z-lightbox" aria-hidden={!open} inert={!open || undefined}>
       {/* voile */}
       <div
         aria-hidden

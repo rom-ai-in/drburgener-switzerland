@@ -105,7 +105,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
           aria-modal="true"
           aria-label={t("pdp.openPhoto", { n: lightbox + 1 })}
           data-testid="gallery-lightbox"
-          className="fixed inset-0 z-[90] flex animate-overlay-in flex-col bg-noir/95 backdrop-blur-sm"
+          className="fixed inset-0 z-lightbox flex animate-overlay-in flex-col bg-noir/95 backdrop-blur-sm"
           onClick={close}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -142,7 +142,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
                 step(-1)
               }}
               className={clx(
-                "absolute left-3 z-10 flex h-12 w-12 items-center justify-center border border-champagne/25 text-champagne/80 transition-colors duration-200 hover:border-champagne/60 hover:text-champagne",
+                "absolute left-3 z-raised flex h-12 w-12 items-center justify-center border border-champagne/25 text-champagne/80 transition-colors duration-200 hover:border-champagne/60 hover:text-champagne",
                 images.length < 2 && "hidden"
               )}
             >
@@ -170,7 +170,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
                 step(1)
               }}
               className={clx(
-                "absolute right-3 z-10 flex h-12 w-12 items-center justify-center border border-champagne/25 text-champagne/80 transition-colors duration-200 hover:border-champagne/60 hover:text-champagne",
+                "absolute right-3 z-raised flex h-12 w-12 items-center justify-center border border-champagne/25 text-champagne/80 transition-colors duration-200 hover:border-champagne/60 hover:text-champagne",
                 images.length < 2 && "hidden"
               )}
             >

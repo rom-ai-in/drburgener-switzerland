@@ -13,6 +13,12 @@
     -webkit-tap-highlight-color: transparent;
     text-size-adjust: 100%;
   }
+  /* espace réservé sous la page quand une barre d'achat est fixée en bas :
+     le pied de page n'est jamais masqué (voir BottomBar) */
+  body {
+    padding-bottom: var(--bottom-bar, 0px);
+    transition: padding-bottom 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
   html.overlay-lock {
     overflow: hidden;
   }

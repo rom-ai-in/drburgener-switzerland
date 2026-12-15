@@ -44,7 +44,7 @@ const QuickAdd = ({ handle }: { handle: string }) => {
       onClick={onAdd}
       data-testid="quick-add-button"
       aria-label={t("store.quickAdd")}
-      className="absolute bottom-2 right-2 z-10 flex h-10 w-10 items-center justify-center border border-hairline bg-ivory-paper/95 text-ink backdrop-blur-sm transition-all duration-300 ease-luxury hover:bg-noir hover:text-champagne focus:opacity-100 small:inset-x-3 small:bottom-3 small:right-auto small:h-11 small:w-auto small:translate-y-2 small:whitespace-nowrap small:border-0 small:bg-noir/90 small:px-2 small:text-2xs small:font-medium small:uppercase small:tracking-caps-lg small:text-champagne small:opacity-0 small:hover:bg-gold-deep small:group-hover:translate-y-0 small:group-hover:opacity-100"
+      className="absolute bottom-2 right-2 z-raised flex h-10 w-10 items-center justify-center border border-hairline bg-ivory-paper/95 text-ink backdrop-blur-sm transition-all duration-300 ease-luxury hover:bg-noir hover:text-champagne focus:opacity-100 small:inset-x-3 small:bottom-3 small:right-auto small:h-11 small:w-auto small:translate-y-2 small:whitespace-nowrap small:border-0 small:bg-noir/90 small:px-2 small:text-2xs small:font-medium small:uppercase small:tracking-caps-lg small:text-champagne small:opacity-0 small:hover:bg-gold-deep small:group-hover:translate-y-0 small:group-hover:opacity-100"
     >
       {state === "added" ? (
         <span aria-live="polite">

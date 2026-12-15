@@ -352,7 +352,7 @@ export default async function Nav() {
   ]
 
   return (
-    <div className="sticky top-0 inset-x-0 z-50">
+    <div className="sticky top-0 inset-x-0 z-header">
       {/* ── Announcement bar ── */}
       <div className="bg-noir text-champagne">
         <div className="content-container flex h-8 items-center justify-center gap-4 whitespace-nowrap text-2xs font-medium uppercase tracking-caps-lg small:tracking-caps-xl">
