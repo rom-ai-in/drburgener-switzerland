@@ -51,7 +51,7 @@ export async function generateMetadata(props: {
 
 // Consultation à la clinique (Rue du Midi, Lausanne) — photo réelle de la maison
 const MAISON_IMG =
-  "https://drburgener.com/wp-content/uploads/2024/05/CliniqueBurgener-43-1-scaled.jpg"
+  "/media/2024/05/CliniqueBurgener-43-1-scaled.webp"
 
 // Triptyque lifestyle — photos campagne du site actuel (GET vérifié 200).
 const CAMPAIGN = [
