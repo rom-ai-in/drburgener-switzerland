@@ -1,11 +1,9 @@
 "use client"
 
-import { Container, Heading, Text } from "@modules/common/components/ui"
-
-import { getPaymentInfo, isManual, isStripeLike } from "@lib/constants"
-import Divider from "@modules/common/components/divider"
+import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { paymentTitle } from "@lib/util/payment-title"
 import { convertToLocale } from "@lib/util/money"
-import { useT } from "@lib/i18n"
+import { useLocale, useT } from "@lib/i18n"
 import { HttpTypes } from "@medusajs/types"
 
 type PaymentDetailsProps = {
@@ -14,61 +12,57 @@ type PaymentDetailsProps = {
 
 const PaymentDetails = ({ order }: PaymentDetailsProps) => {
   const t = useT()
+  const locale = useLocale()
   const payment = order.payment_collections?.[0]?.payments?.[0]
 
   return (
-    <div>
-      <Heading
-        level="h2"
-        className="font-display text-2xl font-light text-ink my-6"
-      >
-        {t("order.payment")}
-      </Heading>
-      <div>
-        {payment && (
-          <div className="flex flex-col items-start gap-x-1 gap-y-6 w-full small:flex-row">
-            <div className="flex flex-col w-full small:w-1/3">
-              <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
-                {t("order.paymentMethod")}
-              </Text>
-              <Text
-                className="text-sm text-ink-soft"
-                data-testid="payment-method"
-              >
-                {isManual(payment.provider_id) ? t("checkout.paymentManual") : getPaymentInfo(payment.provider_id)?.title ||
-                  payment.provider_id}
-              </Text>
-            </div>
-            <div className="flex flex-col w-full small:w-2/3">
-              <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
-                {t("order.paymentDetails")}
-              </Text>
-              <div className="flex gap-2 text-sm text-ink-soft items-center">
-                <Container className="flex items-center h-7 w-fit p-2 bg-ivory-deep">
+    <section className="border-t border-hairline pt-8">
+      <h2 className="t-block-title">{t("order.payment")}</h2>
+      {payment && (
+        <div className="mt-6 grid grid-cols-1 gap-6 xsmall:grid-cols-2 small:grid-cols-3">
+          <div className="flex min-w-0 flex-col gap-y-1">
+            <p className="t-label mb-1">{t("order.paymentMethod")}</p>
+            <p className="text-sm text-ink-soft" data-testid="payment-method">
+              {paymentTitle(t, payment.provider_id)}
+            </p>
+            {payment.provider_id?.startsWith("pp_bank-transfer") &&
+              (payment.data as { reference?: string } | undefined)?.reference && (
+                <p className="mt-3 text-sm text-ink" data-testid="payment-reference">
+                  <span className="t-label mr-2">{t("checkout.pay.reference")}</span>
+                  {(payment.data as { reference?: string }).reference}
+                </p>
+              )}
+            {payment.provider_id?.startsWith("pp_bank-transfer") && (
+              <p className="t-meta mt-2 max-w-md">{t("checkout.pay.bankTransferNote")}</p>
+            )}
+          </div>
+          <div className="flex min-w-0 flex-col gap-y-1 small:col-span-2">
+            <p className="t-label mb-1">{t("order.paymentDetails")}</p>
+            <div className="flex items-center gap-3 text-sm text-ink-soft">
+              {getPaymentInfo(payment.provider_id)?.icon && (
+                <span className="flex h-8 w-11 shrink-0 items-center justify-center border border-hairline bg-ivory-paper">
                   {getPaymentInfo(payment.provider_id)?.icon}
-                </Container>
-                <Text data-testid="payment-amount">
-                  {isStripeLike(payment.provider_id) &&
-                  payment.data?.card_last4
-                    ? `**** **** **** ${payment.data.card_last4}`
-                    : t("order.paidAt", {
-                        amount: convertToLocale({
-                          amount: payment.amount,
-                          currency_code: order.currency_code,
-                        }),
-                        date: new Date(
-                          payment.created_at ?? ""
-                        ).toLocaleString(),
-                      })}
-                </Text>
-              </div>
+                </span>
+              )}
+              <p data-testid="payment-amount">
+                {isStripeLike(payment.provider_id) && payment.data?.card_last4
+                  ? `•••• •••• •••• ${payment.data.card_last4}`
+                  : t("order.paidAt", {
+                      amount: convertToLocale({
+                        amount: payment.amount,
+                        currency_code: order.currency_code,
+                      }),
+                      date: new Date(payment.created_at ?? "").toLocaleDateString(
+                        locale,
+                        { day: "numeric", month: "long", year: "numeric" }
+                      ),
+                    })}
+              </p>
             </div>
           </div>
-        )}
-      </div>
-
-      <Divider className="mt-8" />
-    </div>
+        </div>
+      )}
+    </section>
   )
 }
 

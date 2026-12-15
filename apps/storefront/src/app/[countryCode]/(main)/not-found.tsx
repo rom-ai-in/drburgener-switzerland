@@ -10,18 +10,11 @@ export default async function NotFound() {
   const t = await getServerT()
 
   return (
-    <div className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center gap-6 px-8">
-      <p className="font-display text-6xl font-light text-gold-soft">404</p>
-      <h1 className="font-display text-3xl font-light text-ink">
-        {t("notfound.title")}
-      </h1>
-      <p className="max-w-md text-center text-sm leading-relaxed text-ink-soft">
-        {t("notfound.copy")}
-      </p>
-      <Link
-        href="/"
-        className="border-b border-ink pb-1 text-2xs uppercase tracking-caps-lg text-ink transition-colors duration-200 hover:border-gold-soft hover:text-gold-deep"
-      >
+    <div className="content-container flex min-h-[60vh] flex-col items-center justify-center gap-y-6 py-24 text-center">
+      <p className="t-eyebrow">404</p>
+      <h1 className="t-page-title">{t("notfound.title")}</h1>
+      <p className="max-w-md t-body">{t("notfound.copy")}</p>
+      <Link href="/" className="t-link mt-4">
         {t("notfound.cta")}
       </Link>
     </div>

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 
 // Image lifestyle vérifiée dans le catalogue live (Store API drburgener.com).
 const CLINIC_IMG =
-  "https://drburgener.com/wp-content/uploads/2025-12-My-skin.jpg"
+  "/media/2025/12/My-skin.webp"
 
 export const metadata: Metadata = {
   title: "The Burgener Clinic — B-mediC, Lausanne",
@@ -28,7 +28,7 @@ const jsonLd = {
     addressLocality: "Lausanne",
     addressCountry: "CH",
   },
-  telephone: "+412****0305",
+  telephone: "+41213290305",
   email: "moments@drburgener.com",
   foundingDate: "2018",
   founder: [
@@ -46,24 +46,24 @@ export default async function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="mx-auto max-w-[1400px] px-6 pb-12 pt-16 small:px-12 small:pb-16 small:pt-24">
-        <p className="text-2xs uppercase tracking-caps-lg text-gold-deep">
+      <section className="content-container page-header">
+        <p className="t-eyebrow">
           {t("home.clinic.eyebrow")}
         </p>
-        <h1 className="mt-3 font-display text-4xl leading-tight text-ink small:text-6xl">
+        <h1 className="mt-4 t-page-title">
           {t("contact.h1")}
         </h1>
-        <p className="mt-5 max-w-2xl text-sm leading-7 text-ink-soft">
+        <p className="mt-5 max-w-2xl t-body">
           {t("contact.copy")}
         </p>
       </section>
 
-      <section className="mx-auto grid max-w-[1400px] gap-14 px-6 pb-24 small:grid-cols-2 small:px-12">
+      <section className="content-container grid gap-14 pb-16 small:grid-cols-2 small:gap-16 small:pb-24">
         <div>
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep">
             <Image
               src={CLINIC_IMG}
-              alt="The Burgener Clinic — B-mediC, Lausanne"
+              alt={t("contact.alt.clinic")}
               fill
               priority
               quality={75}
@@ -71,37 +71,39 @@ export default async function ContactPage() {
               className="object-cover"
             />
           </div>
-          <dl className="mt-9 space-y-6 text-sm leading-6 text-ink-soft">
+          <dl className="mt-10 grid grid-cols-1 gap-8 text-sm leading-6 text-ink-soft xsmall:grid-cols-2">
             <div>
-              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
+              <dt className="t-label">
                 {t("contact.address")}
               </dt>
               <dd className="mt-1.5 text-ink">
                 Rue du Midi 12
                 <br />
-                1003 Lausanne, Switzerland
+                1003 Lausanne
+                <br />
+                {t("contact.switzerland")}
               </dd>
             </div>
             <div>
-              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
+              <dt className="t-label">
                 {t("contact.telephone")}
               </dt>
               <dd className="mt-1.5">
                 <a
-                  className="text-ink underline-offset-4 hover:underline"
-                  href="tel:+412****0305"
+                  className="inline-block py-1.5 text-ink underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
+                  href="tel:+41213290305"
                 >
                   +41 21 329 03 05
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
+              <dt className="t-label">
                 {t("contact.email")}
               </dt>
               <dd className="mt-1.5">
                 <a
-                  className="text-ink underline-offset-4 hover:underline"
+                  className="inline-block py-1.5 text-ink underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
                   href="mailto:moments@drburgener.com"
                 >
                   moments@drburgener.com
@@ -109,7 +111,7 @@ export default async function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
+              <dt className="t-label">
                 {t("contact.ordersCare")}
               </dt>
               <dd className="mt-1.5">
@@ -120,10 +122,10 @@ export default async function ContactPage() {
         </div>
 
         <div className="small:pt-4">
-          <h2 className="font-display text-3xl text-ink">
+          <h2 className="t-block-title">
             {t("contact.writeToUs")}
           </h2>
-          <p className="mt-3 text-sm leading-6 text-ink-soft">
+          <p className="mt-3 t-body">
             {t("contact.replyTime")}
           </p>
           <ContactForm />

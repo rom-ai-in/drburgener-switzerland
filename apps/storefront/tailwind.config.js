@@ -2,6 +2,9 @@ const path = require("path")
 
 module.exports = {
   darkMode: "class",
+  // styles :hover réservés aux appareils qui survolent vraiment (pas de
+  // survol « collé » après un tap sur mobile/tablette)
+  future: { hoverOnlyWhenSupported: true },
   presets: [require("@medusajs/ui-preset")],
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx}",
@@ -126,6 +129,10 @@ module.exports = {
         ],
       },
       keyframes: {
+        "page-in": {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "none" },
+        },
         ring: {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
@@ -202,6 +209,7 @@ module.exports = {
         },
       },
       animation: {
+        "page-in": "page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards",
         ring: "ring 2.2s cubic-bezier(0.5, 0, 0.5, 1) infinite",
         "fade-in-right":
           "fade-in-right 0.3s cubic-bezier(0.5, 0, 0.5, 1) forwards",
@@ -209,9 +217,9 @@ module.exports = {
         "fade-out-top":
           "fade-out-top 0.2s cubic-bezier(0.5, 0, 0.5, 1) forwards",
         "accordion-open":
-          "accordion-slide-down 300ms cubic-bezier(0.87, 0, 0.13, 1) forwards",
+          "accordion-slide-down 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
         "accordion-close":
-          "accordion-slide-up 300ms cubic-bezier(0.87, 0, 0.13, 1) forwards",
+          "accordion-slide-up 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
         enter: "enter 200ms ease-out",
         "slide-in": "slide-in 1.2s cubic-bezier(.41,.73,.51,1.02)",
         leave: "leave 150ms ease-in forwards",

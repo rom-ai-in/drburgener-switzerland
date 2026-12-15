@@ -2,7 +2,8 @@
 
 import { XMark } from "@medusajs/icons"
 import { clx } from "@modules/common/components/ui"
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
+import { useOverlay } from "@lib/hooks/use-overlay"
 import { createPortal } from "react-dom"
 import { useT } from "@lib/i18n"
 
@@ -23,33 +24,17 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
-  // Échap ferme + verrouille le scroll du body.
+  // Échap, scroll verrouillé, focus piégé (champ de recherche focalisé à
+  // l'ouverture, déclencheur refocalisé à la fermeture), fermeture au
+  // changement de route.
+  const panelRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLElement | null>(null)
   useEffect(() => {
-    if (!isOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close()
-    }
-    window.addEventListener("keydown", onKey)
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    return () => {
-      window.removeEventListener("keydown", onKey)
-      document.body.style.overflow = prevOverflow
-    }
-  }, [isOpen, close])
-
-  // Focus sur le champ à l'ouverture (l'autoFocus natif est ignoré tant
-  // que le container est `invisible` au montage).
-  useEffect(() => {
-    if (!isOpen) return
-    const t = window.setTimeout(() => {
-      const input = document.querySelector<HTMLInputElement>(
-        '[data-testid="search-input"]'
-      )
-      input?.focus()
-    }, 320)
-    return () => window.clearTimeout(t)
-  }, [isOpen])
+    inputRef.current = document.querySelector<HTMLInputElement>(
+      '[data-testid="search-input"]'
+    )
+  })
+  useOverlay({ open: isOpen, onClose: close, panelRef, initialFocusRef: inputRef, focusDelay: 120 })
 
   if (!mounted) return null
 
@@ -57,15 +42,17 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
     <div
       className={clx(
         "fixed inset-0 z-[75]",
+        "transition-[visibility] duration-500",
         isOpen ? "visible" : "invisible pointer-events-none"
       )}
       aria-hidden={!isOpen}
+      inert={!isOpen || undefined}
     >
       {/* Fond assombri — clic = fermeture */}
       <div
         onClick={close}
         className={clx(
-          "absolute inset-0 bg-noir/40 backdrop-blur-sm transition-opacity duration-300 ease-luxury",
+          "absolute inset-0 bg-noir/40 backdrop-blur-sm transition-opacity duration-500 ease-luxury",
           isOpen ? "opacity-100" : "opacity-0"
         )}
         data-testid="search-backdrop"
@@ -73,24 +60,25 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
 
       {/* Panneau */}
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={t("search.title")}
         data-testid="search-drawer"
         className={clx(
-          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-hairline bg-ivory-paper text-ink shadow-[-20px_0_50px_-25px_rgba(20,17,12,0.12)] transition-transform duration-300 ease-luxury",
-          isOpen ? "translate-x-0" : "translate-x-full"
+          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-hairline bg-ivory-paper text-ink shadow-[-20px_0_50px_-25px_rgba(20,17,12,0.12)] transition-transform duration-500 ease-luxury rtl:left-0 rtl:right-auto rtl:border-l-0 rtl:border-r",
+          isOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full"
         )}
       >
-        <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
-          <h2 className="font-display text-base font-medium uppercase tracking-caps-lg text-ink">
+        <div className="drawer-header">
+          <h2 className="drawer-title">
             {t("search.title")}
           </h2>
           <button
             type="button"
             onClick={close}
             aria-label={t("common.close")}
-            className="flex h-11 w-11 items-center justify-center text-ink-soft transition-colors hover:text-gold-deep"
+            className="drawer-close"
             data-testid="close-search-drawer"
           >
             <XMark />

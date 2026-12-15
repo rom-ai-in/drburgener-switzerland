@@ -31,7 +31,7 @@ export default async function CollectionTemplate({
     <div className="content-container py-10 small:py-14">
       {/* ── En-tête éditorial ── */}
       <div className="mb-10 border-b border-hairline pb-7">
-        <p className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
+        <p className="t-eyebrow">
           {t("collections.eyebrow")}
         </p>
         <h1

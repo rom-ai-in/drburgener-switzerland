@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation"
 
 import { confirmEmailVerification } from "@lib/data/customer"
 import { useT } from "@lib/i18n"
-import { Button } from "@modules/common/components/ui"
+import { buttonVariants } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type VerificationState = "verifying" | "success" | "error"
@@ -40,37 +40,43 @@ const VerifyAccount = () => {
       className="mx-auto flex w-full max-w-sm flex-col items-center gap-y-5 text-center"
       data-testid="verify-account-page"
     >
-      <p className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
+      <p className="t-eyebrow">
         Dr Burgener
       </p>
-      <h1 className="font-display text-3xl font-light leading-tight text-ink small:text-4xl">
+      <h1 className="t-section-title">
         {t("account.verify.title")}
       </h1>
 
       {state === "verifying" && (
-        <p className="text-sm leading-relaxed text-ink-soft">
+        <p className="t-body">
           {t("account.verify.verifying")}
         </p>
       )}
 
       {state === "success" && (
         <>
-          <p className="text-sm leading-relaxed text-ink-soft">
+          <p className="t-body">
             {t("account.verify.success")}
           </p>
-          <LocalizedClientLink href="/account">
-            <Button variant="primary">{t("account.verify.cta")}</Button>
+          <LocalizedClientLink
+            href="/account"
+            className={buttonVariants({ variant: "primary" })}
+          >
+            {t("account.verify.cta")}
           </LocalizedClientLink>
         </>
       )}
 
       {state === "error" && (
         <>
-          <p className="text-sm leading-relaxed text-ink-soft">
+          <p className="t-body">
             {t("account.verify.error")}
           </p>
-          <LocalizedClientLink href="/account">
-            <Button variant="secondary">{t("account.verify.cta")}</Button>
+          <LocalizedClientLink
+            href="/account"
+            className={buttonVariants({ variant: "secondary" })}
+          >
+            {t("account.verify.cta")}
           </LocalizedClientLink>
         </>
       )}

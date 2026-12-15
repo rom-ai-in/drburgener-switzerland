@@ -1,13 +1,17 @@
 import { Metadata } from "next"
-
-import OrderOverview from "@modules/account/components/order-overview"
 import { notFound } from "next/navigation"
+
 import { listOrders } from "@lib/data/orders"
 import { getServerT } from "@lib/i18n/server"
+import AccountPageHeader from "@modules/account/components/account-page-header"
+import OrderOverview from "@modules/account/components/order-overview"
 
-export const metadata: Metadata = {
-  title: "Orders",
-  description: "Overview of your previous orders.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("account.orders"),
+    description: t("account.meta.orders"),
+  }
 }
 
 export default async function Orders() {
@@ -21,17 +25,11 @@ export default async function Orders() {
 
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
-      <div className="mb-10">
-        <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-          {t("account.orders.eyebrow")}
-        </span>
-        <h1 className="mt-3 font-display text-4xl font-light text-ink">
-          {t("account.orders")}
-        </h1>
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
-          {t("account.orders.copy")}
-        </p>
-      </div>
+      <AccountPageHeader
+        eyebrow={t("account.orders.eyebrow")}
+        title={t("account.orders")}
+        copy={t("account.orders.copy")}
+      />
       <OrderOverview orders={orders} />
     </div>
   )

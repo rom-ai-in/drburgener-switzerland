@@ -1,11 +1,13 @@
 import Image from "next/image"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { buttonVariants } from "@modules/common/components/ui"
+import DotLine from "@modules/common/components/dot-line"
 import { getServerT } from "@lib/i18n/server"
 
 // Campagne TIME RENEW (photo lifestyle du site actuel, sans texte incrusté).
 const HERO_IMG =
-  "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW5.jpeg"
+  "/media/2026/12/TIMERENEW5.webp"
 
 const Hero = async () => {
   const t = await getServerT()
@@ -16,7 +18,7 @@ const Hero = async () => {
         <div className="relative order-1 h-[52vh] small:order-2 small:h-auto">
           <Image
             src={HERO_IMG}
-            alt="TIME RENEW — Swiss longevity skincare by Dr Burgener Switzerland"
+            alt={t("hero.alt")}
             fill
             priority
             quality={75}
@@ -31,14 +33,16 @@ const Hero = async () => {
 
         {/* ── Zone texte : surface ivoire dédiée, toujours lisible ── */}
         <div className="order-2 flex items-center small:order-1">
-          <div className="mx-auto w-full max-w-[600px] px-6 py-14 small:px-12 small:py-20 small:px-16">
-            <p className="mb-6 flex items-center gap-4 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
-              <span className="h-px w-9 bg-gold-soft" aria-hidden="true" />
-              {t("hero.eyebrow")}
+          <div className="mx-auto w-full max-w-[680px] px-6 py-14 small:px-16 small:py-20">
+            <p className="t-eyebrow mb-6 flex items-center gap-4">
+              <span className="h-px w-9 shrink-0 bg-gold-soft" aria-hidden="true" />
+              <span>
+                <DotLine text={t("hero.eyebrow")} />
+              </span>
             </p>
 
             <h1
-              className="font-display text-display-sm font-light leading-[1.08] tracking-tight text-ink small:text-display-lg small:text-6xl"
+              className="font-display text-display-sm font-light leading-[1.08] tracking-tight text-ink small:text-6xl"
               data-testid="hero-title"
             >
               {t("hero.titlePre")}
@@ -50,25 +54,25 @@ const Hero = async () => {
               {t("hero.copy")}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-col gap-3 xsmall:flex-row xsmall:flex-wrap xsmall:items-center xsmall:gap-4">
               <LocalizedClientLink
                 href="/store"
-                className="inline-flex min-h-[48px] items-center justify-center border border-ink bg-ink px-9 text-2xs font-medium uppercase tracking-caps text-ivory-paper transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
+                className={buttonVariants({ variant: "primary" })}
                 data-testid="hero-cta-shop"
               >
                 {t("hero.ctaShop")}
               </LocalizedClientLink>
               <LocalizedClientLink
                 href="/contact"
-                className="inline-flex min-h-[48px] items-center justify-center border border-ink/25 bg-transparent px-9 text-2xs font-medium uppercase tracking-caps text-ink transition-colors duration-300 hover:border-gold-deep hover:text-gold-deep"
+                className={buttonVariants({ variant: "secondary" })}
                 data-testid="hero-cta-clinic"
               >
                 {t("home.clinic.eyebrow")}
               </LocalizedClientLink>
             </div>
 
-            <p className="mt-12 text-2xs uppercase tracking-caps-lg text-ink-muted">
-              {t("hero.trust")}
+            <p className="t-label mt-12 [text-wrap:balance]">
+              <DotLine text={t("hero.trust")} />
             </p>
           </div>
         </div>

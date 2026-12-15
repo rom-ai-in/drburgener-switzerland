@@ -14,6 +14,7 @@ import ReactCountryFlag from "react-country-flag"
 import { StateType } from "@lib/hooks/use-toggle-state"
 import { updateLocale } from "@lib/data/locale-actions"
 import { Locale } from "@lib/data/locales"
+import { useT } from "@lib/i18n"
 
 type LanguageOption = {
   code: string
@@ -73,6 +74,7 @@ const LanguageSelect = ({
   locales,
   currentLocale,
 }: LanguageSelectProps) => {
+  const t = useT()
   const [current, setCurrent] = useState<LanguageOption | undefined>(undefined)
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
@@ -128,7 +130,7 @@ const LanguageSelect = ({
       >
         <ListboxButton className="py-1 w-full">
           <div className="text-xs flex items-start gap-x-2">
-            <span>Language:</span>
+            <span>{t("layout.language")}</span>
             {current && (
               <span className="text-xs flex items-center gap-x-2">
                 {current.countryCode && (
@@ -142,7 +144,11 @@ const LanguageSelect = ({
                     countryCode={current.countryCode}
                   />
                 )}
-                {isPending ? "..." : current.localizedName}
+                {isPending
+                  ? "…"
+                  : current.code
+                    ? current.localizedName
+                    : t("layout.languageDefault")}
               </span>
             )}
           </div>
@@ -178,7 +184,7 @@ const LanguageSelect = ({
                   ) : (
                     <span style={{ width: "16px", height: "16px" }} />
                   )}
-                  {o.localizedName}
+                  {o.code ? o.localizedName : t("layout.languageDefault")}
                 </ListboxOption>
               ))}
             </ListboxOptions>

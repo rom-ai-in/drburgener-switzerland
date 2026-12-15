@@ -44,13 +44,31 @@ const QuickAdd = ({ handle }: { handle: string }) => {
       onClick={onAdd}
       data-testid="quick-add-button"
       aria-label={t("store.quickAdd")}
-      className="absolute inset-x-3 bottom-3 z-10 flex h-11 translate-y-0 items-center justify-center bg-noir/90 text-2xs font-medium uppercase tracking-caps-lg text-champagne opacity-100 backdrop-blur-sm transition-all duration-300 ease-luxury hover:bg-gold-deep focus:opacity-100 small:translate-y-2 small:opacity-0 small:group-hover:translate-y-0 small:group-hover:opacity-100"
+      className="absolute bottom-2 right-2 z-10 flex h-10 w-10 items-center justify-center border border-hairline bg-ivory-paper/95 text-ink backdrop-blur-sm transition-all duration-300 ease-luxury hover:bg-noir hover:text-champagne focus:opacity-100 small:inset-x-3 small:bottom-3 small:right-auto small:h-11 small:w-auto small:translate-y-2 small:whitespace-nowrap small:border-0 small:bg-noir/90 small:px-2 small:text-2xs small:font-medium small:uppercase small:tracking-caps-lg small:text-champagne small:opacity-0 small:hover:bg-gold-deep small:group-hover:translate-y-0 small:group-hover:opacity-100"
     >
-      {state === "added"
-        ? `✓ ${t("store.quickAdded")}`
-        : state === "adding"
-          ? "···"
-          : t("store.quickAdd")}
+      {state === "added" ? (
+        <span aria-live="polite">
+          ✓<span className="hidden small:inline"> {t("store.quickAdded")}</span>
+        </span>
+      ) : state === "adding" ? (
+        "···"
+      ) : (
+        <>
+          {/* mobile : pastille « + » discrète (l'image reste lisible) ;
+              desktop : barre pleine largeur au survol (LV) */}
+          <svg
+            aria-hidden
+            viewBox="0 0 16 16"
+            className="h-4 w-4 small:hidden"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          >
+            <path d="M8 2.5v11M2.5 8h11" />
+          </svg>
+          <span className="hidden small:inline">{t("store.quickAdd")}</span>
+        </>
+      )}
     </button>
   )
 }

@@ -1,19 +1,21 @@
 "use client"
 
+import { PencilSquare as Edit, Trash } from "@medusajs/icons"
+import React, { useActionState, useEffect, useState } from "react"
+
 import {
   deleteCustomerAddress,
   updateCustomerAddress,
 } from "@lib/data/customer"
 import useToggleState from "@lib/hooks/use-toggle-state"
-import { PencilSquare as Edit, Trash } from "@medusajs/icons"
+import { useT } from "@lib/i18n"
 import { HttpTypes } from "@medusajs/types"
 import CountrySelect from "@modules/checkout/components/country-select"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
 import Modal from "@modules/common/components/modal"
-import { Button, Heading, Text, clx } from "@modules/common/components/ui"
+import { Button, clx } from "@modules/common/components/ui"
 import Spinner from "@modules/common/icons/spinner"
-import React, { useActionState, useEffect, useState } from "react"
 
 type EditAddressProps = {
   region: HttpTypes.StoreRegion
@@ -21,11 +23,15 @@ type EditAddressProps = {
   isActive?: boolean
 }
 
+const ACTION_CLASS =
+  "inline-flex min-h-11 items-center gap-x-2 text-xs font-medium uppercase tracking-caps text-ink-soft transition-colors duration-200 hover:text-gold-deep focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft disabled:opacity-40"
+
 const EditAddress: React.FC<EditAddressProps> = ({
   region,
   address,
   isActive = false,
 }) => {
+  const t = useT()
   const [removing, setRemoving] = useState(false)
   const [successState, setSuccessState] = useState(false)
   const { state, open, close: closeModal } = useToggleState(false)
@@ -59,101 +65,97 @@ const EditAddress: React.FC<EditAddressProps> = ({
     setRemoving(false)
   }
 
+  const countryName =
+    region.countries?.find((c) => c.iso_2 === address.country_code)
+      ?.display_name || address.country_code?.toUpperCase()
+
   return (
     <>
       <div
         className={clx(
-          "border rounded-none p-5 min-h-[220px] h-full w-full flex flex-col justify-between transition-colors",
-          {
-            "border-ink": isActive,
-          }
+          "panel flex h-full min-h-[220px] w-full flex-col justify-between gap-y-6 transition-colors",
+          { "border-ink": isActive }
         )}
         data-testid="address-container"
       >
-        <div className="flex flex-col">
-          <Heading
-            className="text-left text-base-semi"
-            data-testid="address-name"
-          >
+        <div className="flex min-w-0 flex-col gap-y-3">
+          <h2 className="t-item-title break-words" data-testid="address-name">
             {address.first_name} {address.last_name}
-          </Heading>
-          {address.company && (
-            <Text
-              className="text-xs text-ink"
-              data-testid="address-company"
-            >
-              {address.company}
-            </Text>
-          )}
-          <Text className="flex flex-col text-left text-body mt-2">
+          </h2>
+          <div className="t-body flex flex-col break-words">
+            {address.company && (
+              <span data-testid="address-company">{address.company}</span>
+            )}
             <span data-testid="address-address">
               {address.address_1}
               {address.address_2 && <span>, {address.address_2}</span>}
             </span>
             <span data-testid="address-postal-city">
-              {address.postal_code}, {address.city}
+              {address.postal_code} {address.city}
             </span>
             <span data-testid="address-province-country">
               {address.province && `${address.province}, `}
-              {address.country_code?.toUpperCase()}
+              {countryName}
             </span>
-          </Text>
+            {address.phone && <span className="t-meta mt-2">{address.phone}</span>}
+          </div>
         </div>
-        <div className="flex items-center gap-x-4">
+        <div className="flex items-center gap-x-6 border-t border-hairline pt-4">
           <button
-            className="text-sm text-ink flex items-center gap-x-2"
+            type="button"
+            className={ACTION_CLASS}
             onClick={open}
             data-testid="address-edit-button"
           >
             <Edit />
-            Edit
+            {t("checkout.edit")}
           </button>
           <button
-            className="text-sm text-ink flex items-center gap-x-2"
+            type="button"
+            className={ACTION_CLASS}
             onClick={removeAddress}
+            disabled={removing}
             data-testid="address-delete-button"
           >
             {removing ? <Spinner /> : <Trash />}
-            Remove
+            {t("account.address.remove")}
           </button>
         </div>
       </div>
 
       <Modal isOpen={state} close={close} data-testid="edit-address-modal">
-        <Modal.Title>
-          <Heading className="mb-2">Edit address</Heading>
-        </Modal.Title>
-        <form action={formAction}>
+        <Modal.Title>{t("account.address.edit")}</Modal.Title>
+        <form action={formAction} className="flex min-h-0 flex-col">
           <input type="hidden" name="addressId" value={address.id} />
-          <Modal.Body>
-            <div className="grid grid-cols-1 gap-y-2">
-              <div className="grid grid-cols-2 gap-x-2">
+          <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-2 pt-6">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-7 small:grid-cols-2">
+              <Input
+                label={t("account.register.firstName")}
+                name="first_name"
+                required
+                autoComplete="given-name"
+                defaultValue={address.first_name || undefined}
+                data-testid="first-name-input"
+              />
+              <Input
+                label={t("account.register.lastName")}
+                name="last_name"
+                required
+                autoComplete="family-name"
+                defaultValue={address.last_name || undefined}
+                data-testid="last-name-input"
+              />
+              <div className="small:col-span-2">
                 <Input
-                  label="First name"
-                  name="first_name"
-                  required
-                  autoComplete="given-name"
-                  defaultValue={address.first_name || undefined}
-                  data-testid="first-name-input"
-                />
-                <Input
-                  label="Last name"
-                  name="last_name"
-                  required
-                  autoComplete="family-name"
-                  defaultValue={address.last_name || undefined}
-                  data-testid="last-name-input"
+                  label={t("checkout.company")}
+                  name="company"
+                  autoComplete="organization"
+                  defaultValue={address.company || undefined}
+                  data-testid="company-input"
                 />
               </div>
               <Input
-                label="Company"
-                name="company"
-                autoComplete="organization"
-                defaultValue={address.company || undefined}
-                data-testid="company-input"
-              />
-              <Input
-                label="Address"
+                label={t("checkout.address")}
                 name="address_1"
                 required
                 autoComplete="address-line1"
@@ -161,71 +163,75 @@ const EditAddress: React.FC<EditAddressProps> = ({
                 data-testid="address-1-input"
               />
               <Input
-                label="Apartment, suite, etc."
+                label={t("account.field.address2")}
                 name="address_2"
                 autoComplete="address-line2"
                 defaultValue={address.address_2 || undefined}
                 data-testid="address-2-input"
               />
-              <div className="grid grid-cols-[144px_1fr] gap-x-2">
-                <Input
-                  label="Postal code"
-                  name="postal_code"
-                  required
-                  autoComplete="postal-code"
-                  defaultValue={address.postal_code || undefined}
-                  data-testid="postal-code-input"
-                />
-                <Input
-                  label="City"
-                  name="city"
-                  required
-                  autoComplete="locality"
-                  defaultValue={address.city || undefined}
-                  data-testid="city-input"
-                />
-              </div>
               <Input
-                label="Province / State"
+                label={t("checkout.postalCode")}
+                name="postal_code"
+                required
+                autoComplete="postal-code"
+                defaultValue={address.postal_code || undefined}
+                data-testid="postal-code-input"
+              />
+              <Input
+                label={t("checkout.city")}
+                name="city"
+                required
+                autoComplete="address-level2"
+                defaultValue={address.city || undefined}
+                data-testid="city-input"
+              />
+              <Input
+                label={t("account.field.province")}
                 name="province"
                 autoComplete="address-level1"
                 defaultValue={address.province || undefined}
                 data-testid="state-input"
               />
               <CountrySelect
-                name="country_code"
+                label={t("checkout.country")}
                 region={region}
+                name="country_code"
                 required
                 autoComplete="country"
                 defaultValue={address.country_code || undefined}
                 data-testid="country-select"
               />
               <Input
-                label="Phone"
+                label={t("account.register.phone")}
                 name="phone"
-                autoComplete="phone"
+                type="tel"
+                autoComplete="tel"
                 defaultValue={address.phone || undefined}
                 data-testid="phone-input"
               />
             </div>
             {formState.error && (
-              <div className="text-danger text-sm py-2">
+              <p
+                role="alert"
+                className="mt-6 bg-danger-bg px-4 py-3 text-meta text-danger"
+              >
                 {formState.error}
-              </div>
+              </p>
             )}
-          </Modal.Body>
+          </div>
           <Modal.Footer>
-            <div className="flex gap-3 mt-6">
+            <div className="mt-6 flex w-full flex-col-reverse gap-3 xsmall:w-auto xsmall:flex-row">
               <Button
                 type="reset"
                 variant="secondary"
                 onClick={close}
-                className="h-10"
                 data-testid="cancel-button"
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
-              <SubmitButton data-testid="save-button">Save</SubmitButton>
+              <SubmitButton data-testid="save-button">
+                {t("common.save")}
+              </SubmitButton>
             </div>
           </Modal.Footer>
         </form>

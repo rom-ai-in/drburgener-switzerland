@@ -6,6 +6,7 @@ import Radio from "@modules/common/components/radio"
 
 import { getPaymentInfo, isManual } from "@lib/constants"
 import { useT } from "@lib/i18n"
+import { paymentDescription, paymentTitle } from "@lib/util/payment-title"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import SkeletonCardDetails from "@modules/skeletons/components/skeleton-card-details"
 import { PaymentElement } from "@stripe/react-stripe-js"
@@ -35,7 +36,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       value={paymentProviderId}
       disabled={disabled}
       className={clx(
-        "flex flex-col gap-y-2 text-sm cursor-pointer py-4 border border-hairline rounded-none px-8 mb-2",
+        "option-card flex-col items-stretch gap-y-2",
         {
           "border-ink":
             selectedPaymentOptionId === paymentProviderId,
@@ -45,9 +46,16 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       <div className="flex items-center justify-between ">
         <div className="flex items-center gap-x-4">
           <Radio checked={selectedPaymentOptionId === paymentProviderId} />
-          <Text className="text-body">
-            {isManual(paymentProviderId) ? t("checkout.paymentManual") : (paymentInfo?.title || paymentProviderId)}
-          </Text>
+          <div className="flex flex-col gap-y-1">
+            <Text className="text-body">
+              {paymentTitle(t, paymentProviderId)}
+            </Text>
+            {paymentDescription(t, paymentProviderId) && (
+              <Text className="t-meta" data-testid="payment-option-description">
+                {paymentDescription(t, paymentProviderId)}
+              </Text>
+            )}
+          </div>
           {isManual(paymentProviderId) && isDevelopment && (
             <PaymentTest className="hidden small:block" />
           )}
@@ -76,6 +84,7 @@ export const StripePaymentContainer = ({
   setError: (error: string | null) => void
   setPaymentComplete: (complete: boolean) => void
 }) => {
+  const t = useT()
   const stripeReady = useContext(StripeContext)
 
   return (
@@ -87,8 +96,8 @@ export const StripePaymentContainer = ({
       {selectedPaymentOptionId === paymentProviderId &&
         (stripeReady ? (
           <div className="my-4 transition-all duration-150 ease-in-out">
-            <Text className="text-body font-medium text-ink mb-1">
-              Enter your payment details:
+            <Text className="t-label mb-2">
+              {t("checkout.enterPaymentDetails")}
             </Text>
             <PaymentElement
               options={{ layout: "accordion" }}
@@ -104,7 +113,7 @@ export const StripePaymentContainer = ({
                 setPaymentComplete(false)
                 setError(
                   getPaymentErrorMessage(e.error) ??
-                    "Could not load the payment methods."
+                    t("checkout.paymentLoadError")
                 )
               }}
             />

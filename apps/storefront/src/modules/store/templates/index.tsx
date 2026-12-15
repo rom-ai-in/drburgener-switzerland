@@ -28,7 +28,7 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
       {/* ── En-tête éditorial ── */}
       <section className="border-b border-hairline bg-ivory-deep/40">
         <Reveal className="content-container flex flex-col items-center px-6 py-14 text-center small:py-20">
-          <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
+          <p className="t-eyebrow">
             {t("store.eyebrow")}
           </p>
           <h1

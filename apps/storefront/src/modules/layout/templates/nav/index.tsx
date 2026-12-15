@@ -12,9 +12,14 @@ import PanelImage from "@modules/layout/components/panel-image"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
 import LocaleSwitcher from "@modules/layout/components/locale-switcher"
+import { getEditorial } from "@lib/content/editorial"
+import Wordmark from "@modules/layout/components/wordmark"
+import MegaNav from "@modules/layout/components/mega-nav"
 
-type MenuLink = { labelKey: string; handle: string }
-type MenuColumn = { titleKey: string; links: MenuLink[] }
+// labelKey/titleKey = clés i18n ; label/title = chaînes déjà résolues
+// (menu « La Maison », alimenté par le contenu éditorial localisé).
+type MenuLink = { labelKey?: string; label?: string; handle: string; href?: string }
+type MenuColumn = { titleKey?: string; title?: string; links: MenuLink[] }
 
 const SKINCARE_COLUMNS: MenuColumn[] = [
   {
@@ -91,16 +96,17 @@ const COLLECTIONS_COLUMNS: MenuColumn[] = [
 // Images éditoriales vérifiées (chargement navigateur confirmé, CDN drburgener.com).
 const MENU_IMAGES = {
   skincare:
-    "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW6.jpeg",
-  gifts: "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW10.jpeg",
+    "/media/2026/12/TIMERENEW6.webp",
+  gifts: "/media/2026/12/TIMERENEW10.webp",
   collections:
-    "https://drburgener.com/wp-content/uploads/2026/05/My-skin-x-caroline-1-2000x1792.jpg",
+    "/media/2026/05/My-skin-x-caroline-1-2000x1792.webp",
+  maison: "/media/2026/12/TIMERENEW5.webp",
 }
 
 // Chaîne de repli si le CDN refuse une image pour un fingerprint donné.
 const MENU_FALLBACKS = [
-  "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW5.jpeg",
-  "https://drburgener.com/wp-content/uploads/2025/12/My-skin.jpg",
+  "/media/2026/12/TIMERENEW5.webp",
+  "/media/2025/12/My-skin.webp",
 ]
 
 // Typographie unifiée de TOUTES les utilitaires du header
@@ -117,8 +123,12 @@ type MegaMenu = {
   copyKey: string
   ctaKey: string
   ctaHref: string
+  /** surcharges déjà traduites (menu éditorial) */
+  text?: { label: string; eyebrow: string; title: string; copy: string; cta: string }
   columns: MenuColumn[]
   image: string
+  /** préfixes de route rattachés à l'entrée (soulignement « page courante ») */
+  match?: string[]
   fallbacks: string[]
   imageAlt: string
   imageCaption: string
@@ -135,6 +145,7 @@ const MEGA_MENUS: MegaMenu[] = [
     ctaKey: "nav.mega.skincare.cta",
     ctaHref: "/categories/face",
     columns: SKINCARE_COLUMNS,
+    match: ["/categories/face", ...SKINCARE_COLUMNS.flatMap((c) => c.links.map((l) => `/categories/${l.handle}`))],
     image: MENU_IMAGES.skincare,
     fallbacks: MENU_FALLBACKS,
     imageAlt: "Time Renew serum — Dr Burgener Switzerland",
@@ -150,6 +161,7 @@ const MEGA_MENUS: MegaMenu[] = [
     ctaKey: "nav.mega.gifts.cta",
     ctaHref: "/categories/gifts",
     columns: GIFTS_COLUMNS,
+    match: GIFTS_COLUMNS.flatMap((c) => c.links.map((l) => `/categories/${l.handle}`)),
     image: MENU_IMAGES.gifts,
     fallbacks: MENU_FALLBACKS,
     imageAlt: "Dr Burgener limited edition gift set",
@@ -165,6 +177,7 @@ const MEGA_MENUS: MegaMenu[] = [
     ctaKey: "nav.mega.collections.cta",
     ctaHref: "/store",
     columns: COLLECTIONS_COLUMNS,
+    match: ["/store", "/collections", ...COLLECTIONS_COLUMNS.flatMap((c) => c.links.map((l) => `/categories/${l.handle}`))],
     image: MENU_IMAGES.collections,
     fallbacks: MENU_FALLBACKS,
     imageAlt: "My Skin × Caroline campaign",
@@ -181,10 +194,7 @@ const MEGA_MENUS: MegaMenu[] = [
  */
 function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
   return (
-    <div
-      data-testid="mega-panel"
-      className="invisible absolute left-0 right-0 top-full z-50 -translate-y-2 opacity-0 transition-all duration-500 ease-luxury group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
-    >
+    <div data-testid="mega-panel">
       <div className="border-t border-gold/40 bg-ivory-paper shadow-[0_20px_40px_-20px_rgba(20,17,12,0.12)]">
         <div
           aria-hidden
@@ -192,21 +202,21 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
         />
         <div className="content-container grid grid-cols-[minmax(200px,0.9fr)_minmax(0,2fr)_minmax(260px,0.85fr)]">
           {/* Colonne éditoriale */}
-          <div className="translate-y-3 py-12 pr-8 opacity-0 transition-all delay-75 duration-500 ease-luxury group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-            <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
-              {t(menu.eyebrowKey)}
+          <div className="translate-y-3 py-12 pr-8 opacity-0 transition-all delay-75 duration-500 ease-luxury group-data-[open=true]/mega:translate-y-0 group-data-[open=true]/mega:opacity-100">
+            <p className="t-eyebrow">
+              {menu.text?.eyebrow ?? t(menu.eyebrowKey)}
             </p>
             <h3 className="mt-3 font-display text-3xl font-light leading-tight text-ink">
-              {t(menu.titleKey)}
+              {menu.text?.title ?? t(menu.titleKey)}
             </h3>
             <p className="mt-4 max-w-[28ch] text-meta leading-relaxed text-ink-soft">
-              {t(menu.copyKey)}
+              {menu.text?.copy ?? t(menu.copyKey)}
             </p>
             <LocalizedClientLink
               href={menu.ctaHref}
-              className="group/cta mt-7 inline-flex items-center gap-2 text-2xs font-medium uppercase tracking-caps-lg text-gold-deep transition-colors hover:text-ink"
+              className="group/cta mt-7 inline-flex items-center gap-2 t-eyebrow transition-colors hover:text-ink"
             >
-              {t(menu.ctaKey)}
+              {menu.text?.cta ?? t(menu.ctaKey)}
               <span
                 aria-hidden
                 className="transition-transform duration-300 group-hover/cta:translate-x-1"
@@ -225,21 +235,21 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
           >
             {menu.columns.map((col, i) => (
               <div
-                key={col.titleKey}
-                className="translate-y-3 opacity-0 transition-all duration-500 ease-luxury group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                key={col.titleKey ?? col.title}
+                className="translate-y-3 opacity-0 transition-all duration-500 ease-luxury group-data-[open=true]/mega:translate-y-0 group-data-[open=true]/mega:opacity-100"
                 style={{ transitionDelay: `${120 + i * 80}ms` }}
               >
-                <p className="mb-5 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
-                  {t(col.titleKey)}
+                <p className="mb-5 t-eyebrow">
+                  {col.title ?? t(col.titleKey!)}
                 </p>
                 <ul className="space-y-[0.7rem]">
                   {col.links.map((l) => (
                     <li key={l.handle}>
                       <LocalizedClientLink
-                        href={`/categories/${l.handle}`}
+                        href={l.href ?? `/categories/${l.handle}`}
                         className="text-meta text-ink-soft transition-colors duration-200 hover:text-gold-deep"
                       >
-                        {t(l.labelKey)}
+                        {l.label ?? t(l.labelKey!)}
                       </LocalizedClientLink>
                     </li>
                   ))}
@@ -249,7 +259,7 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
           </div>
 
           {/* Image campagne — settle Apple */}
-          <div className="relative min-h-[400px] scale-[1.04] opacity-0 transition-all delay-150 duration-700 ease-luxury group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100">
+          <div className="relative min-h-[400px] scale-[1.04] opacity-0 transition-all delay-150 duration-700 ease-luxury group-data-[open=true]/mega:scale-100 group-data-[open=true]/mega:opacity-100">
             <PanelImage
               src={menu.image}
               fallbacks={menu.fallbacks}
@@ -267,6 +277,64 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
   )
 }
 
+/**
+ * Méga-menu « La Maison » : univers de marque (maison, rituels, journal),
+ * libellés issus du contenu éditorial localisé — aucune chaîne en dur.
+ */
+async function maisonMenu(): Promise<MegaMenu> {
+  const { content } = await getEditorial()
+  const L = content.labels
+  const col = (
+    title: string,
+    base: string,
+    pages: Record<string, { navLabel?: string; title: string }>,
+    extra: MenuLink[] = []
+  ): MenuColumn => ({
+    title,
+    links: [
+      ...Object.entries(pages).map(([slug, p]) => ({
+        handle: `${base}-${slug}`,
+        href: `/${base}/${slug}`,
+        label: p.navLabel || p.title,
+      })),
+      ...extra,
+    ],
+  })
+  return {
+    testId: "nav-maison",
+    labelKey: "",
+    href: "/maison",
+    eyebrowKey: "",
+    titleKey: "",
+    copyKey: "",
+    ctaKey: "",
+    ctaHref: "/consultation",
+    text: {
+      label: L.maison,
+      eyebrow: L.maison,
+      title: content.consultation.title,
+      copy: L.maisonIntro,
+      cta: content.consultation.eyebrow,
+    },
+    columns: [
+      col(L.maison, "maison", content.maison),
+      col(L.rituals, "rituals", content.rituals, [
+        {
+          handle: "consultation",
+          href: "/consultation",
+          label: content.consultation.eyebrow,
+        },
+      ]),
+      col(L.journal, "journal", content.journal),
+    ],
+    image: MENU_IMAGES.maison,
+    match: ["/maison", "/rituals", "/journal", "/consultation"],
+    fallbacks: MENU_FALLBACKS,
+    imageAlt: "The Burgener Clinic — Lausanne",
+    imageCaption: "Lausanne · 1955",
+  }
+}
+
 export default async function Nav() {
   const [regions, locales, currentLocale] = await Promise.all([
     listRegions().then((r: StoreRegion[]) => r),
@@ -274,6 +342,14 @@ export default async function Nav() {
     getLocale(),
   ])
   const t = await getServerT()
+  const maison = await maisonMenu()
+  const menus = [...MEGA_MENUS, maison]
+  const { content: editorial } = await getEditorial()
+  const maisonItems = [
+    { label: editorial.labels.rituals, href: "/rituals" },
+    { label: editorial.consultation.eyebrow, href: "/consultation" },
+    { label: editorial.labels.journal, href: "/journal" },
+  ]
 
   return (
     <div className="sticky top-0 inset-x-0 z-50">
@@ -304,32 +380,19 @@ export default async function Nav() {
                 regions={regions}
                 locales={locales}
                 currentLocale={currentLocale}
+                maisonItems={maisonItems}
               />
             </div>
 
-            <nav className="hidden h-full small:flex" data-testid="desktop-nav">
-              {MEGA_MENUS.map((menu, i) => (
-                <div
-                  key={menu.testId}
-                  className={`group flex h-full items-center ${i > 0 ? "ml-8" : ""}`}
-                >
-                  <LocalizedClientLink
-                    href={menu.href}
-                    className={`${UTILITY_CLASS} group-hover:text-gold-deep`}
-                    data-testid={menu.testId}
-                  >
-                    <span className="relative">
-                      {t(menu.labelKey)}
-                      <span
-                        aria-hidden
-                        className="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-gold-deep transition-transform duration-500 ease-luxury group-hover:scale-x-100"
-                      />
-                    </span>
-                  </LocalizedClientLink>
-                  <MegaPanel menu={menu} t={t} />
-                </div>
-              ))}
-            </nav>
+            <MegaNav
+              items={menus.map((menu) => ({
+                id: menu.testId,
+                href: menu.href,
+                label: menu.text?.label ?? t(menu.labelKey),
+                match: menu.match,
+                panel: <MegaPanel menu={menu} t={t} />,
+              }))}
+            />
           </div>
 
           {/* Center: wordmark */}
@@ -338,24 +401,13 @@ export default async function Nav() {
             className="flex flex-col items-center leading-none"
             data-testid="nav-store-link"
           >
-            <span
-              data-wordmark
-              className="whitespace-nowrap font-display text-lg font-medium uppercase tracking-caps text-ink small:text-xl small:tracking-caps-lg"
-            >
-              Dr Burgener
-            </span>
-            <span
-              data-wordmark
-              className="mt-1.5 whitespace-nowrap text-wordmark font-medium uppercase tracking-caps-xl text-gold-deep"
-            >
-              {t("footer.since")}
-            </span>
+            <Wordmark since={t("footer.since")} />
           </LocalizedClientLink>
 
           {/* Right: utilitaires — typographie unifiée */}
           <div className="flex items-center justify-end gap-x-1 small:gap-x-6">
             <Search />
-            <LocaleSwitcher locales={locales} currentLocale={currentLocale} />
+            <LocaleSwitcher locales={locales ?? []} currentLocale={currentLocale} />
             <LocalizedClientLink
               className={`${UTILITY_CLASS} hidden small:inline`}
               href="/account"

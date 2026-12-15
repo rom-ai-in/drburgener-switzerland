@@ -6,6 +6,7 @@ import {
   getDefaultCountryCode,
 } from "@lib/util/site"
 import type { MetadataRoute } from "next"
+import { getEditorialSource } from "@lib/content/editorial"
 
 // Le sitemap est généré à la requête : le build ne doit JAMAIS appeler
 // le backend (build de démo derrière tunnel Cloudflare = ETIMEDOUT au
@@ -24,6 +25,10 @@ const STATIC_PATHS: { path: string; changeFrequency: Freq; priority: number }[] 
   { path: "/returns", changeFrequency: "monthly", priority: 0.4 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/maison", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/rituals", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/journal", changeFrequency: "weekly", priority: 0.6 },
+  { path: "/consultation", changeFrequency: "monthly", priority: 0.7 },
 ]
 
 // Medusa demo / placeholder categories — not part of the Dr Burgener catalog
@@ -51,8 +56,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = await getSiteOrigin()
   const now = new Date()
 
+  // Pages éditoriales (slugs = contenu source anglais, identiques ×10 langues)
+  const editorial = await getEditorialSource()
+  const editorialPaths = (["maison", "rituals", "journal"] as const).flatMap(
+    (g) =>
+      Object.keys(editorial[g]).map((slug) => ({
+        path: `/${g}/${slug}`,
+        changeFrequency: "monthly" as Freq,
+        priority: g === "rituals" ? 0.7 : 0.5,
+      })),
+  )
+
   const staticEntries = () =>
-    STATIC_PATHS.map((s) => ({
+    [...STATIC_PATHS, ...editorialPaths].map((s) => ({
       url: `${origin}/${DEFAULT_COUNTRY_CODE}${s.path}`,
       lastModified: now,
       changeFrequency: s.changeFrequency,

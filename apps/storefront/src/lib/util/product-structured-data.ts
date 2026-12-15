@@ -27,11 +27,16 @@ export const buildProductStructuredData = ({
   productUrl: string
 }) => {
   const currency = region.currency_code.toUpperCase()
+  // Images servies localement (/media/...) → URL absolue pour schema.org
+  const origin = new URL(productUrl).origin
+  const abs = (src: string) =>
+    src.startsWith("/") ? `${origin}${src}` : src
   const images = (product.images ?? [])
     .map((image) => image.url)
     .filter(Boolean)
+    .map((src) => abs(src as string))
   if (!images.length && product.thumbnail) {
-    images.push(product.thumbnail)
+    images.push(abs(product.thumbnail))
   }
   const description = product.description || product.title
   const brand = { "@type": "Brand", name: STORE_NAME }
@@ -90,7 +95,9 @@ export const buildProductStructuredData = ({
         "@type": "Product",
         name: `${product.title} - ${variant.title}`,
         sku: variant.sku || undefined,
-        image: variant.images?.[0]?.url || images[0],
+        image: variant.images?.[0]?.url
+          ? abs(variant.images[0].url)
+          : images[0],
         additionalProperty: (variant.options ?? []).map((value) => ({
           "@type": "PropertyValue",
           name: optionTitles.get(value.option_id ?? ""),

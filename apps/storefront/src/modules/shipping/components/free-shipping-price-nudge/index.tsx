@@ -9,7 +9,7 @@ import {
   StorePrice,
 } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { Button, clx } from "@modules/common/components/ui"
+import { buttonVariants, clx } from "@modules/common/components/ui"
 import { useState } from "react"
 import { useT } from "@lib/i18n"
 import { StoreFreeShippingPrice } from "types/global"
@@ -200,7 +200,7 @@ function FreeShippingInline({
   }
 }) {
   return (
-    <div className="bg-ivory-paper p-4 border border-hairline">
+    <div className="panel p-5 small:p-5">
       <NudgeBody cart={cart} price={price} barHeight="4px" />
     </div>
   )
@@ -219,7 +219,7 @@ function FreeShippingPopup({
   return (
     <div
       className={clx(
-        "fixed bottom-5 right-5 flex flex-col items-end gap-2 transition-all duration-500 ease-in-out z-40",
+        "fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2 transition-all duration-500 ease-luxury",
         {
           "opacity-0 invisible delay-1000": price.target_reached,
           "opacity-0 invisible": isClosed,
@@ -228,30 +228,31 @@ function FreeShippingPopup({
       )}
     >
       <div>
-        <Button
-          className="rounded-full bg-noir text-champagne shadow-none outline-none border-none p-2"
+        <button
+          type="button"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-noir text-champagne transition-colors duration-200 hover:bg-gold-deep focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft"
           onClick={() => setIsClosed(true)}
           aria-label={t("cart.nudge.close")}
         >
           <XMark />
-        </Button>
+        </button>
       </div>
 
-      <div className="w-[400px] bg-ivory-paper text-ink p-6 border border-hairline shadow-[0_20px_50px_-20px_rgba(20,17,12,0.18)]">
+      <div className="panel w-[min(400px,calc(100vw-2.5rem))] text-ink shadow-[0_20px_50px_-20px_rgba(20,17,12,0.18)]">
         <div className="pb-5">
           <NudgeBody cart={cart} price={price} barHeight="6px" />
         </div>
 
         <div className="flex gap-3">
           <LocalizedClientLink
-            className="flex-grow text-center text-meta uppercase tracking-caps-sm py-2.5 px-4 border border-ink/20 text-ink hover:border-ink/40 transition-colors duration-300"
+            className={buttonVariants({ variant: "secondary", size: "small", className: "flex-1 px-3" })}
             href="/cart"
           >
             {t("cart.nudge.viewCart")}
           </LocalizedClientLink>
 
           <LocalizedClientLink
-            className="flex-grow text-center text-meta uppercase tracking-caps-sm py-2.5 px-4 bg-noir text-champagne hover:bg-noir/90 transition-colors duration-300"
+            className={buttonVariants({ size: "small", className: "flex-1 px-3" })}
             href="/store"
           >
             {t("cart.nudge.viewProducts")}

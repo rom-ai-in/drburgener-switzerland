@@ -99,7 +99,7 @@ const ShippingAddress = ({
   return (
     <>
       {customer && (addressesInRegion?.length || 0) > 0 && (
-        <Container className="mb-6 flex flex-col gap-y-4 p-5">
+        <Container className="mb-6 flex flex-col gap-y-4">
           <p className="text-sm">
             {t("checkout.useSavedAddress")}
           </p>
@@ -196,12 +196,11 @@ const ShippingAddress = ({
           data-testid="billing-address-checkbox"
         />
       </div>
-      <div className="grid grid-cols-2 gap-4 mb-4">
+      <div className="mb-4 mt-7 grid grid-cols-1 gap-x-6 gap-y-7 small:grid-cols-2">
         <Input
           label={t("account.login.email")}
           name="email"
           type="email"
-          title="Enter a valid email address."
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}

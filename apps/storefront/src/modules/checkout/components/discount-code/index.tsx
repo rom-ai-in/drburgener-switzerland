@@ -10,6 +10,7 @@ import Trash from "@modules/common/icons/trash"
 import ErrorMessage from "../error-message"
 import { SubmitButton } from "../submit-button"
 import { useT } from "@lib/i18n"
+import Collapse from "@modules/common/components/collapse"
 
 type DiscountCodeProps = {
   cart: HttpTypes.StoreCart
@@ -67,13 +68,16 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           data-testid="add-discount-button"
         >
           {t("checkout.addPromo")}
-          <span aria-hidden className="text-base font-light leading-none">
-            {isOpen ? "−" : "+"}
+          <span aria-hidden className="relative h-3 w-3 shrink-0">
+            <span className="absolute left-0 top-1/2 h-px w-3 bg-current" />
+            <span
+              className={`absolute left-1/2 top-0 h-3 w-px bg-current transition-transform duration-300 ease-luxury ${isOpen ? "scale-y-0" : "scale-y-100"}`}
+            />
           </span>
         </button>
 
-        {isOpen && (
-          <div id="promotion-panel" className="mt-4">
+        <Collapse open={isOpen} id="promotion-panel" className="pt-4">
+          <div>
             <div className="flex w-full items-end gap-x-4">
               <div className="min-w-0 flex-1">
                 <Input
@@ -99,7 +103,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               data-testid="discount-error-message"
             />
           </div>
-        )}
+        </Collapse>
       </form>
 
       {promotions.length > 0 && (

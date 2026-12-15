@@ -2,6 +2,49 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+/* ── Socle d'interaction (UX canonique) ─────────────────────────────────── */
+@layer base {
+  html {
+    /* la gouttière de défilement reste réservée : ouvrir un calque (scroll
+       verrouillé) ne fait plus « sauter » la page de 15 px */
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  html.overlay-lock {
+    overflow: hidden;
+  }
+  ::selection {
+    background-color: #e9dfc7;
+    color: #1a1712;
+  }
+  /* anneau de focus clavier unique (souris/tactile : aucun contour) */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible,
+  [role="option"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 1px solid #806229;
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer utilities {
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
@@ -72,11 +115,11 @@
   }
 
   .t-page-title {
-    @apply font-display text-display-sm font-light tracking-[-0.01em] text-ink small:text-display-lg;
+    @apply font-display text-display-sm font-light tracking-[-0.01em] text-ink [text-wrap:balance] small:text-display-lg;
   }
 
   .t-section-title {
-    @apply font-display text-3xl font-light leading-[1.12] text-ink small:text-display;
+    @apply font-display text-3xl font-light leading-[1.12] text-ink [text-wrap:balance] small:text-display;
   }
 
   .t-block-title {
@@ -85,6 +128,17 @@
 
   .t-item-title {
     @apply font-display text-xl font-light leading-snug text-ink;
+  }
+
+  /* Nom produit (cartes, panier, recherche, commandes) : capitales fines —
+     uniformise des titres catalogue saisis en casse mixte. */
+  .t-product-name {
+    @apply text-meta font-normal uppercase leading-snug tracking-caps-sm text-ink;
+  }
+
+  /* Prix des cartes (grille store, catégories, accueil, liés) */
+  .t-price {
+    @apply text-sm font-normal text-ink-soft;
   }
 
   .t-body {
@@ -97,7 +151,7 @@
 
   /* Lien texte souligné (CTA secondaire éditorial) */
   .t-link {
-    @apply inline-flex items-center gap-x-2 border-b border-ink pb-1 text-xs font-medium uppercase tracking-caps text-ink transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep;
+    @apply inline-flex min-h-[32px] items-center gap-x-2 text-xs font-medium uppercase tracking-caps text-ink underline decoration-ink decoration-1 underline-offset-[7px] transition-colors duration-200 hover:text-gold-deep hover:decoration-gold-deep;
   }
 
   /* ── Surfaces ────────────────────────────────────────────────────────
@@ -107,65 +161,37 @@
     @apply border border-hairline bg-ivory-paper p-6 small:p-8;
   }
 
+  /* Action texte secondaire (Modifier, Retirer…) */
+  .t-action {
+    @apply inline-flex min-h-[32px] items-center text-2xs font-medium uppercase tracking-caps text-ink underline-offset-4 transition-colors duration-200 hover:text-gold-deep hover:underline;
+  }
+
+  /* Option sélectionnable (livraison, paiement) : carte filet + padding */
+  .option-card {
+    @apply mb-3 flex cursor-pointer items-center justify-between gap-x-4 border border-hairline bg-ivory-paper px-5 py-4 text-sm transition-colors duration-200 hover:border-ink-muted small:px-6;
+  }
+
+  /* ── Tiroirs (panier, recherche, filtres, menu) : un seul gabarit ───── */
+  .drawer-header {
+    @apply flex h-[72px] shrink-0 items-center justify-between gap-x-4 border-b border-hairline px-6 small:px-8;
+  }
+
+  .drawer-title {
+    @apply font-display text-base font-medium uppercase tracking-caps-lg text-ink;
+  }
+
+  .drawer-close {
+    @apply -mr-3 flex h-11 w-11 shrink-0 items-center justify-center text-ink-soft transition-colors duration-200 hover:text-gold-deep focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft;
+  }
+
+  .drawer-body {
+    @apply px-6 small:px-8;
+  }
+
   .panel-quiet {
     @apply bg-ivory-deep p-6 small:p-8;
   }
 
-  .contrast-btn {
-    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
-  }
-
-  .text-xsmall-regular {
-    @apply text-[10px] leading-4 font-normal;
-  }
-
-  .text-small-regular {
-    @apply text-xs leading-5 font-normal;
-  }
-
-  .text-small-semi {
-    @apply text-xs leading-5 font-semibold;
-  }
-
-  .text-base-regular {
-    @apply text-sm leading-6 font-normal;
-  }
-
-  .text-base-semi {
-    @apply text-sm leading-6 font-semibold;
-  }
-
-  .text-large-regular {
-    @apply text-base leading-6 font-normal;
-  }
-
-  .text-large-semi {
-    @apply text-base leading-6 font-semibold;
-  }
-
-  .text-xl-regular {
-    @apply text-2xl leading-[36px] font-normal;
-  }
-
-  .text-xl-semi {
-    @apply text-2xl leading-[36px] font-semibold;
-  }
-
-  .text-2xl-regular {
-    @apply text-[30px] leading-[48px] font-normal;
-  }
-
-  .text-2xl-semi {
-    @apply text-[30px] leading-[48px] font-semibold;
-  }
-
-  .text-3xl-regular {
-    @apply text-[32px] leading-[44px] font-normal;
-  }
-
-  .text-3xl-semi {
-    @apply text-[32px] leading-[44px] font-semibold;
-  }
 }
 
 /* ── Scroll-reveal (standard luxe : IO one-shot, opacity/transform only) ──

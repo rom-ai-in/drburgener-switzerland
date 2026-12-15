@@ -1,13 +1,15 @@
 "use client"
+
+import { XMark } from "@medusajs/icons"
+import { useActionState, useEffect, useState } from "react"
+
 import { createTransferRequest } from "@lib/data/orders"
-import { CheckCircleMiniSolid, XCircleSolid } from "@medusajs/icons"
-import { Heading, IconButton, Input, Text } from "@modules/common/components/ui"
-import { useActionState } from "react"
-// TODO: Re-add Toaster component when needed
+import { useT } from "@lib/i18n"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
-import { useEffect, useState } from "react"
+import Input from "@modules/common/components/input"
 
 export default function TransferRequestForm() {
+  const t = useT()
   const [showSuccess, setShowSuccess] = useState(false)
 
   const [state, formAction] = useActionState(createTransferRequest, {
@@ -23,57 +25,50 @@ export default function TransferRequestForm() {
   }, [state.success, state.order])
 
   return (
-    <div className="flex flex-col gap-y-4 w-full">
-      <div className="grid xsmall:grid-cols-2 items-center gap-x-8 gap-y-4 w-full">
-        <div className="flex flex-col gap-y-1">
-          <Heading level="h3" className="!text-sm font-semibold text-ink">
-            Order transfers
-          </Heading>
-          <p className="text-sm text-ink-muted">
-            Can&apos;t find the order you are looking for?
-            <br /> Connect an order to your account.
-          </p>
+    <div className="flex w-full flex-col gap-y-6">
+      <div className="grid w-full grid-cols-1 items-end gap-x-10 gap-y-6 small:grid-cols-2">
+        <div className="flex flex-col gap-y-2">
+          <h2 className="t-item-title">{t("account.transfer.title")}</h2>
+          <p className="t-body">{t("account.transfer.copy")}</p>
         </div>
-        <form
-          action={formAction}
-          className="flex flex-col gap-y-1 xsmall:items-end"
-        >
-          <div className="flex flex-col gap-y-2 w-full">
-            <Input className="w-full" name="order_id" placeholder="Order ID" />
-            <SubmitButton
-              variant="secondary"
-              size="small"
-              className="w-fit whitespace-nowrap self-end"
-            >
-              Request transfer
-            </SubmitButton>
-          </div>
+        <form action={formAction} className="flex flex-col gap-y-5">
+          <Input
+            label={t("account.transfer.orderId")}
+            name="order_id"
+            required
+            data-testid="transfer-order-id-input"
+          />
+          <SubmitButton variant="secondary" size="small" className="self-end">
+            {t("account.transfer.submit")}
+          </SubmitButton>
         </form>
       </div>
       {!state.success && state.error && (
-        <Text className="text-body text-danger text-right">
+        <p role="alert" className="bg-danger-bg px-4 py-3 text-meta text-danger">
           {state.error}
-        </Text>
+        </p>
       )}
       {showSuccess && (
-        <div className="flex justify-between p-4 bg-ivory-deep/40 w-full self-stretch items-center">
-          <div className="flex gap-x-2 items-center">
-            <CheckCircleMiniSolid className="w-4 h-4 text-success" />
-            <div className="flex flex-col gap-y-1">
-              <Text className="text-body font-medium text-ink">
-                Transfer for order {state.order?.id} requested
-              </Text>
-              <Text className="text-body text-ink-soft">
-                Transfer request email sent to {state.order?.email}
-              </Text>
-            </div>
+        <div
+          role="status"
+          className="flex w-full items-start justify-between gap-x-4 bg-success-bg px-4 py-3"
+        >
+          <div className="flex flex-col gap-y-1">
+            <p className="text-meta font-medium text-success">
+              {t("account.transfer.requested", { id: state.order?.id ?? "" })}
+            </p>
+            <p className="text-meta text-ink-soft">
+              {t("account.transfer.emailSent", { email: state.order?.email ?? "" })}
+            </p>
           </div>
-          <IconButton
-            className="h-fit"
+          <button
+            type="button"
             onClick={() => setShowSuccess(false)}
+            aria-label={t("common.close")}
+            className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center text-ink-muted transition-colors hover:text-ink"
           >
-            <XCircleSolid className="w-4 h-4 text-ink-muted" />
-          </IconButton>
+            <XMark />
+          </button>
         </div>
       )}
     </div>

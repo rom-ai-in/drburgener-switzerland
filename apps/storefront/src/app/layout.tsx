@@ -1,7 +1,9 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
+import { Suspense } from "react"
 import { resolveLocale } from "@lib/i18n/server"
 import { I18nProvider } from "@lib/i18n"
+import NavigationProgress from "@modules/layout/components/navigation-progress"
 import "styles/globals.css"
 
 export const metadata: Metadata = {
@@ -44,6 +46,9 @@ export default async function RootLayout(props: {
         </noscript>
       </head>
       <body className="bg-ivory text-ink font-sans antialiased">
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
         <I18nProvider locale={locale}>
           <main className="relative">{props.children}</main>
         </I18nProvider>

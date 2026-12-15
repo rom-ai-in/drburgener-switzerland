@@ -28,7 +28,7 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
 
   return (
     <div className="border-t border-hairline pt-8">
-      <h2 className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
+      <h2 className="t-eyebrow">
         {t("order.summaryTitle")}
       </h2>
       <div className="mt-5 flex flex-col gap-y-2.5 text-sm text-ink-soft">

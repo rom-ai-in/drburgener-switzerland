@@ -1,5 +1,6 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
 import { getServerT } from "@lib/i18n/server";
+import { getEditorial } from "@lib/content/editorial";
 
 // Curated collection menu — mirrors the header nav, links to /categories/[handle].
 // Brand names stay untranslated; descriptive names go through the i18n dictionary.
@@ -23,6 +24,16 @@ const CUSTOMER_CARE = [
 
 export default async function Footer() {
   const t = await getServerT();
+  const { content } = await getEditorial();
+  const MAISON = [
+    ...Object.entries(content.maison).map(([slug, p]) => ({
+      href: `/maison/${slug}`,
+      label: p.navLabel || p.title,
+    })),
+    { href: "/rituals", label: content.labels.rituals },
+    { href: "/consultation", label: content.consultation.eyebrow },
+    { href: "/journal", label: content.labels.journal },
+  ];
 
   return (
     <footer className="w-full border-t border-hairline bg-ivory-paper">
@@ -45,7 +56,7 @@ export default async function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-x-10 gap-y-10 small:gap-x-20">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-10 small:grid-cols-3 small:gap-x-16 large:gap-x-20">
             <div className="flex flex-col gap-y-3">
               <span className="t-eyebrow">
                 {t("footer.collections")}
@@ -62,6 +73,22 @@ export default async function Footer() {
                       data-testid="footer-category-link"
                     >
                       {c.name ?? t(c.nameKey!)}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-y-3">
+              <span className="t-eyebrow">{content.labels.maison}</span>
+              <ul className="flex flex-col gap-y-1" data-testid="footer-maison">
+                {MAISON.map((l) => (
+                  <li key={l.href}>
+                    <LocalizedClientLink
+                      className="inline-block py-1.5 text-sm text-ink-soft transition-colors hover:text-gold-deep"
+                      href={l.href}
+                    >
+                      {l.label}
                     </LocalizedClientLink>
                   </li>
                 ))}

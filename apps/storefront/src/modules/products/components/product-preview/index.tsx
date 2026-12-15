@@ -6,6 +6,7 @@ import PlaceholderImage from "@modules/common/icons/placeholder-image"
 import CardImage from "@modules/products/components/card-image"
 import QuickAdd from "@modules/store/components/quick-add"
 import PreviewPrice from "./price"
+import { typo } from "@lib/util/typography"
 
 /**
  * Carte produit commune (catégories, collections, recherche, home,
@@ -22,7 +23,7 @@ import PreviewPrice from "./price"
 export default async function ProductPreview({
   product,
   region: _region,
-  natural = false,
+  natural = true,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
@@ -33,12 +34,12 @@ export default async function ProductPreview({
   const image = product.thumbnail || product.images?.[0]?.url
 
   const caption = (
-    <div className="mt-5 flex items-baseline justify-between gap-4">
+    <div className="mt-4 flex flex-col items-start gap-y-1.5">
       <h3
-        className="min-w-0 flex-1 text-sm font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
+        className="t-product-name line-clamp-2 transition-colors duration-200 group-hover:text-gold-deep"
         data-testid="product-title"
       >
-        {product.title}
+        {typo(product.title)}
       </h3>
       {cheapestPrice && (
         <span className="shrink-0">

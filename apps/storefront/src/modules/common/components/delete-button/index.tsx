@@ -36,7 +36,7 @@ const DeleteButton = ({
     <button
       type="button"
       className={clx(
-        "inline-flex min-h-[32px] items-center gap-x-1.5 text-2xs font-medium uppercase tracking-caps text-ink-muted underline-offset-4 transition-colors duration-200 hover:text-gold-deep hover:underline disabled:opacity-40",
+        "inline-flex min-h-[32px] items-center gap-x-1.5 t-label underline-offset-4 transition-colors duration-200 hover:text-gold-deep hover:underline disabled:opacity-40",
         className
       )}
       onClick={() => handleDelete(id)}

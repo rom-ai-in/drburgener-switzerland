@@ -41,7 +41,7 @@ export const PRODUCTS: CatalogProduct[] = [
     price: 39000,
     collection: "time-renew",
     concerns: ["finelines", "dullness", "dehydration"],
-    thumbnail: "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW_packshot3-1.jpeg",
+    thumbnail: "/media/2026/12/TIMERENEW_packshot3-1.webp",
   },
   {
     handle: "time-renew-matrix",
@@ -79,7 +79,7 @@ export const PRODUCTS: CatalogProduct[] = [
     price: 65000,
     collection: "vita-c-pearls",
     concerns: ["dullness", "hyperpigmentation"],
-    thumbnail: "https://drburgener.com/wp-content/uploads/2026/02/recommendation.jpg",
+    thumbnail: "/media/2026/02/recommendation.webp",
   },
   {
     handle: "vita-c-face-cream",

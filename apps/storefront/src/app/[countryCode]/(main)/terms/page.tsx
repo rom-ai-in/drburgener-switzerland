@@ -6,9 +6,12 @@ import { PolicyPage } from "@modules/policies/templates"
 
 export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Terms of service",
-  description: `Terms that apply to purchases from ${STORE_NAME}.`,
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("policies.terms.title"),
+    description: t("policies.terms.metaDescription", { store: STORE_NAME }),
+  }
 }
 
 export default async function TermsPage() {

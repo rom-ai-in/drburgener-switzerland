@@ -49,25 +49,25 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
     <div className="py-8 text-sm leading-6 text-ink-soft">
       <div className="grid grid-cols-2 gap-x-8 gap-y-5">
         <div className="flex flex-col gap-y-1">
-          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+          <span className="t-label">
             {t("pdp.details.origin")}
           </span>
-          <p className="text-ink">{product.origin_country ?? "Switzerland"}</p>
+          <p className="text-ink">{product.origin_country ?? t("contact.switzerland")}</p>
         </div>
         <div className="flex flex-col gap-y-1">
-          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+          <span className="t-label">
             {t("pdp.details.type")}
           </span>
-          <p className="text-ink">{product.type ? product.type.value : "Skincare"}</p>
+          <p className="text-ink">{product.type ? product.type.value : t("nav.skincare")}</p>
         </div>
         <div className="flex flex-col gap-y-1">
-          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+          <span className="t-label">
             {t("pdp.details.material")}
           </span>
           <p className="text-ink">{product.material ?? "—"}</p>
         </div>
         <div className="flex flex-col gap-y-1">
-          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+          <span className="t-label">
             {t("pdp.details.weight")}
           </span>
           <p className="text-ink">{product.weight ? `${product.weight} g` : "—"}</p>

@@ -1,8 +1,9 @@
 import React from "react"
 
+import { HttpTypes } from "@medusajs/types"
+
 import AddAddress from "../address-card/add-address"
 import EditAddress from "../address-card/edit-address-modal"
-import { HttpTypes } from "@medusajs/types"
 
 type AddressBookProps = {
   customer: HttpTypes.StoreCustomer
@@ -13,7 +14,7 @@ const AddressBook: React.FC<AddressBookProps> = ({ customer, region }) => {
   const { addresses } = customer
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 small:grid-cols-2 gap-4 flex-1 mt-4">
+      <div className="grid flex-1 grid-cols-1 gap-6 xsmall:grid-cols-2">
         <AddAddress region={region} addresses={addresses} />
         {addresses.map((address) => {
           return (

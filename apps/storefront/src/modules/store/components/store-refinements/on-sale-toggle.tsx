@@ -27,7 +27,7 @@ const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
 
   return (
     <div className={clx(SECTION)}>
-      <span className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
+      <span className="t-eyebrow">
         {t("store.offer")}
       </span>
       <label className="group mt-3 flex cursor-pointer items-center justify-between gap-x-3">

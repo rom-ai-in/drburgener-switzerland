@@ -13,6 +13,7 @@ import QuickAdd from "@modules/store/components/quick-add"
 import SearchPagination from "./pagination"
 import { RevealGroup } from "@modules/common/components/reveal"
 import HitPrice, { HitPricing } from "./price"
+import { typo } from "@lib/util/typography"
 
 type ProductHit = Hit<
   {
@@ -117,13 +118,13 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                 {/* Caption */}
                 <LocalizedClientLink
                   href={`/products/${hit.handle}`}
-                  className="mt-4 flex items-baseline justify-between gap-4"
+                  className="mt-4 flex flex-col items-start gap-y-1.5"
                 >
                   <h3
-                    className="min-w-0 flex-1 text-sm font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
+                    className="t-product-name line-clamp-2 transition-colors duration-200 group-hover:text-gold-deep"
                     data-testid="product-title"
                   >
-                    {hit.title}
+                    {typo(hit.title)}
                   </h3>
                   <HitPrice hit={hit} currencyCode={currencyCode} />
                 </LocalizedClientLink>
@@ -131,7 +132,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                 {/* Découverte au survol */}
                 <p
                   aria-hidden
-                  className="mt-2.5 translate-y-1 text-2xs font-medium uppercase tracking-caps-lg text-gold-deep opacity-0 transition-all duration-300 ease-luxury group-hover:translate-y-0 group-hover:opacity-100"
+                  className="mt-2.5 translate-y-1 t-eyebrow opacity-0 transition-all duration-300 ease-luxury group-hover:translate-y-0 group-hover:opacity-100"
                 >
                   {t("common.discover")}
                 </p>

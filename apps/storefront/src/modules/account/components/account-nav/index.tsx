@@ -1,17 +1,20 @@
 "use client"
 
 import { ArrowRightOnRectangle } from "@medusajs/icons"
-import { clx } from "@modules/common/components/ui"
 import { useParams, usePathname } from "next/navigation"
 
 import { signout } from "@lib/data/customer"
 import { useT } from "@lib/i18n"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { clx } from "@modules/common/components/ui"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import MapPin from "@modules/common/icons/map-pin"
 import Package from "@modules/common/icons/package"
 import User from "@modules/common/icons/user"
+
+const MOBILE_ROW =
+  "flex min-h-14 w-full items-center justify-between border-b border-hairline py-4 text-meta uppercase tracking-caps transition-colors hover:text-gold-deep"
 
 const AccountNav = ({
   customer,
@@ -26,159 +29,108 @@ const AccountNav = ({
     await signout(countryCode)
   }
 
+  const greeting = (
+    <>
+      <span className="t-eyebrow">{t("account.myAccount")}</span>
+      <p className="t-item-title mt-2 break-words">
+        {t("account.hello", { name: customer?.first_name ?? "" })}
+      </p>
+    </>
+  )
+
   return (
-    <div>
+    <nav aria-label={t("account.myAccount")}>
       {/* Mobile */}
       <div className="small:hidden" data-testid="mobile-account-nav">
         {route !== `/${countryCode}/account` ? (
           <LocalizedClientLink
             href="/account"
-            className="flex items-center gap-x-2 py-2 text-meta uppercase tracking-caps text-ink-soft"
+            className="-ml-1 inline-flex min-h-11 items-center gap-x-2 text-meta uppercase tracking-caps text-ink-soft transition-colors hover:text-gold-deep"
             data-testid="account-main-link"
           >
-            <>
-              <ChevronDown className="transform rotate-90" />
-              <span>{t("account.myAccount")}</span>
-            </>
+            <ChevronDown className="rotate-90 rtl:-rotate-90" />
+            <span>{t("account.myAccount")}</span>
           </LocalizedClientLink>
         ) : (
           <>
-            <div className="mb-6 px-8">
-              <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-                {t("account.myAccount")}
-              </span>
-              <p className="mt-1 font-display text-xl font-light text-ink">
-                {t("account.hello", { name: customer?.first_name ?? "" })}
-              </p>
-            </div>
-            <div className="text-body">
-              <ul>
-                <li>
+            <div className="mb-6">{greeting}</div>
+            <ul className="border-t border-hairline text-ink-soft">
+              {[
+                { href: "/account/profile", icon: <User size={18} />, label: t("account.profile"), id: "profile-link" },
+                { href: "/account/addresses", icon: <MapPin size={18} />, label: t("account.addresses"), id: "addresses-link" },
+                { href: "/account/orders", icon: <Package size={18} />, label: t("account.orders"), id: "orders-link" },
+              ].map((item) => (
+                <li key={item.href}>
                   <LocalizedClientLink
-                    href="/account/profile"
-                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-soft"
-                    data-testid="profile-link"
+                    href={item.href}
+                    className={MOBILE_ROW}
+                    data-testid={item.id}
                   >
-                    <>
-                      <div className="flex items-center gap-x-3">
-                        <User size={18} />
-                        <span>{t("account.profile")}</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
+                    <span className="flex items-center gap-x-3">
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </span>
+                    <ChevronDown className="-rotate-90 rtl:rotate-90" />
                   </LocalizedClientLink>
                 </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/addresses"
-                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-soft"
-                    data-testid="addresses-link"
-                  >
-                    <>
-                      <div className="flex items-center gap-x-3">
-                        <MapPin size={18} />
-                        <span>{t("account.addresses")}</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/orders"
-                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-soft"
-                    data-testid="orders-link"
-                  >
-                    <div className="flex items-center gap-x-3">
-                      <Package size={18} />
-                      <span>{t("account.orders")}</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-muted"
-                    onClick={handleLogout}
-                    data-testid="logout-button"
-                  >
-                    <div className="flex items-center gap-x-3">
-                      <ArrowRightOnRectangle size={18} />
-                      <span>{t("account.logout")}</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </button>
-                </li>
-              </ul>
-            </div>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  className={clx(MOBILE_ROW, "text-ink-muted")}
+                  onClick={handleLogout}
+                  data-testid="logout-button"
+                >
+                  <span className="flex items-center gap-x-3">
+                    <ArrowRightOnRectangle className="h-[18px] w-[18px]" />
+                    <span>{t("account.logout")}</span>
+                  </span>
+                  <ChevronDown className="-rotate-90 rtl:rotate-90" />
+                </button>
+              </li>
+            </ul>
           </>
         )}
       </div>
 
       {/* Desktop */}
       <div className="hidden small:block" data-testid="account-nav">
-        <div>
-          <div className="pb-7">
-            <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-              {t("account.myAccount")}
-            </span>
-            <p className="mt-2 font-display text-xl font-light text-ink">
-              {t("account.hello", { name: customer?.first_name ?? "" })}
-            </p>
-          </div>
-          <ul className="flex flex-col">
-            <li className="border-b border-hairline">
-              <AccountNavLink
-                href="/account"
-                route={route!}
-                data-testid="overview-link"
-              >
-                {t("account.overview")}
-              </AccountNavLink>
-            </li>
-            <li className="border-b border-hairline">
-              <AccountNavLink
-                href="/account/profile"
-                route={route!}
-                data-testid="profile-link"
-              >
-                {t("account.profile")}
-              </AccountNavLink>
-            </li>
-            <li className="border-b border-hairline">
-              <AccountNavLink
-                href="/account/addresses"
-                route={route!}
-                data-testid="addresses-link"
-              >
-                {t("account.addresses")}
-              </AccountNavLink>
-            </li>
-            <li className="border-b border-hairline">
-              <AccountNavLink
-                href="/account/orders"
-                route={route!}
-                data-testid="orders-link"
-              >
-                {t("account.orders")}
-              </AccountNavLink>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex items-center gap-x-3 py-4 text-meta uppercase tracking-caps text-ink-muted transition-colors hover:text-gold-deep"
-                data-testid="logout-button"
-              >
-                <ArrowRightOnRectangle size={16} />
-                <span>{t("account.logout")}</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+        <div className="pb-7">{greeting}</div>
+        <ul className="flex flex-col border-t border-hairline">
+          <li className="border-b border-hairline">
+            <AccountNavLink href="/account" route={route!} data-testid="overview-link">
+              {t("account.overview")}
+            </AccountNavLink>
+          </li>
+          <li className="border-b border-hairline">
+            <AccountNavLink href="/account/profile" route={route!} data-testid="profile-link">
+              {t("account.profile")}
+            </AccountNavLink>
+          </li>
+          <li className="border-b border-hairline">
+            <AccountNavLink href="/account/addresses" route={route!} data-testid="addresses-link">
+              {t("account.addresses")}
+            </AccountNavLink>
+          </li>
+          <li className="border-b border-hairline">
+            <AccountNavLink href="/account/orders" route={route!} data-testid="orders-link">
+              {t("account.orders")}
+            </AccountNavLink>
+          </li>
+          <li>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex w-full items-center gap-x-3 py-4 text-meta uppercase tracking-caps text-ink-muted transition-colors hover:text-gold-deep"
+              data-testid="logout-button"
+            >
+              <ArrowRightOnRectangle className="h-4 w-4" />
+              <span>{t("account.logout")}</span>
+            </button>
+          </li>
+        </ul>
       </div>
-    </div>
+    </nav>
   )
 }
 
@@ -197,10 +149,14 @@ const AccountNavLink = ({
 }: AccountNavLinkProps) => {
   const { countryCode }: { countryCode: string } = useParams()
 
-  const active = route.split(countryCode)[1] === href
+  const path = route.split(countryCode)[1]
+  // « Commandes » reste actif sur le détail d'une commande
+  const active =
+    path === href || (href !== "/account" && path?.startsWith(href + "/"))
   return (
     <LocalizedClientLink
       href={href}
+      aria-current={active ? "page" : undefined}
       className={clx(
         "flex items-center py-4 text-meta uppercase tracking-caps transition-colors",
         active ? "text-gold-deep" : "text-ink-soft hover:text-gold-deep"

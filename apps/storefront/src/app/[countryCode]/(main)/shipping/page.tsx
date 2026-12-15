@@ -10,9 +10,12 @@ import {
 
 export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Shipping information",
-  description: "Shipping rates and delivery times.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("policies.shipping.title"),
+    description: t("policies.shipping.metaDescription"),
+  }
 }
 
 export default async function ShippingPage(props: {

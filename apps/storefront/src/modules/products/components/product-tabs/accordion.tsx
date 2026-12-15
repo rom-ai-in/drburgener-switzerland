@@ -47,35 +47,29 @@ const Item: React.FC<AccordionItemProps> = ({
     <AccordionPrimitive.Item
       {...props}
       className={clx(
-        "border-hairline group border-t last:mb-0 last:border-b",
-        "py-3",
+        "group border-t border-hairline last:mb-0 last:border-b",
         className
       )}
     >
-      <AccordionPrimitive.Header className="px-1">
-        <div className="flex flex-col">
-          <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Text className="text-ink-soft text-sm">{title}</Text>
-            </div>
-            <AccordionPrimitive.Trigger>
-              {customTrigger || <MorphingTrigger />}
-            </AccordionPrimitive.Trigger>
-          </div>
-          {subtitle && (
-            <Text as="span" className="mt-1 text-sm">
-              {subtitle}
-            </Text>
-          )}
-        </div>
+      <AccordionPrimitive.Header>
+        {/* toute la rangée est le déclencheur (pas seulement le « + ») */}
+        <AccordionPrimitive.Trigger className="flex min-h-[56px] w-full items-center justify-between gap-x-6 py-4 text-left text-xs font-medium uppercase tracking-caps text-ink transition-colors duration-200 hover:text-gold-deep focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft">
+          <span className="flex flex-col">
+            {title}
+            {subtitle && (
+              <span className="mt-1 t-meta normal-case tracking-normal">
+                {subtitle}
+              </span>
+            )}
+          </span>
+          {customTrigger || <MorphingTrigger />}
+        </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
       <AccordionPrimitive.Content
         forceMount={forceMountContent}
-        className={clx(
-          "radix-state-closed:animate-accordion-close radix-state-open:animate-accordion-open radix-state-closed:pointer-events-none px-1"
-        )}
+        className="overflow-hidden radix-state-closed:pointer-events-none radix-state-closed:animate-accordion-close radix-state-open:animate-accordion-open"
       >
-        <div className="inter-base-regular group-radix-state-closed:animate-accordion-close">
+        <div className="pb-6">
           {description && <Text>{description}</Text>}
           <div className="w-full">{children}</div>
         </div>
@@ -86,14 +80,13 @@ const Item: React.FC<AccordionItemProps> = ({
 
 Accordion.Item = Item
 
+/** « + » qui pivote en « − » à l'ouverture. */
 const MorphingTrigger = () => {
   return (
-    <div className="text-ink hover:bg-ivory-deep active:bg-ivory-deep active:text-gold-deep focus:border-gold-soft disabled:text-ink-muted/40 bg-transparent disabled:bg-transparent rounded-none group relative p-[6px]">
-      <div className="h-5 w-5">
-        <span className="bg-ink rounded-circle group-radix-state-open:rotate-90 absolute inset-y-[31.75%] left-[48%] right-1/2 w-[1.5px] duration-300" />
-        <span className="bg-ink rounded-circle group-radix-state-open:rotate-90 group-radix-state-open:left-1/2 group-radix-state-open:right-1/2 absolute inset-x-[31.75%] top-[48%] bottom-1/2 h-[1.5px] duration-300" />
-      </div>
-    </div>
+    <span aria-hidden className="relative h-4 w-4 shrink-0">
+      <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current transition-transform duration-300 ease-luxury group-radix-state-open:rotate-90 group-radix-state-open:opacity-0" />
+      <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
+    </span>
   )
 }
 

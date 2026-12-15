@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import Image from "next/image"
+import { buttonVariants } from "@modules/common/components/ui"
 
 import Hero from "@modules/home/components/hero"
 import { listProducts } from "@lib/data/products"
@@ -46,48 +47,49 @@ const DESTINATIONS = [
     titleKey: "home.dest.gifts.title",
     ctaKey: "home.dest.gifts.cta",
     href: "/categories/gifts",
-    img: "https://drburgener.com/wp-content/uploads/2024/05/Essential-Collection-2.jpg",
+    img: "/media/2024/05/Essential-Collection-2.webp",
   },
   {
     eyebrowKey: "home.dest.face.eyebrow",
     titleKey: "home.dest.face.title",
     ctaKey: "home.dest.face.cta",
     href: "/categories/face",
-    img: "https://drburgener.com/wp-content/uploads/2026/05/Diamond-Glow-Serum.jpg",
+    img: "/media/2026/05/Diamond-Glow-Serum.webp",
   },
   {
     eyebrowKey: "home.dest.solutions.eyebrow",
     titleKey: "home.dest.solutions.title",
     ctaKey: "home.dest.solutions.cta",
     href: "/categories/skincare-solutions",
-    img: "https://drburgener.com/wp-content/uploads/2024-05-13-Glyco-Peel-Concentrate.jpg",
+    img: "/media/2024/05/New-13.webp",
   },
 ]
 
+// Consultation à la clinique (Rue du Midi, Lausanne) — photo réelle de la maison
 const MAISON_IMG =
-  "https://drburgener.com/wp-content/uploads/2024/05/COLLAGEN-INTENSE-FACE-CREAM.jpg"
+  "https://drburgener.com/wp-content/uploads/2024/05/CliniqueBurgener-43-1-scaled.jpg"
 
 // Triptyque lifestyle — photos campagne du site actuel (GET vérifié 200).
 const CAMPAIGN = [
   {
     eyebrowKey: "home.campaign.timeRenew",
     captionKey: "home.campaign.caption1",
-    img: "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW6.jpeg",
+    img: "/media/2026/12/TIMERENEW6.webp",
   },
   {
     eyebrowKey: "home.campaign.mySkin",
     captionKey: "home.campaign.caption2",
-    img: "https://drburgener.com/wp-content/uploads/2025/12/My-skin.jpg",
+    img: "/media/2025/12/My-skin.webp",
   },
   {
     eyebrowKey: "home.campaign.timeRenew",
     captionKey: "home.campaign.caption3",
-    img: "https://drburgener.com/wp-content/uploads/2026/12/TIMERENEW10.jpeg",
+    img: "/media/2026/12/TIMERENEW10.webp",
   },
 ]
 
 const CRAFT_IMG =
-  "https://drburgener.com/wp-content/uploads/2026/05/My-skin-x-caroline-1-2000x1792.jpg"
+  "/media/2026/05/My-skin-x-caroline-1-2000x1792.webp"
 
 export default async function Home(props: {
   params: Promise<{ countryCode: string }>
@@ -143,10 +145,10 @@ export default async function Home(props: {
       <Hero />
 
       {/* ── Manifesto ── */}
-      <section className="bg-ivory py-20 small:py-32">
+      <section className="section bg-ivory small:py-32">
         <div className="content-container">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="mb-7 flex items-center justify-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
+            <p className="t-eyebrow mb-7 flex items-center justify-center gap-3">
               <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
               {t("home.manifesto.eyebrow")}
               <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
@@ -155,7 +157,7 @@ export default async function Home(props: {
               {t("home.manifesto.title")}
             </p>
             <div className="mx-auto mt-9 h-px w-16 bg-gold-soft" aria-hidden="true" />
-            <p className="mx-auto mt-9 max-w-xl text-sm leading-relaxed text-ink-soft">
+            <p className="mx-auto mt-9 max-w-xl t-body">
               {t("home.manifesto.copy")}
             </p>
           </Reveal>
@@ -163,13 +165,13 @@ export default async function Home(props: {
       </section>
 
       {/* ── Explore the maison ── */}
-      <section className="bg-ivory-deep py-16 small:py-24">
+      <section className="section bg-ivory-deep">
         <div className="content-container">
           <Reveal className="mb-11 text-center">
-            <p className="mb-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
+            <p className="t-eyebrow mb-4">
               {t("home.destinations.eyebrow")}
             </p>
-            <h2 className="font-display text-3xl font-light text-ink small:text-display">
+            <h2 className="t-section-title">
               {t("home.destinations.title")}
             </h2>
           </Reveal>
@@ -191,7 +193,7 @@ export default async function Home(props: {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-noir/15 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-7 text-left">
-                    <p className="text-2xs font-medium uppercase tracking-caps-xl text-gold-soft">
+                    <p className="text-2xs font-medium uppercase tracking-caps-lg text-gold-soft">
                       {t(d.eyebrowKey)}
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-light text-ivory small:text-3xl">
@@ -215,28 +217,28 @@ export default async function Home(props: {
       </section>
 
       {/* ── The Collection ── */}
-      <section className="bg-ivory py-16 small:py-24">
+      <section className="section bg-ivory">
         <div className="content-container">
           <Reveal className="mb-10 flex items-end justify-between gap-6">
             <div>
-              <p className="mb-3 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
+              <p className="t-eyebrow mb-4 flex items-center gap-3">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.collection.eyebrow")}
               </p>
-              <h2 className="font-display text-3xl font-light leading-tight text-ink small:text-5xl">
+              <h2 className="t-section-title">
                 {t("home.collection.title")}
               </h2>
             </div>
             <LocalizedClientLink
               href="/store"
-              className="shrink-0 border-b border-ink pb-1 text-2xs font-medium uppercase tracking-caps text-ink transition-colors hover:border-gold hover:text-gold-deep"
+              className="t-link shrink-0"
             >
               {t("common.viewAll")}
             </LocalizedClientLink>
           </Reveal>
           <RevealGroup
             as="ul"
-            className="grid grid-cols-2 gap-x-6 gap-y-14 small:grid-cols-3 small:grid-cols-4"
+            className="grid grid-cols-2 items-start gap-x-3 gap-y-12 small:grid-cols-4 small:gap-x-4 small:gap-y-16"
           >
             {products.map((product) => (
               <li key={product.id}>
@@ -248,13 +250,13 @@ export default async function Home(props: {
       </section>
 
       {/* ── The Campaign — triptyque lifestyle ── */}
-      <section className="bg-ivory-deep py-16 small:py-24" data-testid="campaign-section">
+      <section className="section bg-ivory-deep" data-testid="campaign-section">
         <div className="content-container">
           <Reveal className="mb-11 text-center">
-            <p className="mb-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
+            <p className="t-eyebrow mb-4">
               {t("home.campaign.eyebrow")}
             </p>
-            <h2 className="font-display text-3xl font-light text-ink small:text-display">
+            <h2 className="t-section-title">
               {t("home.campaign.title")}
             </h2>
           </Reveal>
@@ -272,10 +274,10 @@ export default async function Home(props: {
                   />
                 </div>
                 <figcaption className="mt-5 text-center">
-                  <p className="text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
+                  <p className="t-eyebrow">
                     {t(c.eyebrowKey)}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  <p className="mt-2 t-body">
                     {t(c.captionKey)}
                   </p>
                 </figcaption>
@@ -286,13 +288,13 @@ export default async function Home(props: {
       </section>
 
       {/* ── The Savoir-faire ── */}
-      <section className="bg-ivory py-16 small:py-24" data-testid="savoir-faire-section">
+      <section className="section bg-ivory" data-testid="savoir-faire-section">
         <div className="content-container">
           <RevealGroup className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
-            <div className="relative aspect-[4/3] w-full overflow-hidden small:aspect-[4/5]">
+            <div className="relative aspect-[10/9] w-full overflow-hidden">
               <Image
                 src={CRAFT_IMG}
-                alt="Dr Burgener Switzerland — Vitamin C pearls composed in small batches"
+                alt={t("home.alt.craft")}
                 fill
                 quality={75}
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -300,19 +302,19 @@ export default async function Home(props: {
               />
             </div>
             <div>
-              <p className="mb-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
+              <p className="t-eyebrow mb-5 flex items-center gap-3">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.craft.eyebrow")}
               </p>
-              <h2 className="font-display text-3xl font-light leading-tight text-ink small:text-5xl">
+              <h2 className="t-section-title">
                 {t("home.craft.title")}
               </h2>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-soft">
+              <p className="mt-6 max-w-md t-body">
                 {t("home.craft.copy")}
               </p>
               <LocalizedClientLink
                 href="/categories/luxurious-vitamin-c-radiance-skincare"
-                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-ink px-9 text-2xs font-medium uppercase tracking-caps text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-ivory"
+                className={buttonVariants({ variant: "secondary", className: "mt-10" })}
               >
                 {t("home.craft.cta")}
               </LocalizedClientLink>
@@ -322,13 +324,13 @@ export default async function Home(props: {
       </section>
 
       {/* ── The Burgener Clinic ── */}
-      <section className="bg-noir py-20 text-ivory small:py-28">
+      <section className="section bg-noir text-ivory">
         <div className="content-container">
           <RevealGroup className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
-            <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <div className="relative aspect-[3/2] w-full overflow-hidden">
               <Image
                 src={MAISON_IMG}
-                alt="Dr Burgener Switzerland — bespoke skincare"
+                alt={t("home.alt.clinic")}
                 fill
                 quality={75}
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -336,19 +338,19 @@ export default async function Home(props: {
               />
             </div>
             <div>
-              <p className="mb-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-soft">
+              <p className="mb-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-lg text-gold-soft">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.clinic.eyebrow")}
               </p>
-              <h2 className="font-display text-3xl font-light leading-tight text-ivory small:text-5xl">
+              <h2 className="t-section-title text-ivory">
                 {t("home.clinic.title")}
               </h2>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70">
+              <p className="mt-6 max-w-md text-body leading-relaxed text-ivory/75">
                 {t("home.clinic.copy")}
               </p>
               <LocalizedClientLink
                 href="/contact"
-                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-gold bg-gold px-9 text-2xs font-medium uppercase tracking-caps text-ivory transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
+                className={buttonVariants({ variant: "inverse", className: "mt-10" })}
               >
                 {t("home.clinic.cta")}
               </LocalizedClientLink>

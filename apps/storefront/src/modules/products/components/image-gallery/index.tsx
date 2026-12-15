@@ -1,6 +1,7 @@
 "use client"
 
 import { HttpTypes } from "@medusajs/types"
+import { useT } from "@lib/i18n"
 import { clx } from "@modules/common/components/ui"
 import { useCallback, useEffect, useState } from "react"
 
@@ -11,6 +12,7 @@ import { useCallback, useEffect, useState } from "react"
  *   clic sur le voile pour fermer, scroll verrouillé).
  */
 const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => {
+  const t = useT()
   const [displayAll, setDisplayAll] = useState(false)
   const [lightbox, setLightbox] = useState<number | null>(null)
 
@@ -50,7 +52,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
           key={image.id}
           type="button"
           onClick={() => setLightbox(index)}
-          aria-label={`Ouvrir la photo ${index + 1}`}
+          aria-label={t("pdp.openPhoto", { n: index + 1 })}
           data-testid="gallery-image"
           className="group relative block w-full cursor-zoom-in overflow-hidden"
         >
@@ -103,7 +105,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
             <button
               type="button"
               onClick={close}
-              aria-label="Fermer"
+              aria-label={t("common.close")}
               data-testid="lightbox-close"
               className="flex h-11 w-11 items-center justify-center text-champagne/80 transition-colors duration-200 hover:text-champagne"
             >
@@ -117,7 +119,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
           <div className="relative flex flex-1 items-center justify-center px-4 pb-8">
             <button
               type="button"
-              aria-label="Photo précédente"
+              aria-label={t("pdp.prevPhoto")}
               data-testid="lightbox-prev"
               onClick={(e) => {
                 e.stopPropagation()
@@ -143,7 +145,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
 
             <button
               type="button"
-              aria-label="Photo suivante"
+              aria-label={t("pdp.nextPhoto")}
               data-testid="lightbox-next"
               onClick={(e) => {
                 e.stopPropagation()

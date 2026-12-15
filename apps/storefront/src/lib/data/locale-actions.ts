@@ -2,7 +2,8 @@
 
 import { sdk } from "@lib/config"
 import { revalidateTag } from "next/cache"
-import { cookies as nextCookies } from "next/headers"
+import { cookies as nextCookies, headers as nextHeaders } from "next/headers"
+import { detectFromAcceptLanguage } from "@lib/i18n/server"
 import { getAuthHeaders, getCacheTag, getCartId } from "./cookies"
 
 const LOCALE_COOKIE_NAME = "_medusa_locale"
@@ -13,7 +14,12 @@ const LOCALE_COOKIE_NAME = "_medusa_locale"
 export const getLocale = async (): Promise<string | null> => {
   try {
     const cookies = await nextCookies()
-    return cookies.get(LOCALE_COOKIE_NAME)?.value ?? null
+    const fromCookie = cookies.get(LOCALE_COOKIE_NAME)?.value
+    if (fromCookie) return fromCookie
+    // Sans cookie : même résolution que l'UI (Accept-Language) pour que
+    // le contenu produit soit dans la langue du navigateur.
+    const h = await nextHeaders()
+    return detectFromAcceptLanguage(h.get("accept-language") || "")
   } catch {
     return null
   }

@@ -1,18 +1,20 @@
 "use client"
 
-import React, { useEffect, useActionState } from "react";
+import React, { useActionState, useEffect } from "react"
 
+import { updateCustomer } from "@lib/data/customer"
+import { useT } from "@lib/i18n"
+import { HttpTypes } from "@medusajs/types"
 import Input from "@modules/common/components/input"
 
 import AccountInfo from "../account-info"
-import { HttpTypes } from "@medusajs/types"
-import { updateCustomer } from "@lib/data/customer"
 
 type MyInformationProps = {
   customer: HttpTypes.StoreCustomer
 }
 
 const ProfileName: React.FC<MyInformationProps> = ({ customer }) => {
+  const t = useT()
   const [successState, setSuccessState] = React.useState(false)
 
   const updateCustomerName = async (
@@ -45,28 +47,34 @@ const ProfileName: React.FC<MyInformationProps> = ({ customer }) => {
     setSuccessState(state.success)
   }, [state])
 
+  const fullName = [customer.first_name, customer.last_name]
+    .filter(Boolean)
+    .join(" ")
+
   return (
-    <form action={formAction} className="w-full overflow-visible">
+    <form action={formAction} className="w-full">
       <AccountInfo
-        label="Name"
-        currentInfo={`${customer.first_name} ${customer.last_name}`}
+        label={t("account.field.name")}
+        currentInfo={fullName || t("account.info.notProvided")}
         isSuccess={successState}
         isError={!!state?.error}
         clearState={clearState}
         data-testid="account-name-editor"
       >
-        <div className="grid grid-cols-2 gap-x-4">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-7 small:grid-cols-2">
           <Input
-            label="First name"
+            label={t("account.register.firstName")}
             name="first_name"
             required
+            autoComplete="given-name"
             defaultValue={customer.first_name ?? ""}
             data-testid="first-name-input"
           />
           <Input
-            label="Last name"
+            label={t("account.register.lastName")}
             name="last_name"
             required
+            autoComplete="family-name"
             defaultValue={customer.last_name ?? ""}
             data-testid="last-name-input"
           />

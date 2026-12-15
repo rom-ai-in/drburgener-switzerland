@@ -50,7 +50,7 @@ const AddressSelect = ({
                   : t("checkout.chooseAddress")}
               </span>
               <ChevronUpDown
-                className={clx("transition-rotate duration-200", {
+                className={clx("transition-transform duration-200", {
                   "transform rotate-180": open,
                 })}
               />
@@ -81,7 +81,7 @@ const AddressSelect = ({
                       data-testid="shipping-address-radio"
                     />
                     <div className="flex flex-col">
-                      <span className="text-left text-base-semi">
+                      <span className="text-left text-sm font-medium text-ink">
                         {address.first_name} {address.last_name}
                       </span>
                       {address.company && (

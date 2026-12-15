@@ -1,170 +1,165 @@
-import ChevronDown from "@modules/common/icons/chevron-down"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { resolveLocale, serverT } from "@lib/i18n/server"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import ChevronDown from "@modules/common/icons/chevron-down"
 
 type OverviewProps = {
   customer: HttpTypes.StoreCustomer | null
   orders: HttpTypes.StoreOrder[] | null
 }
 
-const Overview = ({ customer, orders }: OverviewProps) => {
+const Overview = async ({ customer, orders }: OverviewProps) => {
+  const locale = await resolveLocale()
+  const t = serverT(locale)
+  const formatDate = (date: string | Date) =>
+    new Date(date).toLocaleDateString(locale, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
+
   return (
     <div data-testid="overview-page-wrapper">
-      <div className="hidden small:block">
-        {/* Greeting */}
-        <div className="mb-10">
-          <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-            Welcome
-          </span>
-          <h1
-            className="mt-3 font-display text-4xl font-light text-ink"
-            data-testid="welcome-message"
-            data-value={customer?.first_name}
+      {/* Accueil — sur mobile, la navigation compte affiche déjà le bonjour */}
+      <header className="mb-10 hidden flex-col gap-y-3 small:flex">
+        <span className="t-eyebrow">{t("account.overview.eyebrow")}</span>
+        <h1
+          className="t-section-title"
+          data-testid="welcome-message"
+          data-value={customer?.first_name}
+        >
+          {t("account.hello", { name: customer?.first_name ?? "" })}
+        </h1>
+        <p className="t-body">
+          {t("account.overview.signedInAs")}{" "}
+          <span
+            className="break-all text-ink"
+            data-testid="customer-email"
+            data-value={customer?.email}
           >
-            Hello {customer?.first_name}
-          </h1>
-          <p className="mt-2 text-sm text-ink-soft">
-            Signed in as{" "}
+            {customer?.email}
+          </span>
+        </p>
+      </header>
+
+      {/* Indicateurs */}
+      <dl className="mb-12 grid grid-cols-2 gap-x-6 border-b border-hairline pb-7 small:flex small:border-t small:pt-7 small:gap-x-16">
+        <div className="flex flex-col gap-y-2">
+          <dt className="t-label">{t("account.profile")}</dt>
+          <dd className="flex items-baseline gap-x-2">
             <span
-              className="text-ink"
-              data-testid="customer-email"
-              data-value={customer?.email}
+              className="font-display text-3xl font-light leading-none text-ink"
+              data-testid="customer-profile-completion"
+              data-value={getProfileCompletion(customer)}
             >
-              {customer?.email}
+              {getProfileCompletion(customer)}%
             </span>
-          </p>
+            <span className="t-label">{t("account.overview.completed")}</span>
+          </dd>
         </div>
 
-        {/* Stats */}
-        <div className="mb-12 flex items-start gap-x-16 border-t border-hairline pt-8">
-          <div className="flex flex-col gap-y-2">
-            <span className="text-2xs uppercase tracking-caps text-ink-muted">
-              Profile
-            </span>
-            <div className="flex items-end gap-x-2">
-              <span
-                className="font-display text-3xl font-light leading-none text-ink"
-                data-testid="customer-profile-completion"
-                data-value={getProfileCompletion(customer)}
-              >
-                {getProfileCompletion(customer)}%
-              </span>
-              <span className="pb-0.5 text-2xs uppercase tracking-caps text-ink-muted">
-                Completed
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-y-2">
-            <span className="text-2xs uppercase tracking-caps text-ink-muted">
-              Addresses
-            </span>
-            <div className="flex items-end gap-x-2">
-              <span
-                className="font-display text-3xl font-light leading-none text-ink"
-                data-testid="addresses-count"
-                data-value={customer?.addresses?.length || 0}
-              >
-                {customer?.addresses?.length || 0}
-              </span>
-              <span className="pb-0.5 text-2xs uppercase tracking-caps text-ink-muted">
-                Saved
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent orders */}
-        <div className="flex flex-col gap-y-5">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-              Recent orders
-            </h2>
-            <LocalizedClientLink
-              href="/account/orders"
-              className="text-2xs uppercase tracking-caps text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
+        <div className="flex flex-col gap-y-2">
+          <dt className="t-label">{t("account.addresses")}</dt>
+          <dd className="flex items-baseline gap-x-2">
+            <span
+              className="font-display text-3xl font-light leading-none text-ink"
+              data-testid="addresses-count"
+              data-value={customer?.addresses?.length || 0}
             >
-              View all
-            </LocalizedClientLink>
-          </div>
-          <ul className="flex flex-col" data-testid="orders-wrapper">
-            {orders && orders.length > 0 ? (
-              orders.slice(0, 5).map((order) => {
-                return (
-                  <li
-                    key={order.id}
-                    data-testid="order-wrapper"
-                    data-value={order.id}
-                    className="border-b border-hairline"
+              {customer?.addresses?.length || 0}
+            </span>
+            <span className="t-label">{t("account.overview.saved")}</span>
+          </dd>
+        </div>
+      </dl>
+
+      {/* Commandes récentes */}
+      <section className="flex flex-col gap-y-5">
+        <div className="flex items-baseline justify-between gap-x-4">
+          <h2 className="t-eyebrow">{t("account.overview.recentOrders")}</h2>
+          <LocalizedClientLink
+            href="/account/orders"
+            className="inline-flex min-h-11 items-center text-2xs font-medium uppercase tracking-caps text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
+          >
+            {t("common.viewAll")}
+          </LocalizedClientLink>
+        </div>
+        <ul className="flex flex-col border-t border-hairline" data-testid="orders-wrapper">
+          {orders && orders.length > 0 ? (
+            orders.slice(0, 5).map((order) => {
+              return (
+                <li
+                  key={order.id}
+                  data-testid="order-wrapper"
+                  data-value={order.id}
+                  className="border-b border-hairline"
+                >
+                  <LocalizedClientLink
+                    href={`/account/orders/details/${order.id}`}
+                    className="flex items-center justify-between gap-x-4 py-4 transition-colors hover:bg-ivory-deep/40"
                   >
-                    <LocalizedClientLink
-                      href={`/account/orders/details/${order.id}`}
-                      className="flex items-center justify-between gap-x-4 py-4 transition-colors hover:bg-ivory-deep/40"
-                    >
-                      <div className="grid flex-1 grid-cols-3 gap-x-4 text-sm">
-                        <div className="flex flex-col gap-y-1">
-                          <span className="text-2xs uppercase tracking-caps text-ink-muted">
-                            Date
-                          </span>
-                          <span
-                            className="text-ink"
-                            data-testid="order-created-date"
-                          >
-                            {new Date(order.created_at).toLocaleDateString(
-                              "en-GB",
-                              { day: "2-digit", month: "short", year: "numeric" }
-                            )}
-                          </span>
-                        </div>
-                        <div className="flex flex-col gap-y-1">
-                          <span className="text-2xs uppercase tracking-caps text-ink-muted">
-                            Order
-                          </span>
-                          <span
-                            className="font-display text-base text-ink"
-                            data-testid="order-id"
-                            data-value={order.display_id}
-                          >
-                            No. {String(order.display_id).padStart(3, "0")}
-                          </span>
-                        </div>
-                        <div className="flex flex-col gap-y-1">
-                          <span className="text-2xs uppercase tracking-caps text-ink-muted">
-                            Total
-                          </span>
-                          <span className="text-ink" data-testid="order-amount">
-                            {convertToLocale({
-                              amount: order.total,
-                              currency_code: order.currency_code,
-                            })}
-                          </span>
-                        </div>
-                      </div>
-                      <span
-                        className="flex items-center text-gold-deep"
-                        data-testid="open-order-button"
-                      >
-                        <span className="sr-only">
-                          Go to order #{order.display_id}
+                    <div className="grid min-w-0 flex-1 grid-cols-3 gap-x-4">
+                      <div className="flex min-w-0 flex-col gap-y-1">
+                        <span className="t-label">{t("account.orders.date")}</span>
+                        <span
+                          className="truncate text-sm text-ink"
+                          data-testid="order-created-date"
+                        >
+                          {formatDate(order.created_at)}
                         </span>
-                        <ChevronDown className="-rotate-90" />
+                      </div>
+                      <div className="flex min-w-0 flex-col gap-y-1">
+                        <span className="t-label">
+                          {t("account.orders.orderNumber")}
+                        </span>
+                        <span
+                          className="truncate text-sm text-ink"
+                          data-testid="order-id"
+                          data-value={order.display_id}
+                        >
+                          {t("account.orderNo")}&nbsp;
+                          {String(order.display_id).padStart(3, "0")}
+                        </span>
+                      </div>
+                      <div className="flex min-w-0 flex-col gap-y-1">
+                        <span className="t-label">{t("account.orders.total")}</span>
+                        <span
+                          className="truncate text-sm text-ink"
+                          data-testid="order-amount"
+                        >
+                          {convertToLocale({
+                            amount: order.total,
+                            currency_code: order.currency_code,
+                          })}
+                        </span>
+                      </div>
+                    </div>
+                    <span
+                      className="flex h-11 w-6 shrink-0 items-center justify-end text-gold-deep"
+                      data-testid="open-order-button"
+                    >
+                      <span className="sr-only">
+                        {t("account.overview.goToOrder", {
+                          id: order.display_id ?? "",
+                        })}
                       </span>
-                    </LocalizedClientLink>
-                  </li>
-                )
-              })
-            ) : (
-              <span
-                className="py-4 text-sm text-ink-soft"
-                data-testid="no-orders-message"
-              >
-                No recent orders
-              </span>
-            )}
-          </ul>
-        </div>
-      </div>
+                      <ChevronDown className="-rotate-90 rtl:rotate-90" />
+                    </span>
+                  </LocalizedClientLink>
+                </li>
+              )
+            })
+          ) : (
+            <li
+              className="t-body border-b border-hairline py-6"
+              data-testid="no-orders-message"
+            >
+              {t("account.overview.noRecent")}
+            </li>
+          )}
+        </ul>
+      </section>
     </div>
   )
 }

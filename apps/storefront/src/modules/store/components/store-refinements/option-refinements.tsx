@@ -99,7 +99,7 @@ const OptionRefinements = () => {
             <Accordion.Header>
               <Accordion.Trigger className="flex w-full items-center justify-between py-2 text-left">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
+                  <span className="t-eyebrow">
                     {group.title}
                   </span>
                   <span className="text-2xs text-ink-muted">
@@ -116,7 +116,8 @@ const OptionRefinements = () => {
                 </span>
               </Accordion.Trigger>
             </Accordion.Header>
-            <Accordion.Content className="pb-2 pt-2">
+            <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-close data-[state=open]:animate-accordion-open">
+              <div className="pb-2 pt-2">
               <div className="flex flex-wrap gap-2">
                 {group.values.map((value) => (
                   <button
@@ -124,7 +125,7 @@ const OptionRefinements = () => {
                     onClick={() => refine(value.value)}
                     aria-pressed={value.isRefined}
                     className={clsx(
-                      "flex h-9 items-center gap-x-1.5 border px-3.5 text-xs tracking-[0.04em] transition-colors duration-200",
+                      "flex h-9 items-center gap-x-1.5 border px-3.5 text-xs transition-colors duration-200",
                       {
                         "border-gold-deep bg-ivory-deep text-gold-deep":
                           value.isRefined,
@@ -144,6 +145,7 @@ const OptionRefinements = () => {
                     </span>
                   </button>
                 ))}
+              </div>
               </div>
             </Accordion.Content>
           </Accordion.Item>

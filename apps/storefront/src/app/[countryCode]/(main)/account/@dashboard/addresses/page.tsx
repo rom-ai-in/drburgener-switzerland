@@ -1,14 +1,18 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { retrieveCustomer } from "@lib/data/customer"
+import { getRegion } from "@lib/data/regions"
+import { getServerT } from "@lib/i18n/server"
+import AccountPageHeader from "@modules/account/components/account-page-header"
 import AddressBook from "@modules/account/components/address-book"
 
-import { getRegion } from "@lib/data/regions"
-import { retrieveCustomer } from "@lib/data/customer"
-
-export const metadata: Metadata = {
-  title: "Addresses",
-  description: "View your addresses",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("account.addresses"),
+    description: t("account.meta.addresses"),
+  }
 }
 
 export default async function Addresses(props: {
@@ -23,18 +27,15 @@ export default async function Addresses(props: {
     notFound()
   }
 
+  const t = await getServerT()
+
   return (
     <div className="w-full" data-testid="addresses-page-wrapper">
-      <div className="mb-10 flex flex-col gap-y-3">
-        <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-          Your address book
-        </span>
-        <h1 className="font-display text-4xl font-light text-ink">Addresses</h1>
-        <p className="max-w-lg text-sm leading-relaxed text-ink-soft">
-          View and update your shipping addresses. Saved addresses are available
-          at checkout.
-        </p>
-      </div>
+      <AccountPageHeader
+        eyebrow={t("account.addresses.eyebrow")}
+        title={t("account.addresses")}
+        copy={t("account.addresses.copy")}
+      />
       <AddressBook customer={customer} region={region} />
     </div>
   )

@@ -29,7 +29,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row font-display text-2xl font-light small:text-3xl gap-x-2 items-baseline",
+            "t-block-title flex flex-row items-baseline gap-x-2",
             {
               "opacity-50 pointer-events-none select-none": !isOpen,
             }
@@ -40,9 +40,9 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
       </div>
       {isOpen && previousStepsCompleted && (
         <>
-          <div className="flex items-start gap-x-1 w-full mb-6">
+          <div className="mb-6 w-full">
             <div className="w-full">
-              <Text className="text-body font-medium text-ink mb-1">
+              <Text className="t-label mb-2">
                 {t("checkout.legalNotice")}
               </Text>
             </div>

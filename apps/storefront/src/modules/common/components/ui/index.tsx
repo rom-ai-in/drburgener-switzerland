@@ -66,7 +66,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
 Heading.displayName = "Heading"
 
 // Button Component — boutons luxe : coins nets, capitales espacées, encre → or
-type ButtonVariant = "primary" | "secondary" | "transparent"
+type ButtonVariant = "primary" | "secondary" | "quiet" | "transparent" | "inverse"
 type ButtonSize = "small" | "medium" | "large"
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -89,7 +89,12 @@ export const buttonVariants = ({
     variant === "primary" && "bg-ink text-ivory hover:bg-gold-deep",
     variant === "secondary" &&
       "border border-ink bg-transparent text-ink hover:border-gold-deep hover:text-gold-deep",
+    // secondaire discret (actions annexes : « Tout effacer »…)
+    variant === "quiet" &&
+      "border border-hairline bg-transparent text-ink-soft hover:border-gold-deep hover:text-gold-deep",
     variant === "transparent" && "bg-transparent text-ink hover:bg-ivory-deep",
+    // sur fond noir : ivoire plein → champagne au survol (contraste 14:1)
+    variant === "inverse" && "bg-ivory text-ink hover:bg-champagne focus-visible:ring-offset-noir",
     size === "small" && "h-10 px-5",
     size === "medium" && "h-12 px-8",
     size === "large" && "h-14 px-10",
@@ -229,7 +234,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(
       <label
         ref={ref}
         className={clsx(
-          "text-2xs uppercase tracking-caps text-ink-muted",
+          "t-label",
           className
         )}
         {...props}

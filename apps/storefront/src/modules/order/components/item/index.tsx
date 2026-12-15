@@ -4,6 +4,7 @@ import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
 import LineItemUnitPrice from "@modules/common/components/line-item-unit-price"
 import Thumbnail from "@modules/products/components/thumbnail"
+import { typo } from "@lib/util/typography"
 
 type ItemProps = {
   item: HttpTypes.StoreCartLineItem | HttpTypes.StoreOrderLineItem
@@ -14,7 +15,7 @@ type ItemProps = {
 const Item = ({ item, currencyCode }: ItemProps) => {
   return (
     <li
-      className="grid grid-cols-[64px_1fr] items-start gap-x-4 border-b border-hairline py-5 small:grid-cols-[80px_1fr] small:gap-x-6"
+      className="grid grid-cols-[64px_1fr] items-start gap-x-4 border-b border-hairline py-5 last:border-b-0 small:grid-cols-[80px_1fr] small:gap-x-6"
       data-testid="product-row"
     >
       <Thumbnail
@@ -24,8 +25,8 @@ const Item = ({ item, currencyCode }: ItemProps) => {
       />
       <div className="flex min-w-0 items-start justify-between gap-x-4">
         <div className="min-w-0">
-          <p className="text-sm leading-snug text-ink" data-testid="product-name">
-            {item.product_title}
+          <p className="t-product-name" data-testid="product-name">
+            {typo(item.product_title)}
           </p>
           <div className="mt-1">
             <LineItemOptions variant={item.variant} data-testid="product-variant" />

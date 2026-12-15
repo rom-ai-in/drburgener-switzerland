@@ -9,9 +9,11 @@ export const PolicyPage = ({
   title: string
   children: React.ReactNode
 }) => (
-  <div className="content-container py-12 max-w-3xl" data-testid="policy-page">
-    <h1 className="font-display text-3xl font-light text-ink">{title}</h1>
-    <div className="mt-8 flex flex-col gap-6 text-sm leading-7 text-ink-soft">
+  <div className="content-container pb-16 small:pb-24" data-testid="policy-page">
+    <header className="page-header max-w-3xl">
+      <h1 className="t-page-title">{title}</h1>
+    </header>
+    <div className="flex max-w-3xl flex-col gap-6 text-body leading-7 text-ink-soft">
       {children}
     </div>
   </div>
@@ -20,7 +22,7 @@ export const PolicyPage = ({
 export const PoliciesUnavailable = async () => {
   const t = await getServerT()
   return (
-    <p className="text-sm leading-7 text-ink-soft">
+    <p className="t-body">
       {t("policies.unavailable")}
     </p>
   )
@@ -40,18 +42,18 @@ export const ShippingSummary = async ({
       : convertToLocale({ amount: policies.shippingRate, currency_code: currencyCode })
 
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-      <dt className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+    <dl className="panel-quiet grid grid-cols-1 gap-x-8 gap-y-2 xsmall:grid-cols-[auto_1fr] xsmall:gap-y-3">
+      <dt className="t-label">
         {t("policies.shippingRate")}
       </dt>
       <dd className="text-ink">{rate}</dd>
-      <dt className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+      <dt className="t-label">
         {t("policies.processingTime")}
       </dt>
       <dd className="text-ink">
         {formatDayRange(policies.handlingDays)} {t("policies.businessDays")}
       </dd>
-      <dt className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
+      <dt className="t-label">
         {t("policies.deliveryTime")}
       </dt>
       <dd className="text-ink">

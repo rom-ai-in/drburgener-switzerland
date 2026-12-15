@@ -379,3 +379,53 @@ export const updateCustomerAddress = async (
       return { success: false, error: err.toString() }
     })
 }
+
+
+export type PasswordResetState =
+  | { state: "sent" }
+  | { state: "done" }
+  | { state: "error"; code: "invalid" | "mismatch" | "unknown" }
+  | null
+
+/**
+ * Mot de passe oublié — étape 1 : le backend génère un jeton et émet
+ * `auth.password_reset` (subscriber backend → e-mail / journal). Réponse
+ * volontairement identique que le compte existe ou non (anti-énumération).
+ */
+export async function requestPasswordReset(
+  _currentState: unknown,
+  formData: FormData
+): Promise<PasswordResetState> {
+  const email = String(formData.get("email") || "").trim()
+  if (!email) return { state: "error", code: "unknown" }
+  try {
+    await sdk.auth.resetPassword("customer", "emailpass", { identifier: email })
+  } catch {
+    // ignoré : même réponse côté client
+  }
+  return { state: "sent" }
+}
+
+/** Mot de passe oublié — étape 2 : nouveau mot de passe via le jeton reçu. */
+export async function completePasswordReset(
+  _currentState: unknown,
+  formData: FormData
+): Promise<PasswordResetState> {
+  const token = String(formData.get("token") || "")
+  const email = String(formData.get("email") || "")
+  const password = String(formData.get("password") || "")
+  const confirm = String(formData.get("confirm") || "")
+  if (!token || !email) return { state: "error", code: "invalid" }
+  if (!password || password !== confirm) return { state: "error", code: "mismatch" }
+  try {
+    await sdk.auth.updateProvider(
+      "customer",
+      "emailpass",
+      { email, password },
+      token
+    )
+    return { state: "done" }
+  } catch {
+    return { state: "error", code: "invalid" }
+  }
+}

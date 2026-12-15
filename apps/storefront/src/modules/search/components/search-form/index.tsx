@@ -1,4 +1,5 @@
 import { getServerT } from "@lib/i18n/server"
+import { buttonVariants } from "@modules/common/components/ui"
 
 type SearchFormProps = {
   countryCode: string
@@ -37,11 +38,11 @@ const SearchForm = async ({
           name="q"
           defaultValue={defaultValue}
           placeholder={t("common.searchPlaceholder")}
-          className="w-full bg-transparent py-2 text-sm tracking-[0.01em] text-ink outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
+          className="w-full bg-transparent py-2 text-sm text-ink outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
         />
         <button
           type="submit"
-          className="shrink-0 border border-ink px-6 py-2.5 text-2xs font-medium uppercase tracking-caps-lg text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-ivory"
+          className={buttonVariants({ variant: "secondary", size: "small", className: "shrink-0" })}
         >
           {t("search.button")}
         </button>

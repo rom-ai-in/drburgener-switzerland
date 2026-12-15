@@ -5,15 +5,16 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import { Button, clx } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { typo } from "@lib/util/typography"
 
 type StickyBarProps = {
   product: HttpTypes.StoreProduct
   variant?: HttpTypes.StoreProductVariant
   show: boolean
-  inStock: boolean
-  isValidVariant: boolean
+  inStock: boolean | undefined
+  isValidVariant: boolean | undefined
   isAdding: boolean
-  handleAddToCart: () => Promise<null>
+  handleAddToCart: () => Promise<null | undefined> | void
 }
 
 /**
@@ -64,9 +65,9 @@ export default function StickyBar({
         )}
         <div className="flex min-w-0 flex-1 flex-col justify-center">
           <span className="truncate font-display text-base font-light text-ink">
-            {product.title}
+            {typo(product.title)}
           </span>
-          <span className="mt-0.5 text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
+          <span className="mt-0.5 t-eyebrow">
             {t("pdp.sticky.label")}
           </span>
         </div>

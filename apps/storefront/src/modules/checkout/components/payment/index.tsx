@@ -1,6 +1,7 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { getPaymentInfo, isManual, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { paymentTitle } from "@lib/util/payment-title"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -118,7 +119,7 @@ const Payment = ({
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row font-display text-2xl font-light small:text-3xl gap-x-2 items-baseline",
+            "t-block-title flex flex-row items-baseline gap-x-2",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && !paymentReady,
@@ -132,7 +133,7 @@ const Payment = ({
           <Text>
             <button
               onClick={handleEdit}
-              className="text-gold-deep hover:text-gold-deep"
+              className="t-action"
               data-testid="edit-payment-button"
             >
               {t("checkout.edit")}
@@ -170,8 +171,8 @@ const Payment = ({
           )}
 
           {paidByGiftcard && (
-            <div className="flex flex-col w-1/3">
-              <Text className="text-body font-medium text-ink mb-1">
+            <div className="flex min-w-0 flex-col">
+              <Text className="t-label mb-2">
                 {t("checkout.paymentMethod")}
               </Text>
               <Text
@@ -207,21 +208,20 @@ const Payment = ({
 
         <div className={isOpen ? "hidden" : "block"}>
           {cart && paymentReady && activeSession ? (
-            <div className="flex items-start gap-x-1 w-full">
-              <div className="flex flex-col w-1/3">
-                <Text className="text-body font-medium text-ink mb-1">
+            <div className="grid w-full grid-cols-1 gap-6 xsmall:grid-cols-2 small:grid-cols-3">
+              <div className="flex min-w-0 flex-col">
+                <Text className="t-label mb-2">
                   {t("checkout.paymentMethod")}
                 </Text>
                 <Text
                   className="text-sm text-ink-soft"
                   data-testid="payment-method-summary"
                 >
-                  {isManual(activeSession?.provider_id) ? t("checkout.paymentManual") : getPaymentInfo(activeSession?.provider_id)?.title ||
-                    activeSession?.provider_id}
+                  {paymentTitle(t, activeSession?.provider_id)}
                 </Text>
               </div>
-              <div className="flex flex-col w-1/3">
-                <Text className="text-body font-medium text-ink mb-1">
+              <div className="flex min-w-0 flex-col">
+                <Text className="t-label mb-2">
                   {t("checkout.paymentDetails")}
                 </Text>
                 <div
@@ -238,8 +238,8 @@ const Payment = ({
               </div>
             </div>
           ) : paidByGiftcard ? (
-            <div className="flex flex-col w-1/3">
-              <Text className="text-body font-medium text-ink mb-1">
+            <div className="flex min-w-0 flex-col">
+              <Text className="t-label mb-2">
                 {t("checkout.paymentMethod")}
               </Text>
               <Text

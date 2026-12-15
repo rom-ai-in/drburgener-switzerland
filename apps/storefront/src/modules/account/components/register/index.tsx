@@ -19,21 +19,21 @@ const Register = ({ setCurrentView }: Props) => {
 
   return (
     <div
-      className="max-w-sm flex flex-col items-center"
+      className="flex w-full max-w-md flex-col items-center"
       data-testid="register-page"
     >
-      <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
+      <span className="t-eyebrow">
         {t("account.login.eyebrow")}
       </span>
-      <h1 className="mt-4 text-center font-display text-4xl font-light text-ink">
+      <h1 className="t-section-title mt-4 text-center">
         {t("account.register.title")}
       </h1>
-      <p className="mb-6 mt-3 text-center text-sm leading-relaxed text-ink-soft">
+      <p className="t-body mb-6 mt-3 text-center">
         {t("account.register.copy")}
       </p>
       {message?.state === "verification_required" && (
         <div
-          className="mb-4 w-full border border-hairline bg-ivory p-4 text-center text-sm text-ink-soft"
+          className="panel-quiet t-body mb-4 w-full text-center"
           data-testid="register-verification-message"
         >
           {t("account.register.verification", { email: message.email })}
@@ -80,7 +80,7 @@ const Register = ({ setCurrentView }: Props) => {
           />
         </div>
         <ErrorMessage
-          error={message?.state === "error" ? message.error : null}
+          error={message?.state === "error" ? t("account.register.error") : null}
           data-testid="register-error"
         />
         <span className="mt-6 text-center text-xs leading-5 text-ink-muted">
@@ -106,8 +106,9 @@ const Register = ({ setCurrentView }: Props) => {
       <span className="mt-6 text-center text-sm text-ink-soft">
         {t("account.haveAccount")}{" "}
         <button
+          type="button"
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="text-gold-deep underline-offset-4 transition-colors hover:text-gold hover:underline"
+          className="inline-flex min-h-11 items-center text-gold-deep underline-offset-4 transition-colors hover:text-gold hover:underline"
         >
           {t("account.signIn")}
         </button>

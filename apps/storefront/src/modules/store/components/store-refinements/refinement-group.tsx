@@ -27,7 +27,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
 
   return (
     <div className="flex flex-col gap-y-1 border-t border-hairline py-6 first:border-t-0 first:pt-0">
-      <span className="mb-2 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
+      <span className="mb-2 t-eyebrow">
         {title}
       </span>
       <ul className="flex flex-col">

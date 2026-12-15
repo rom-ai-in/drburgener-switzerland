@@ -1,7 +1,9 @@
-import { retrieveOrder } from "@lib/data/orders"
-import OrderDetailsTemplate from "@modules/order/templates/order-details-template"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+
+import { retrieveOrder } from "@lib/data/orders"
+import { getServerT } from "@lib/i18n/server"
+import OrderDetailsTemplate from "@modules/order/templates/order-details-template"
 
 type Props = {
   params: Promise<{ id: string }>
@@ -15,9 +17,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     notFound()
   }
 
+  const t = await getServerT()
   return {
-    title: `Order #${order.display_id}`,
-    description: `View your order`,
+    title: t("account.meta.order", { id: order.display_id ?? "" }),
+    description: t("account.meta.orderDescription"),
   }
 }
 

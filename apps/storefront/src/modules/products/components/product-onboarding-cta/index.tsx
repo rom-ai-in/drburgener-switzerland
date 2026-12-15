@@ -1,30 +1,10 @@
-import { Button, Container, Text } from "@modules/common/components/ui"
-import { cookies as nextCookies } from "next/headers"
-
-async function ProductOnboardingCta() {
-  const cookies = await nextCookies()
-
-  const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
-
-  if (!isOnboarding) {
-    return null
-  }
-
-  return (
-    <Container className="max-w-4xl h-full bg-ivory-deep w-full p-8">
-      <div className="flex flex-col gap-y-4 center">
-        <Text className="text-ink text-xl">
-          Your demo product was successfully created! 🎉
-        </Text>
-        <Text className="text-ink-soft text-sm">
-          You can now continue setting up your store in the admin.
-        </Text>
-        <a href="http://localhost:7001/a/orders?onboarding_step=create_order_nextjs">
-          <Button className="w-full">Continue setup in admin</Button>
-        </a>
-      </div>
-    </Container>
-  )
+/**
+ * Encart d'onboarding du starter Medusa (« Continue setup in admin ») —
+ * neutralisé : l'admin Medusa est désactivé sur cette boutique et le lien
+ * pointait vers localhost:7001. Rien n'est rendu sur la fiche produit.
+ */
+function ProductOnboardingCta() {
+  return null
 }
 
 export default ProductOnboardingCta

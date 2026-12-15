@@ -2,12 +2,15 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { getRegion } from "@lib/data/regions"
+import { getServerT } from "@lib/i18n/server"
 import StoreTemplate from "@modules/store/templates"
 
-export const metadata: Metadata = {
-  title: "The Collection — Swiss Longevity Skincare",
-  description:
-    "Discover every Dr Burgener creation: certified actives, precious textures, small batches. Swiss longevity skincare formulated and assembled in Switzerland since 1955.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("store.metaTitle"),
+    description: t("store.metaDescription"),
+  }
 }
 
 export default async function StorePage(props: {

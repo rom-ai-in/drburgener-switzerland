@@ -1,11 +1,18 @@
-import OrderCard from "../order-card"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { getServerT } from "@lib/i18n/server"
 import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { buttonVariants } from "@modules/common/components/ui"
 
-const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
+import OrderCard from "../order-card"
+
+const OrderOverview = async ({
+  orders,
+}: {
+  orders: HttpTypes.StoreOrder[]
+}) => {
   if (orders?.length) {
     return (
-      <div className="flex w-full flex-col divide-y divide-hairline">
+      <div className="flex w-full flex-col divide-y divide-hairline border-t border-hairline">
         {orders.map((o) => (
           <OrderCard key={o.id} order={o} />
         ))}
@@ -13,31 +20,22 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
     )
   }
 
+  const t = await getServerT()
+
   return (
     <div
-      className="flex w-full flex-col items-center gap-y-5 py-20 text-center"
+      className="panel flex w-full flex-col items-center gap-y-5 text-center small:py-16"
       data-testid="no-orders-container"
     >
-      <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-        Your history
-      </span>
-      <h2 className="font-display text-3xl font-light text-ink">
-        No orders yet
-      </h2>
-      <p className="max-w-sm text-sm leading-relaxed text-ink-soft">
-        Your Dr Burgener order history will appear here. Discover our Swiss
-        longevity rituals and begin your journey.
-      </p>
-      <div className="mt-3">
-        <LocalizedClientLink
-          href="/"
-          passHref
-          className="inline-block border border-ink px-9 py-3.5 text-2xs font-medium uppercase tracking-caps text-ink transition-colors hover:bg-ink hover:text-ivory-paper"
-          data-testid="continue-shopping-button"
-        >
-          Discover the collections
-        </LocalizedClientLink>
-      </div>
+      <h2 className="t-block-title">{t("account.orders.empty")}</h2>
+      <p className="t-body max-w-sm">{t("account.orders.emptyCopy")}</p>
+      <LocalizedClientLink
+        href="/store"
+        className={buttonVariants({ variant: "secondary", className: "mt-3" })}
+        data-testid="continue-shopping-button"
+      >
+        {t("account.orders.discover")}
+      </LocalizedClientLink>
     </div>
   )
 }

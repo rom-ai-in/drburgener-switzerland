@@ -1,4 +1,3 @@
-import { Heading } from "@modules/common/components/ui"
 import { cookies as nextCookies } from "next/headers"
 
 import CartTotals from "@modules/common/components/cart-totals"
@@ -24,40 +23,37 @@ export default async function OrderCompletedTemplate({
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
 
   return (
-    <div className="py-6 min-h-[calc(100vh-64px)]">
-      <div className="content-container flex flex-col justify-center items-center gap-y-10 max-w-4xl h-full w-full">
-        {isOnboarding && <OnboardingCta orderId={order.id} />}
-        <div
-          className="flex flex-col gap-4 max-w-4xl h-full bg-ivory-paper w-full py-10"
-          data-testid="order-complete-container"
-        >
-          <div className="mb-2">
-            <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
-              {t("order.confirmed.eyebrow")}
-            </span>
-            <Heading
-              level="h1"
-              className="mt-3 flex flex-col gap-y-2 font-display text-4xl font-light text-ink"
-            >
-              <span>{t("order.confirmed.thanks")}</span>
-              <span className="text-2xl font-light text-ink-soft">
-                {t("order.confirmed.placed")}
-              </span>
-            </Heading>
-          </div>
+    <div className="content-container" data-testid="order-complete-container">
+      {isOnboarding && (
+        <div className="pt-8">
+          <OnboardingCta orderId={order.id} />
+        </div>
+      )}
+      <header className="page-header max-w-3xl">
+        <p className="t-eyebrow">{t("order.confirmed.eyebrow")}</p>
+        <h1 className="mt-4 t-page-title">{t("order.confirmed.thanks")}</h1>
+        <p className="mt-4 font-display text-2xl font-light text-ink-soft">
+          {t("order.confirmed.placed")}
+        </p>
+      </header>
+      <div className="grid grid-cols-1 gap-y-12 pb-16 small:grid-cols-[minmax(0,1fr)_400px] small:gap-x-16 small:pb-24">
+        <div className="flex min-w-0 flex-col gap-y-10">
           <OrderDetails order={order} />
-          <Heading
-            level="h2"
-            className="font-display text-2xl font-light text-ink"
-          >
-            {t("cart.summary")}
-          </Heading>
-          <Items order={order} />
-          <CartTotals totals={order} />
           <ShippingDetails order={order} />
           <PaymentDetails order={order} />
           <Help />
         </div>
+        <aside>
+          <div className="panel-quiet small:sticky small:top-32">
+            <h2 className="t-block-title">{t("cart.summary")}</h2>
+            <div className="mt-4">
+              <Items order={order} />
+            </div>
+            <div className="border-t border-hairline pt-5">
+              <CartTotals totals={order} />
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   )

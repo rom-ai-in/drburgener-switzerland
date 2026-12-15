@@ -33,12 +33,13 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         data-testid="product-container"
       >
         {/* Gallery — editorial, sticky on desktop */}
-        <div className="relative self-start small:sticky small:top-28">
+        <div className="relative self-start">
           <VariantImageGallery product={product} />
         </div>
 
         {/* Details — info, price, actions, onboarding, tabs */}
-        <div className="flex flex-col gap-y-10 py-2">
+        {/* colonne info collante (LV) : la galerie défile, l'achat reste visible */}
+        <div className="flex flex-col gap-y-10 self-start py-2 small:sticky small:top-32">
           <ProductInfo product={product} />
           <ProductActions product={product} region={region} />
           <ProductOnboardingCta />

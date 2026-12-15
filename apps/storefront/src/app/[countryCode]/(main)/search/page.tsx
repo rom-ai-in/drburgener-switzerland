@@ -43,22 +43,24 @@ export default async function SearchPage(props: Props) {
     : { response: { products: [], count: 0 } }
 
   return (
-    <div className="content-container py-10" data-testid="search-container">
-      <h1 className="font-display text-3xl font-light text-ink">
-        {query ? t("search.resultsFor", { query }) : t("search.title")}
-      </h1>
+    <div className="content-container pb-16 small:pb-24" data-testid="search-container">
+      <header className="page-header pb-8 small:pb-10">
+        <h1 className="t-page-title">
+          {query ? t("search.resultsFor", { query }) : t("search.title")}
+        </h1>
+      </header>
       <SearchForm
         countryCode={countryCode}
         defaultValue={query}
-        className="mb-10 mt-6 max-w-xl"
+        className="mb-10 max-w-xl"
       />
       {query && (
-        <p className="mb-6 text-meta uppercase tracking-caps text-ink-muted">
+        <p className="t-label mb-6">
           {t("search.results", { count: response.count })}
         </p>
       )}
       {query && response.products.length === 0 ? (
-        <p className="text-sm leading-7 text-ink-soft">
+        <p className="t-body">
           {t("search.noResults", { query })}
         </p>
       ) : (

@@ -32,7 +32,7 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
         data-testid="store-toolbar"
       >
         <span
-          className="text-2xs font-medium uppercase tracking-caps-lg text-ink-muted"
+          className="t-label"
           data-testid="results-count"
         >
           {nbHits === null
@@ -46,7 +46,7 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
             className="relative flex items-center gap-2"
             data-testid="sort-select-wrap"
           >
-            <span className="hidden text-2xs font-medium uppercase tracking-caps text-ink-muted small:inline">
+            <span className="hidden t-label small:inline">
               {t("store.sortBy")}
             </span>
             <select

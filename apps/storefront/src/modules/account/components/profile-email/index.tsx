@@ -1,70 +1,36 @@
 "use client"
 
-import React, { useEffect, useActionState } from "react";
+import React from "react"
 
-import Input from "@modules/common/components/input"
+import { useT } from "@lib/i18n"
+import { HttpTypes } from "@medusajs/types"
 
 import AccountInfo from "../account-info"
-import { HttpTypes } from "@medusajs/types"
-// import { updateCustomer } from "@lib/data/customer"
 
 type MyInformationProps = {
   customer: HttpTypes.StoreCustomer
 }
 
+/**
+ * E-mail = identifiant de connexion. L'API Store Medusa ne permet pas de le
+ * modifier : l'ancien formulaire affichait un faux « succès » sans rien
+ * enregistrer. Ligne consultable + indication pour passer par le conseil
+ * client.
+ */
 const ProfileEmail: React.FC<MyInformationProps> = ({ customer }) => {
-  const [successState, setSuccessState] = React.useState(false)
-
-  // TODO: It seems we don't support updating emails now?
-  const updateCustomerEmail = (
-    _currentState: Record<string, unknown>,
-    _formData: FormData
-  ) => {
-    try {
-      // email: formData.get("email") as string
-      return { success: true, error: null }
-    } catch (error) {
-      return { success: false, error: String(error) }
-    }
-  }
-
-  const [state, formAction] = useActionState(updateCustomerEmail, {
-    error: null as string | null,
-    success: false,
-  })
-
-  const clearState = () => {
-    setSuccessState(false)
-  }
-
-  useEffect(() => {
-    setSuccessState(state.success)
-  }, [state])
+  const t = useT()
 
   return (
-    <form action={formAction} className="w-full">
+    <div className="w-full">
       <AccountInfo
-        label="Email"
-        currentInfo={`${customer.email}`}
-        isSuccess={successState}
-        isError={!!state.error}
-        errorMessage={state.error || undefined}
-        clearState={clearState}
+        label={t("account.field.email")}
+        currentInfo={customer.email}
+        hint={t("account.info.emailHint")}
+        readOnly
+        clearState={() => {}}
         data-testid="account-email-editor"
-      >
-        <div className="grid grid-cols-1 gap-y-2">
-          <Input
-            label="Email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            defaultValue={customer.email}
-            data-testid="email-input"
-          />
-        </div>
-      </AccountInfo>
-    </form>
+      />
+    </div>
   )
 }
 

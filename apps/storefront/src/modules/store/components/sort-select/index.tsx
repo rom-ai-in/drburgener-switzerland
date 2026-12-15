@@ -39,7 +39,7 @@ const SortSelect = ({ current }: { current?: SortOptions }) => {
       className="relative flex h-10 items-center gap-3"
       data-testid="sort-select-wrap"
     >
-      <span className="hidden text-2xs font-medium uppercase tracking-caps text-ink-muted small:inline">
+      <span className="hidden t-label small:inline">
         {t("store.sortBy")}
       </span>
       <select

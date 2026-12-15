@@ -69,8 +69,8 @@ export default async function ProductRitual() {
         {/* En-tête éditorial */}
         <Reveal className="flex flex-col gap-y-5 small:flex-row small:items-end small:justify-between small:gap-x-16">
           <div>
-            <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
-              {t("nav.side.maison")} · Savoir-faire
+            <p className="t-eyebrow">
+              {t("nav.side.maison")} · {t("pdp.ritual.savoirFaire")}
             </p>
             <h2
               className="mt-3 font-display text-3xl font-light leading-tight text-ink small:text-display"

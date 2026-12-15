@@ -1,28 +1,8 @@
-"use client"
-
-import { resetOnboardingState } from "@lib/data/onboarding"
-import { Button, Container, Text } from "@modules/common/components/ui"
-
-const OnboardingCta = ({ orderId }: { orderId: string }) => {
-  return (
-    <Container className="max-w-4xl h-full bg-ivory-deep w-full">
-      <div className="flex flex-col gap-y-4 center p-4 small:items-center">
-        <Text className="text-ink text-xl">
-          Your test order was successfully created! 🎉
-        </Text>
-        <Text className="text-ink-soft text-sm">
-          You can now complete setting up your store in the admin.
-        </Text>
-        <Button
-          className="w-fit"
-          size="large"
-          onClick={() => resetOnboardingState(orderId)}
-        >
-          Complete setup in admin
-        </Button>
-      </div>
-    </Container>
-  )
-}
+/**
+ * Encart d'onboarding du starter Medusa (« Complete setup in admin ») —
+ * neutralisé : l'admin Medusa est désactivé sur cette boutique et le lien
+ * pointait vers localhost:7001. Signature conservée pour l'appelant.
+ */
+const OnboardingCta = (_props: { orderId: string }) => null
 
 export default OnboardingCta

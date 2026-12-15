@@ -6,9 +6,12 @@ import { PolicyPage } from "@modules/policies/templates"
 
 export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: `How ${STORE_NAME} collects and uses personal data.`,
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("policies.privacy.title"),
+    description: t("policies.privacy.metaDescription", { store: STORE_NAME }),
+  }
 }
 
 export default async function PrivacyPage() {

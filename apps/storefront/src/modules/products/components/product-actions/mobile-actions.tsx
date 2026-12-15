@@ -11,6 +11,7 @@ import OptionSelect from "./option-select"
 import { HttpTypes } from "@medusajs/types"
 import { useT } from "@lib/i18n"
 import { isSimpleProduct } from "@lib/util/product"
+import { typo } from "@lib/util/typography"
 
 type MobileActionsProps = {
   product: HttpTypes.StoreProduct
@@ -77,7 +78,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             data-testid="mobile-actions"
           >
             <div className="flex items-center gap-x-2">
-              <span data-testid="mobile-title">{product.title}</span>
+              <span data-testid="mobile-title">{typo(product.title)}</span>
               <span>—</span>
               {selectedPrice ? (
                 <div className="flex items-end gap-x-2 text-ink">
@@ -115,7 +116,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   <span>
                     {variant
                       ? Object.values(options).join(" / ")
-                      : "Select Options"}
+                      : t("common.selectVariant")}
                   </span>
                   <ChevronDown />
                 </div>
@@ -172,7 +173,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                       onClick={close}
                       className="bg-ivory-paper w-12 h-12 rounded-full text-ink flex justify-center items-center"
                       data-testid="close-modal-button"
-                      aria-label="Close"
+                      aria-label={t("common.close")}
                     >
                       <X />
                     </button>

@@ -162,7 +162,7 @@ const CategoryGroups = () => {
             index > 0 && "border-t border-hairline",
           )}
         >
-          <span className="mb-2 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
+          <span className="mb-2 t-eyebrow">
             {section.title}
           </span>
           <ul className="flex flex-col">

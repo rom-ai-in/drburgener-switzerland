@@ -1,7 +1,6 @@
 "use client"
 
 import { HttpTypes } from "@medusajs/types"
-import { Text } from "@modules/common/components/ui"
 import { useLocale, useT } from "@lib/i18n"
 
 type OrderDetailsProps = {
@@ -9,50 +8,57 @@ type OrderDetailsProps = {
   showStatus?: boolean
 }
 
+/** Référence commande : n°, date, e-mail ; statuts localisés (clé order.status.*). */
 const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
   const t = useT()
   const locale = useLocale()
-  const formatStatus = (str: string) => {
-    const formatted = str.split("_").join(" ")
-
-    return formatted.slice(0, 1).toUpperCase() + formatted.slice(1)
+  // les libellés du dictionnaire portent un « : » final (usage en ligne) — retiré en grille
+  const label = (key: string) => t(key).replace(/\s*[:：]\s*$/, "")
+  const status = (kind: "fulfillment" | "payment", value?: string | null) => {
+    if (!value) return "—"
+    const key = `order.status.${kind}.${value}`
+    const label = t(key)
+    return label === key ? value.split("_").join(" ") : label
   }
 
   return (
-    <div>
-      <Text className="text-sm leading-6 text-ink-soft">
-        {t("order.sentTo", { email: order.email ?? "" })}
-      </Text>
-      <Text className="mt-2 text-sm text-ink-soft">
-        {t("order.orderDate")}{" "}
-        <span data-testid="order-date">
-          {new Date(order.created_at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
-        </span>
-      </Text>
-      <Text className="mt-2 text-sm text-gold-deep">
-        {t("order.orderNumber")}{" "}
-        <span data-testid="order-id">{order.display_id}</span>
-      </Text>
-
-      <div className="flex items-center text-compact-small gap-x-4 mt-4">
+    <section>
+      <dl className="grid grid-cols-1 gap-6 xsmall:grid-cols-2 small:grid-cols-3">
+        <div className="flex flex-col gap-y-1">
+          <dt className="t-label">{label("order.orderNumber")}</dt>
+          <dd className="font-display text-2xl font-light text-ink" data-testid="order-id">
+            {order.display_id}
+          </dd>
+        </div>
+        <div className="flex flex-col gap-y-1">
+          <dt className="t-label">{label("order.orderDate")}</dt>
+          <dd className="text-sm text-ink-soft" data-testid="order-date">
+            {new Date(order.created_at).toLocaleDateString(locale, {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </dd>
+        </div>
         {showStatus && (
           <>
-            <Text className="text-sm text-ink-soft">
-              {t("order.orderStatus")}{" "}
-              <span className="text-ink" data-testid="order-status">
-                {formatStatus(order.fulfillment_status ?? "")}
-              </span>
-            </Text>
-            <Text className="text-sm text-ink-soft">
-              {t("order.paymentStatus")}{" "}
-              <span className="text-ink" data-testid="order-payment-status">
-                {formatStatus(order.payment_status ?? "")}
-              </span>
-            </Text>
+            <div className="flex flex-col gap-y-1">
+              <dt className="t-label">{label("order.orderStatus")}</dt>
+              <dd className="text-sm text-ink-soft" data-testid="order-status">
+                {status("fulfillment", order.fulfillment_status)}
+              </dd>
+            </div>
+            <div className="flex flex-col gap-y-1">
+              <dt className="t-label">{label("order.paymentStatus")}</dt>
+              <dd className="text-sm text-ink-soft" data-testid="order-payment-status">
+                {status("payment", order.payment_status)}
+              </dd>
+            </div>
           </>
         )}
-      </div>
-    </div>
+      </dl>
+      <p className="mt-6 t-body">{t("order.sentTo", { email: order.email ?? "" })}</p>
+    </section>
   )
 }
 

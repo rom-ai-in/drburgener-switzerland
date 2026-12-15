@@ -6,7 +6,7 @@ import { useIntersection } from "@lib/hooks/use-in-view"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { isVariantInStock } from "@lib/util/inventory"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@modules/common/components/ui"
+import { Button, clx } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
@@ -145,7 +145,7 @@ export default function ProductActions({
           method="post"
           action={`/${countryCode}/cart/add`}
           onSubmit={handleSubmit}
-          className="flex flex-col gap-y-2"
+          className="flex flex-col"
           {...{
             toolname: "add_to_cart",
             tooldescription:
@@ -177,7 +177,7 @@ export default function ProductActions({
                     </div>
                   )
                 })}
-                <Divider />
+                <Divider className="mb-6" />
               </div>
             )}
           </div>
@@ -186,9 +186,16 @@ export default function ProductActions({
 
           {selectedVariant && isValidVariant && (
             <p
-              className="text-sm text-ink-soft"
+              className="mt-4 flex items-center gap-x-2 t-meta text-ink-soft"
               data-testid="product-availability"
             >
+              <span
+                aria-hidden
+                className={clx(
+                  "h-1.5 w-1.5 rounded-full",
+                  inStock ? "bg-success" : "bg-ink-muted"
+                )}
+              />
               {inStock ? t("common.inStock") : t("common.outOfStock")}
             </p>
           )}
@@ -203,7 +210,7 @@ export default function ProductActions({
               !isValidVariant
             }
             variant="primary"
-            className="w-full h-10"
+            className="mt-6 w-full"
             isLoading={isAdding}
             data-testid="add-product-button"
           >

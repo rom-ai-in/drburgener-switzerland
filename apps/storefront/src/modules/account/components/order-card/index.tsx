@@ -1,16 +1,14 @@
-import { useMemo } from "react"
-
-import Thumbnail from "@modules/products/components/thumbnail"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { resolveLocale, serverT } from "@lib/i18n/server"
 import { convertToLocale } from "@lib/util/money"
-import { getServerT } from "@lib/i18n/server"
 import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Thumbnail from "@modules/products/components/thumbnail"
 
 type OrderCardProps = {
   order: HttpTypes.StoreOrder
 }
 
-// Libellés de statut = clés i18n (traduites via getServerT).
+// Libellés de statut = clés i18n.
 const STATUS_LABEL_KEY: Record<string, string> = {
   completed: "account.status.completed",
   pending: "account.status.pending",
@@ -20,64 +18,51 @@ const STATUS_LABEL_KEY: Record<string, string> = {
 }
 
 const OrderCard = async ({ order }: OrderCardProps) => {
-  const t = await getServerT()
-  const numberOfLines = useMemo(() => {
-    return (
-      order.items?.reduce((acc, item) => {
-        return acc + item.quantity
-      }, 0) ?? 0
-    )
-  }, [order])
+  const locale = await resolveLocale()
+  const t = serverT(locale)
 
-  const formattedDate = new Date(order.created_at).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
+  const numberOfLines =
+    order.items?.reduce((acc, item) => acc + item.quantity, 0) ?? 0
+
+  const formattedDate = new Date(order.created_at).toLocaleDateString(locale, {
+    day: "numeric",
+    month: "long",
     year: "numeric",
   })
 
+  const statusKey = STATUS_LABEL_KEY[order.status ?? ""]
+
   return (
-    <div className="flex flex-col gap-y-6 py-8" data-testid="order-card">
-      {/* Header: order no. + date + status */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <div className="flex items-baseline gap-x-4">
-          <span className="font-display text-2xl font-light text-ink">
+    <article className="flex flex-col gap-y-6 py-8" data-testid="order-card">
+      {/* En-tête : n° + date + statut */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 className="t-item-title">
             {t("account.orderNo")}&nbsp;
             <span data-testid="order-display-id">
               {String(order.display_id).padStart(3, "0")}
             </span>
-          </span>
-          <span
-            className="text-2xs uppercase tracking-caps text-ink-muted"
-            data-testid="order-created-at"
-          >
+          </h2>
+          <span className="t-label" data-testid="order-created-at">
             {formattedDate}
           </span>
         </div>
-        <span className="text-2xs font-medium uppercase tracking-caps text-gold-deep">
-          {STATUS_LABEL_KEY[order.status ?? ""]
-            ? t(STATUS_LABEL_KEY[order.status ?? ""])
-            : order.status}
+        <span className="t-eyebrow">
+          {statusKey ? t(statusKey) : order.status}
         </span>
       </div>
 
-      {/* Items */}
+      {/* Articles */}
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 small:grid-cols-4">
         {order.items?.slice(0, 4).map((i) => {
           return (
-            <div
-              key={i.id}
-              className="flex flex-col gap-y-3"
-              data-testid="order-item"
-            >
+            <div key={i.id} className="flex min-w-0 flex-col gap-y-3" data-testid="order-item">
               <Thumbnail thumbnail={i.thumbnail} images={[]} size="full" />
-              <div className="flex flex-col gap-y-0.5">
-                <span
-                  className="text-sm leading-snug text-ink"
-                  data-testid="item-title"
-                >
+              <div className="flex flex-col gap-y-1">
+                <span className="t-product-name break-words" data-testid="item-title">
                   {i.title}
                 </span>
-                <span className="text-xs text-ink-muted">
+                <span className="t-meta">
                   {t("common.quantity")}&nbsp;
                   <span data-testid="item-quantity">{i.quantity}</span>
                 </span>
@@ -87,31 +72,28 @@ const OrderCard = async ({ order }: OrderCardProps) => {
         })}
       </div>
 
-      {/* Footer: total + view link */}
-      <div className="flex items-center justify-between border-t border-hairline pt-5">
+      {/* Pied : total + lien */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-hairline pt-5">
         <div className="flex items-baseline gap-x-5">
-          <span
-            className="text-sm font-medium text-ink"
-            data-testid="order-amount"
-          >
+          <span className="text-sm font-medium text-ink" data-testid="order-amount">
             {convertToLocale({
               amount: order.total,
               currency_code: order.currency_code,
             })}
           </span>
-          <span className="text-xs uppercase tracking-caps text-ink-muted">
+          <span className="t-label">
             {t("account.pieces", { count: numberOfLines })}
           </span>
         </div>
         <LocalizedClientLink
           href={`/account/orders/details/${order.id}`}
-          className="text-2xs font-medium uppercase tracking-caps text-gold-deep underline-offset-4 transition-colors hover:text-gold hover:underline"
+          className="t-link"
           data-testid="order-details-link"
         >
           {t("account.orders.view")}
         </LocalizedClientLink>
       </div>
-    </div>
+    </article>
   )
 }
 

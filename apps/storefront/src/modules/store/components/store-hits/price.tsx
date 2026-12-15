@@ -40,7 +40,7 @@ const HitPrice = ({ hit, currencyCode }: HitPriceProps) => {
     >
       {!isRange && on_sale && original_price !== null && (
         <span
-          className="text-xs text-ink-muted line-through"
+          className="text-meta text-ink-muted line-through"
           data-testid="original-price"
         >
           {format(original_price)}
@@ -48,8 +48,8 @@ const HitPrice = ({ hit, currencyCode }: HitPriceProps) => {
       )}
       <span
         className={clx(
-          "text-sm font-medium tracking-[0.01em] text-ink",
-          { "text-gold-deep": on_sale }
+          "t-price",
+          { "!text-gold-deep": on_sale }
         )}
         data-testid="price"
       >

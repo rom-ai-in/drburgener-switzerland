@@ -14,6 +14,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Spinner from "@modules/common/icons/spinner"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { useState } from "react"
+import { typo } from "@lib/util/typography"
 
 type ItemProps = {
   item: HttpTypes.StoreCartLineItem
@@ -78,10 +79,10 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
           <div className="min-w-0">
             <LocalizedClientLink
               href={`/products/${item.product_handle}`}
-              className="text-sm leading-snug text-ink transition-colors duration-200 hover:text-gold-deep"
+              className="t-product-name transition-colors duration-200 hover:text-gold-deep"
               data-testid="product-title"
             >
-              {item.product_title}
+              {typo(item.product_title)}
             </LocalizedClientLink>
             <div className="mt-1">
               <LineItemOptions

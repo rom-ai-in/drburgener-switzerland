@@ -1,26 +1,30 @@
-const Radio = ({ checked, 'data-testid': dataTestId }: { checked: boolean, 'data-testid'?: string }) => {
+/**
+ * Pastille radio DÉCORATIVE : l'option parente (HeadlessUI Radio) porte déjà
+ * role="radio" + aria-checked — pas de second contrôle imbriqué.
+ */
+const Radio = ({
+  checked,
+  "data-testid": dataTestId,
+}: {
+  checked: boolean
+  "data-testid"?: string
+}) => {
   return (
-    <>
-      <button
-        type="button"
-        role="radio"
-        aria-checked={checked ? "true" : "false"}
-        data-state={checked ? "checked" : "unchecked"}
-        className="group relative flex h-5 w-5 items-center justify-center outline-none"
-        data-testid={dataTestId || 'radio-button'}
+    <span
+      aria-hidden
+      data-state={checked ? "checked" : "unchecked"}
+      className="relative flex h-5 w-5 shrink-0 items-center justify-center"
+      data-testid={dataTestId || "radio-button"}
+    >
+      <span
+        className={
+          "flex h-[18px] w-[18px] items-center justify-center rounded-full border transition-colors duration-300 " +
+          (checked ? "border-gold-deep" : "border-ink/30")
+        }
       >
-        <div className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-ink/30 transition-all duration-300 group-data-[state=checked]:border-gold-deep group-focus-visible:ring-2 group-focus-visible:ring-gold-deep/40">
-          {checked && (
-            <span
-              data-state={checked ? "checked" : "unchecked"}
-              className="flex items-center justify-center"
-            >
-              <div className="h-2 w-2 rounded-full bg-gold-deep"></div>
-            </span>
-          )}
-        </div>
-      </button>
-    </>
+        {checked && <span className="h-2 w-2 rounded-full bg-gold-deep" />}
+      </span>
+    </span>
   )
 }
 

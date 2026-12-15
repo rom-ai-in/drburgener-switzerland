@@ -3,12 +3,13 @@
 import { useState, type FormEvent } from "react"
 
 import { useT } from "@lib/i18n"
+import { buttonVariants } from "@modules/common/components/ui"
 
+// même grammaire que la primitive Input : libellé capitales + filet bas
 const inputCls =
-  "w-full border-b border-hairline bg-transparent py-3 text-sm text-ink placeholder:text-ink-muted/60 transition-colors duration-300 focus:border-gold-deep focus:outline-none"
+  "w-full resize-y border-b border-hairline bg-transparent py-2.5 text-body text-ink outline-none transition-colors duration-200 placeholder:text-ink-muted/60 focus:border-gold-soft"
 
-const labelCls =
-  "mb-1 block text-2xs uppercase tracking-caps-lg text-ink-muted"
+const labelCls = "t-label mb-1.5 block"
 
 export default function ContactForm() {
   const t = useT()
@@ -27,7 +28,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-7 space-y-6" data-testid="contact-form">
+    <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-y-7" data-testid="contact-form">
       <div>
         <label htmlFor="cf-name" className={labelCls}>
           {t("contact.name")}
@@ -44,7 +45,7 @@ export default function ContactForm() {
           type="email"
           required
           className={inputCls}
-          placeholder="you@example.com"
+          placeholder={t("contact.emailPlaceholder")}
         />
       </div>
       <div>
@@ -62,12 +63,12 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="cursor-pointer bg-ink px-9 py-3.5 text-2xs uppercase tracking-caps-lg text-ivory transition-colors duration-300 hover:bg-gold-deep"
+        className={buttonVariants({ className: "self-start" })}
       >
         {t("contact.send")}
       </button>
       {sent && (
-        <p className="text-xs leading-5 text-ink-muted" data-testid="contact-form-sent">
+        <p className="t-meta" data-testid="contact-form-sent">
           {t("contact.sentNote")}
         </p>
       )}

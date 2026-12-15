@@ -22,7 +22,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
     <div className="flex flex-col gap-y-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <div>
-          <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
+          <span className="t-eyebrow">
             {t("order.yourOrder")}
           </span>
           <h1 className="mt-2 font-display text-4xl font-light text-ink">

@@ -37,7 +37,7 @@ export default function ProductPrice({
   return (
     <div className="flex flex-col text-ink">
       <span
-        className={clx("text-2xl font-light tracking-wide", {
+        className={clx("font-display text-3xl font-light leading-none", {
           "text-gold-deep": selectedPrice.price_type === "sale",
         })}
       >
@@ -51,8 +51,8 @@ export default function ProductPrice({
       </span>
       {selectedPrice.price_type === "sale" && (
         <>
-          <p>
-            <span className="text-ink-soft">{t("store.offer")}: </span>
+          <p className="mt-2 text-meta text-ink-muted">
+            <span>{t("store.offer")} </span>
             <span
               className="line-through"
               data-testid="original-product-price"
@@ -67,7 +67,7 @@ export default function ProductPrice({
         </>
       )}
       <span
-        className="mt-1.5 text-2xs font-medium uppercase tracking-caps text-ink-muted"
+        className="mt-2.5 t-meta"
         data-testid="product-vat-note"
       >
         {t("pdp.vatNote", {

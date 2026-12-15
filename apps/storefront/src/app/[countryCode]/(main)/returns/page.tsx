@@ -6,9 +6,12 @@ import { PoliciesUnavailable, PolicyPage } from "@modules/policies/templates"
 
 export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  title: "Return policy",
-  description: "How to return items and get a refund.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("policies.returns.title"),
+    description: t("policies.returns.metaDescription"),
+  }
 }
 
 export default async function ReturnsPage(props: {

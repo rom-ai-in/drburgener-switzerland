@@ -1,17 +1,19 @@
 "use client"
 
 import { transferCart } from "@lib/data/customer"
+import { useT } from "@lib/i18n"
 import { ExclamationCircleSolid } from "@medusajs/icons"
 import { StoreCart, StoreCustomer } from "@medusajs/types"
-import { Button } from "@modules/common/components/ui"
 import { useState } from "react"
+
+/** Bandeau d'alerte (panier invité non rattaché au compte) — tons « warning » maison. */
 function CartMismatchBanner(props: {
   customer: StoreCustomer
   cart: StoreCart
 }) {
+  const t = useT()
   const { customer, cart } = props
   const [isPending, setIsPending] = useState(false)
-  const [actionText, setActionText] = useState("Run transfer again")
 
   if (!customer || !!cart.customer_id) {
     return
@@ -20,34 +22,31 @@ function CartMismatchBanner(props: {
   const handleSubmit = async () => {
     try {
       setIsPending(true)
-      setActionText("Transferring..")
-
       await transferCart()
     } catch {
-      setActionText("Run transfer again")
       setIsPending(false)
     }
   }
 
   return (
-    <div className="flex items-center justify-center small:p-4 p-2 text-center bg-orange-300 small:gap-2 gap-1 text-sm mt-2 text-orange-800">
-      <div className="flex flex-col small:flex-row small:gap-2 gap-1 items-center">
-        <span className="flex items-center gap-1">
-          <ExclamationCircleSolid className="inline" />
-          Something went wrong when we tried to transfer your cart
+    <div
+      role="status"
+      className="bg-warning-bg text-warning"
+      data-testid="cart-mismatch-banner"
+    >
+      <div className="content-container flex flex-col items-center justify-center gap-2 py-3 text-center text-meta small:flex-row small:gap-4">
+        <span className="flex items-center gap-x-2">
+          <ExclamationCircleSolid className="h-4 w-4 shrink-0" aria-hidden />
+          {t("cart.mismatch")}
         </span>
-
-        <span>·</span>
-
-        <Button
-          variant="transparent"
-          className="hover:bg-transparent active:bg-transparent focus:bg-transparent disabled:text-orange-500 text-orange-950 p-0 bg-transparent"
-          size="medium"
+        <button
+          type="button"
           disabled={isPending}
           onClick={handleSubmit}
+          className="min-h-[32px] text-2xs font-medium uppercase tracking-caps underline underline-offset-4 transition-opacity hover:opacity-70 disabled:opacity-50"
         >
-          {actionText}
-        </Button>
+          {isPending ? t("cart.mismatchPending") : t("cart.mismatchRetry")}
+        </button>
       </div>
     </div>
   )

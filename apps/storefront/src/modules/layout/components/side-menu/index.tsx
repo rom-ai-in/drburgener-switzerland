@@ -6,7 +6,8 @@ import { ArrowRightMini, XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { clx } from "@modules/common/components/ui"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { useOverlay } from "@lib/hooks/use-overlay"
 import { createPortal } from "react-dom"
 import CountrySelect from "../country-select"
 import LanguageSelect from "../language-select"
@@ -16,6 +17,8 @@ type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
   locales: Locale[] | null
   currentLocale: string | null
+  /** univers de marque (libellés localisés résolus côté serveur) */
+  maisonItems?: { label: string; href: string }[]
 }
 
 // Menu mobile plein écran façon maison de luxe : sections éditoriales,
@@ -36,7 +39,8 @@ const RAW_SECTIONS = [
   {
     eyebrowKey: "nav.side.maison",
     items: [
-      { labelKey: "nav.side.maison", href: "/contact" },
+      { labelKey: "nav.side.maison", href: "/maison" },
+      { labelKey: "footer.contact", href: "/contact" },
       { labelKey: "nav.account", href: "/account" },
       { labelKey: "nav.cart", href: "/cart" },
     ],
@@ -52,31 +56,59 @@ const MENU_SECTIONS = (() => {
   }))
 })()
 
-const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
+// Cascade d'entrée rejouée à CHAQUE ouverture (le panneau reste monté :
+// une animation CSS ne jouerait qu'une fois, au chargement de la page).
+const STAGGER =
+  "translate-y-2 opacity-0 transition-[opacity,transform] duration-500 ease-luxury group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100"
+
+const SideMenu = ({
+  regions,
+  locales,
+  currentLocale,
+  maisonItems = [],
+}: SideMenuProps) => {
   const t = useT()
   const countryToggleState = useToggleState()
   const languageToggleState = useToggleState()
   const [open, setOpen] = useState(false)
+  // Lien choisi : le contenu du menu s'efface, le panneau reste en place
+  // jusqu'à ce que la nouvelle page soit rendue (fermeture au changement de
+  // route via useOverlay) — jamais de retour fugace sur l'ancienne page.
+  // Garde-fou : fermeture forcée après 900 ms si la page tarde.
+  const [leaving, setLeaving] = useState(false)
+  const leaveTimer = useRef<number>(0)
+  useEffect(() => {
+    if (!open) {
+      setLeaving(false)
+      window.clearTimeout(leaveTimer.current)
+    }
+  }, [open])
+  const navigate = (href: string) => {
+    const here = window.location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/"
+    if (here === href) {
+      setOpen(false)
+      return
+    }
+    setLeaving(true)
+    window.clearTimeout(leaveTimer.current)
+    leaveTimer.current = window.setTimeout(() => setOpen(false), 900)
+  }
 
   // Le menu est monté dans le header (backdrop-filter) qui crée un
   // containing block : un `fixed inset-0` y serait rogné. Portal → body.
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
-  // Échap ferme le menu + verrouille le scroll du body quand il est ouvert.
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false)
-    }
-    window.addEventListener("keydown", onKey)
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    return () => {
-      window.removeEventListener("keydown", onKey)
-      document.body.style.overflow = prevOverflow
-    }
-  }, [open])
+  // Échap, verrouillage du scroll, piège + restitution du focus, fermeture
+  // au changement de route : comportement canonique des calques.
+  const panelRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  useOverlay({
+    open,
+    onClose: () => setOpen(false),
+    panelRef,
+    initialFocusRef: closeRef,
+  })
 
   return (
     <div className="h-full">
@@ -100,45 +132,69 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
         {mounted &&
           createPortal(
             <div
+              ref={panelRef}
               role="dialog"
               aria-modal="true"
-              aria-label="Menu"
+              aria-label={t("nav.menu")}
               aria-hidden={!open}
+              inert={!open || undefined}
+              data-open={open}
               data-testid="nav-menu-popup"
               className={clx(
-                "fixed inset-0 z-[60] flex flex-col bg-ivory-paper text-ink transition-all duration-300 ease-luxury",
+                "group/menu fixed inset-0 z-[60] flex flex-col bg-ivory-paper text-ink transition-[opacity,transform,visibility] ease-luxury",
                 open
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible -translate-y-6 opacity-0"
+                  ? "visible translate-y-0 opacity-100 duration-500"
+                  : "invisible -translate-y-3 opacity-0 duration-300"
               )}
             >
               {/* En-tête du panneau */}
-              <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
+              <div className="drawer-header">
                 <LocalizedClientLink
                   href="/"
-                  onClick={() => setOpen(false)}
-                  className="font-display text-base font-medium uppercase tracking-caps-xl text-ink"
+                  onClick={() => navigate("/")}
+                  className="drawer-title"
                 >
                   Dr Burgener
                 </LocalizedClientLink>
                 <button
+                  ref={closeRef}
                   type="button"
                   data-testid="close-menu-button"
                   onClick={() => setOpen(false)}
-                  aria-label="Close menu"
-                  className="flex h-11 w-11 items-center justify-center text-ink-soft transition-colors hover:text-gold-deep"
+                  aria-label={t("common.close")}
+                  className="drawer-close"
                 >
                   <XMark />
                 </button>
               </div>
 
               {/* Navigation — cascade fade-up */}
-              <nav className="flex-1 overflow-y-auto px-6 pb-8 pt-7">
-                {MENU_SECTIONS.map((section, si) => (
+              <nav
+                className={clx(
+                  "drawer-body flex-1 overflow-y-auto pb-8 pt-7 transition-opacity duration-300 ease-luxury",
+                  leaving && "opacity-0"
+                )}
+              >
+                {MENU_SECTIONS.map((sec) =>
+                  sec.eyebrowKey === "nav.side.maison" && maisonItems.length
+                    ? {
+                        ...sec,
+                        items: [
+                          sec.items[0],
+                          ...maisonItems.map((m, k) => ({
+                            ...m,
+                            labelKey: undefined as string | undefined,
+                            delay: sec.items[0].delay + (k + 1) * 50,
+                          })),
+                          ...sec.items.slice(1),
+                        ],
+                      }
+                    : sec
+                ).map((section, si) => (
                   <div key={section.eyebrowKey} className={si > 0 ? "mt-9" : ""}>
                     <p
-                      className="animate-fade-up mb-4 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep"
-                      style={{ animationDelay: `${60 + si * 60}ms` }}
+                      className={clx(STAGGER, "mb-4 t-eyebrow")}
+                      style={{ transitionDelay: open ? `${60 + si * 60}ms` : "0ms" }}
                     >
                       {t(section.eyebrowKey)}
                     </p>
@@ -148,12 +204,12 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                         return (
                           <li
                             key={item.labelKey ?? item.label}
-                            className="animate-fade-up"
-                            style={{ animationDelay: `${item.delay}ms` }}
+                            className={STAGGER}
+                            style={{ transitionDelay: open ? `${item.delay}ms` : "0ms" }}
                           >
                             <LocalizedClientLink
                               href={item.href}
-                              onClick={() => setOpen(false)}
+                              onClick={() => navigate(item.href)}
                               className="group flex min-h-[56px] items-center justify-between border-b border-hairline/60 font-display text-title font-light text-ink transition-colors duration-200 hover:text-gold-deep"
                               data-testid={`${(item.labelKey ?? item.label!)
                                 .toLowerCase()
@@ -171,7 +227,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
               </nav>
 
               {/* Pied : langue, pays, copyright */}
-              <div className="border-t border-hairline px-6 py-5">
+              <div className="drawer-body border-t border-hairline py-5">
                 <div className="flex flex-col">
                   {!!locales?.length && (
                     <div
@@ -211,7 +267,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                     />
                   </div>
                 </div>
-                <span className="mt-4 block text-2xs uppercase tracking-caps-lg text-ink-muted">
+                <span className="mt-4 block t-label">
                   © {new Date().getFullYear()} Dr Burgener Switzerland
                 </span>
               </div>

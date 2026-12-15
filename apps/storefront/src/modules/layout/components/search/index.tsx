@@ -37,7 +37,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
 
   const { query, refine } = useSearchBox({ queryHook })
   const { items } = useHits<ProductHit>()
-  const { status, error } = useInstantSearch()
+  const { status } = useInstantSearch()
   const { isSettled } = useSearchSettled()
 
   const [inputValue, setInputValue] = useState(query)
@@ -73,22 +73,21 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-empty"
           >
-            Start typing to search for products.
+            {t("search.startTyping")}
           </p>
         ) : status === "error" ? (
           <p
             className="px-6 py-8 text-center text-meta text-ink"
             data-testid="search-error"
           >
-            Couldn&apos;t search products
-            {error?.message ? `: ${error.message}` : ""}
+            {t("common.errorTitle")}. {t("common.tryAgain")}
           </p>
         ) : !isSettled ? (
           <p
             className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-loading"
           >
-            Searching&hellip;
+            {t("search.searching")}
           </p>
         ) : hasResults ? (
           <ul className="py-1" data-testid="search-results">
@@ -101,14 +100,14 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-loading"
           >
-            Searching&hellip;
+            {t("search.searching")}
           </p>
         ) : (
           <p
             className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-no-results"
           >
-            No products found for &quot;{query}&quot;
+            {t("search.noResults", { query })}
           </p>
         )}
       </div>

@@ -11,6 +11,10 @@ import { Button, clx, Heading, Text } from "@modules/common/components/ui"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useT } from "@lib/i18n"
+import {
+  shippingOptionDescription,
+  shippingOptionTitle,
+} from "@lib/util/shipping-title"
 
 const PICKUP_OPTION_ON = "__PICKUP_ON"
 const PICKUP_OPTION_OFF = "__PICKUP_OFF"
@@ -159,7 +163,7 @@ const Shipping: React.FC<ShippingProps> = ({
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row font-display text-2xl font-light small:text-3xl gap-x-2 items-baseline",
+            "t-block-title flex flex-row items-baseline gap-x-2",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && cart.shipping_methods?.length === 0,
@@ -178,7 +182,7 @@ const Shipping: React.FC<ShippingProps> = ({
             <Text>
               <button
                 onClick={handleEdit}
-                className="text-gold-deep hover:text-gold-deep"
+                className="t-action"
                 data-testid="edit-delivery-button"
               >
                 {t("checkout.edit")}
@@ -216,7 +220,7 @@ const Shipping: React.FC<ShippingProps> = ({
                       value={PICKUP_OPTION_ON}
                       data-testid="delivery-option-radio"
                       className={clx(
-                        "flex items-center justify-between text-sm cursor-pointer py-4 border border-hairline rounded-none px-8 mb-2",
+                        "option-card",
                         {
                           "border-ink":
                             showPickupOptions === PICKUP_OPTION_ON,
@@ -228,7 +232,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           checked={showPickupOptions === PICKUP_OPTION_ON}
                         />
                         <span className="text-body">
-                          Pick up your order
+                          {t("checkout.pickup")}
                         </span>
                       </div>
                       <span className="justify-self-end text-ink">
@@ -258,7 +262,7 @@ const Shipping: React.FC<ShippingProps> = ({
                         data-testid="delivery-option-radio"
                         disabled={isDisabled}
                         className={clx(
-                          "flex items-center justify-between text-sm cursor-pointer py-4 border border-hairline rounded-none px-8 mb-2",
+                          "option-card",
                           {
                             "border-ink":
                               option.id === shippingMethodId,
@@ -271,9 +275,16 @@ const Shipping: React.FC<ShippingProps> = ({
                           <MedusaRadio
                             checked={option.id === shippingMethodId}
                           />
-                          <span className="text-body">
-                            {option.name}
-                          </span>
+                          <div className="flex flex-col gap-y-1">
+                            <span className="text-body">
+                              {shippingOptionTitle(t, option)}
+                            </span>
+                            {shippingOptionDescription(t, option) && (
+                              <span className="t-meta">
+                                {shippingOptionDescription(t, option)}
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <span className="justify-self-end text-ink">
                           {option.price_type === "flat" ? (
@@ -303,11 +314,11 @@ const Shipping: React.FC<ShippingProps> = ({
           {showPickupOptions === PICKUP_OPTION_ON && (
             <div className="grid">
               <div className="flex flex-col">
-                <span className="font-medium text-sm text-ink">
-                  Store
+                <span className="t-label text-ink">
+                  {t("checkout.store")}
                 </span>
-                <span className="mb-4 text-ink-muted text-sm">
-                  Choose a store near you
+                <span className="mb-4 mt-1 t-meta">
+                  {t("checkout.chooseStore")}
                 </span>
               </div>
               <div data-testid="delivery-options-container">
@@ -328,7 +339,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           disabled={option.insufficient_inventory}
                           data-testid="delivery-option-radio"
                           className={clx(
-                            "flex items-center justify-between text-sm cursor-pointer py-4 border border-hairline rounded-none px-8 mb-2",
+                            "option-card",
                             {
                               "border-ink":
                                 option.id === shippingMethodId,
@@ -375,7 +386,7 @@ const Shipping: React.FC<ShippingProps> = ({
             />
             <Button
               size="large"
-              className="mt"
+              className="mt-8"
               onClick={handleSubmit}
               isLoading={isLoading}
               disabled={!cart.shipping_methods?.[0]}
@@ -389,12 +400,12 @@ const Shipping: React.FC<ShippingProps> = ({
         <div>
           <div className="text-sm">
             {cart && (cart.shipping_methods?.length ?? 0) > 0 && (
-              <div className="flex flex-col w-1/3">
-                <Text className="text-body font-medium text-ink mb-1">
+              <div className="flex min-w-0 flex-col">
+                <Text className="t-label mb-2">
                   {t("checkout.shippingMethod")}
                 </Text>
                 <Text className="text-sm text-ink-soft">
-                  {cart.shipping_methods!.at(-1)!.name}{" "}
+                  {shippingOptionTitle(t, cart.shipping_methods!.at(-1)!)}{" · "}
                   {convertToLocale({
                     amount: cart.shipping_methods!.at(-1)!.amount!,
                     currency_code: cart?.currency_code,

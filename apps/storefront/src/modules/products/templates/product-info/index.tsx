@@ -1,6 +1,8 @@
 import { HttpTypes } from "@medusajs/types"
 import { getServerT } from "@lib/i18n/server"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { typo } from "@lib/util/typography"
+import DotLine from "@modules/common/components/dot-line"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
@@ -58,7 +60,7 @@ const ProductInfo = async ({ product }: ProductInfoProps) => {
       {product.collection && (
         <LocalizedClientLink
           href={`/collections/${product.collection.handle}`}
-          className="group flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep transition-colors hover:text-gold"
+          className="t-eyebrow group flex items-center gap-3 transition-colors hover:text-ink"
         >
           <span
             className="h-px w-8 bg-gold-soft transition-all group-hover:w-12"
@@ -69,17 +71,17 @@ const ProductInfo = async ({ product }: ProductInfoProps) => {
       )}
 
       <h1
-        className="font-display text-4xl font-light leading-[1.08] text-ink small:text-display-lg"
+        className="font-display text-4xl font-light leading-[1.08] text-ink [text-wrap:balance] small:text-display-lg"
         data-testid="product-title"
       >
-        {product.title}
+        {typo(product.title)}
       </h1>
 
       <p
-        className="text-2xs font-medium uppercase tracking-caps-lg text-ink-muted"
+        className="t-label"
         data-testid="product-swiss-line"
       >
-        {t("pdp.swissLine")}
+        <DotLine text={t("pdp.swissLine")} />
       </p>
 
       <div className="h-px w-full bg-hairline" aria-hidden="true" />
