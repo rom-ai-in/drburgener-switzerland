@@ -60,7 +60,7 @@ export default function Rail({
       aria-label={dir < 0 ? t("store.pagination.prev") : t("store.pagination.next")}
       tabIndex={hidden ? -1 : 0}
       className={clx(
-        "absolute top-1/2 z-raised hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-hairline bg-ivory-paper/95 text-ink shadow-[0_8px_24px_-12px_rgba(20,17,12,0.2)] transition-[opacity,color,border-color] duration-300 ease-luxury hover:border-gold-deep hover:text-gold-deep small:flex",
+        "absolute top-1/2 z-raised hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-hairline bg-ivory-paper/95 text-ink shadow-[0_8px_24px_-12px_rgba(17,17,17,0.2)] transition-[opacity,color,border-color] duration-300 ease-luxury hover:border-gold-deep hover:text-gold-deep small:flex",
         dir < 0 ? "left-0 -translate-x-1/2 rtl:left-auto rtl:right-0 rtl:translate-x-1/2" : "right-0 translate-x-1/2 rtl:left-0 rtl:right-auto rtl:-translate-x-1/2",
         hidden && "pointer-events-none opacity-0"
       )}

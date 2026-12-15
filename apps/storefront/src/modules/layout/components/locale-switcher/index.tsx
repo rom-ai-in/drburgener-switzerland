@@ -95,7 +95,7 @@ export default function LocaleSwitcher({
 
       <ListboxOptions
         transition
-        className="absolute right-0 top-full z-header mt-3 w-56 origin-top-right border border-hairline bg-ivory-paper py-2 shadow-[0_12px_32px_-16px_rgba(20,17,12,0.12)] transition duration-300 ease-luxury focus:outline-none data-[closed]:-translate-y-1 data-[closed]:opacity-0 data-[leave]:duration-200 rtl:left-0 rtl:right-auto"
+        className="absolute right-0 top-full z-header mt-3 w-56 origin-top-right border border-hairline bg-ivory-paper py-2 shadow-[0_12px_32px_-16px_rgba(17,17,17,0.12)] transition duration-300 ease-luxury focus:outline-none data-[closed]:-translate-y-1 data-[closed]:opacity-0 data-[leave]:duration-200 rtl:left-0 rtl:right-auto"
         data-testid="locale-switcher-options"
       >
         {locales.map((l) => (

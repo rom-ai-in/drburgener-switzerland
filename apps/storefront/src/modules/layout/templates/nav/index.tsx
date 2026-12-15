@@ -196,7 +196,7 @@ const MEGA_MENUS: MegaMenu[] = [
 function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
   return (
     <div data-testid="mega-panel">
-      <div className="border-t border-gold/40 bg-ivory-paper shadow-[0_20px_40px_-20px_rgba(20,17,12,0.12)]">
+      <div className="border-t border-gold/40 bg-ivory-paper shadow-[0_20px_40px_-20px_rgba(17,17,17,0.12)]">
         <div
           aria-hidden
           className="h-px bg-gradient-to-r from-transparent via-gold-soft to-transparent"

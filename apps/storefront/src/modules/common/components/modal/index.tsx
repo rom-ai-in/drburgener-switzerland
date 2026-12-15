@@ -66,7 +66,7 @@ const Modal = ({
                     "max-w-xl": size === "medium",
                     "max-w-3xl": size === "large",
                     "bg-transparent shadow-none": search,
-                    "bg-ivory-paper border border-hairline shadow-[0_20px_50px_-20px_rgba(20,17,12,0.18)] rounded-none": !search,
+                    "bg-ivory-paper border border-hairline shadow-[0_20px_50px_-20px_rgba(17,17,17,0.18)] rounded-none": !search,
                   }
                 )}
               >

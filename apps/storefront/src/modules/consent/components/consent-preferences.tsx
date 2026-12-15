@@ -78,7 +78,7 @@ export default function ConsentPreferences({
         tabIndex={-1}
         data-testid="consent-preferences"
         className={clx(
-          "relative flex max-h-[90vh] w-full flex-col bg-ivory-paper shadow-[0_20px_50px_-20px_rgba(20,17,12,0.18)] transition-transform duration-500 ease-luxury motion-reduce:transition-none small:max-w-xl small:border small:border-hairline",
+          "relative flex max-h-[90vh] w-full flex-col bg-ivory-paper shadow-[0_20px_50px_-20px_rgba(17,17,17,0.18)] transition-transform duration-500 ease-luxury motion-reduce:transition-none small:max-w-xl small:border small:border-hairline",
           open ? "translate-y-0" : "translate-y-6"
         )}
       >

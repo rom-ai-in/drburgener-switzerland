@@ -23,8 +23,8 @@
     overflow: hidden;
   }
   ::selection {
-    background-color: #e9dfc7;
-    color: #1a1712;
+    background-color: #e8e8e8;
+    color: #171717;
   }
   /* anneau de focus clavier unique (souris/tactile : aucun contour) */
   a:focus-visible,
@@ -33,7 +33,7 @@
   [role="button"]:focus-visible,
   [role="option"]:focus-visible,
   [tabindex]:focus-visible {
-    outline: 1px solid #806229;
+    outline: 1px solid #5a5a5a;
     outline-offset: 3px;
   }
   :focus:not(:focus-visible) {
@@ -79,9 +79,9 @@
   select:-webkit-autofill:focus {
     /* champs ouverts (filet seul) : l'autofill ne doit ni encadrer ni
        blanchir — on garde l'encre et le fond papier de la maison */
-    -webkit-text-fill-color: #1a1712;
-    -webkit-box-shadow: 0 0 0px 1000px #fffdf8 inset;
-    caret-color: #1a1712;
+    -webkit-text-fill-color: #171717;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+    caret-color: #171717;
     transition: background-color 5000s ease-in-out 0s;
   }
 

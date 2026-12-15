@@ -43,7 +43,7 @@ export default function ConsentBanner({
       inert={hidden || undefined}
       data-testid="consent-banner"
       className={clx(
-        "fixed inset-x-0 bottom-[var(--bottom-bar,0px)] z-modal border-t border-hairline bg-ivory-paper px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-6 shadow-[0_-12px_40px_-24px_rgba(20,17,12,0.35)]",
+        "fixed inset-x-0 bottom-[var(--bottom-bar,0px)] z-modal border-t border-hairline bg-ivory-paper px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-6 shadow-[0_-12px_40px_-24px_rgba(17,17,17,0.35)]",
         "transition-[transform,opacity,bottom] duration-500 ease-luxury motion-reduce:transition-none",
         "small:inset-x-auto small:start-6 small:bottom-[calc(var(--bottom-bar,0px)+1.5rem)] small:w-[26rem] small:border small:p-7",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"

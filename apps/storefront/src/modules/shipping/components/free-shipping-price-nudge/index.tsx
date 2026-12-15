@@ -238,7 +238,7 @@ function FreeShippingPopup({
         </button>
       </div>
 
-      <div className="panel w-[min(400px,calc(100vw-2.5rem))] text-ink shadow-[0_20px_50px_-20px_rgba(20,17,12,0.18)]">
+      <div className="panel w-[min(400px,calc(100vw-2.5rem))] text-ink shadow-[0_20px_50px_-20px_rgba(17,17,17,0.18)]">
         <div className="pb-5">
           <NudgeBody cart={cart} price={price} barHeight="6px" />
         </div>

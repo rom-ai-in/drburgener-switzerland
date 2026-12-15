@@ -58,7 +58,7 @@ const SearchDrawer = ({ isOpen, close, inputRef, children }: SearchDrawerProps) 
         aria-label={t("search.title")}
         data-testid="search-drawer"
         className={clx(
-          "absolute inset-x-0 top-0 max-h-[100dvh] overflow-y-auto overscroll-contain border-b border-hairline bg-ivory-paper text-ink shadow-[0_30px_60px_-30px_rgba(20,17,12,0.25)] transition-transform duration-500 ease-luxury small:max-h-[90vh]",
+          "absolute inset-x-0 top-0 max-h-[100dvh] overflow-y-auto overscroll-contain border-b border-hairline bg-ivory-paper text-ink shadow-[0_30px_60px_-30px_rgba(17,17,17,0.25)] transition-transform duration-500 ease-luxury small:max-h-[90vh]",
           isOpen ? "translate-y-0" : "-translate-y-full"
         )}
       >

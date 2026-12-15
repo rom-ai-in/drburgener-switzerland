@@ -67,21 +67,22 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
-        // Palette canonique — contrastes WCAG AA vérifiés sur ivory/paper/deep :
-        // ink 16:1 · ink-soft 9:1 · ink-muted 5.1:1 (paper) / 4.6:1 (deep)
-        // gold-deep 5.3:1 (paper) / 4.6:1 (deep) → texte or ; gold & gold-soft
-        // = ornement uniquement (filets, puces, icônes, texte sur noir).
-        ivory: { DEFAULT: "#F8F4EC", deep: "#F1EADD", paper: "#FFFDF8" },
-        ink: { DEFAULT: "#1A1712", soft: "#45403A", muted: "#6F675A" },
-        gold: { DEFAULT: "#A8843C", deep: "#806229", soft: "#C9AD72" },
+        // Palette canonique LV — blanc + gris neutres uniquement (aucune teinte
+        // chaude). Contrastes WCAG AA sur blanc / ivory / deep :
+        // ink 17:1 · ink-soft 8.9:1 · gold-deep 6.9:1 · ink-muted 5.3:1 (4.7 sur deep)
+        // Noms historiques conservés (ivory/gold/champagne) pour ne rien casser :
+        // « gold » = gris d'accent, « ivory » = fonds blanc / gris clair.
+        ivory: { DEFAULT: "#F6F6F6", deep: "#F0F0F0", paper: "#FFFFFF" },
+        ink: { DEFAULT: "#171717", soft: "#4A4A4A", muted: "#6B6B6B" },
+        gold: { DEFAULT: "#9A9A9A", deep: "#5A5A5A", soft: "#C8C8C8" },
         // États (messages formulaires, statuts commande) — tons sourds maison
         success: { DEFAULT: "#41563F", bg: "#E9EFE6" },
         danger: { DEFAULT: "#8A3D31", bg: "#F5E8E5" },
         info: { DEFAULT: "#3C4F69", bg: "#E7ECF3" },
         warning: { DEFAULT: "#8A5C34", bg: "#F4EBE1" },
-        noir: { DEFAULT: "#14110C", soft: "#211C15" },
-        champagne: "#E9DFC7",
-        hairline: "#E2D9C8",
+        noir: { DEFAULT: "#111111", soft: "#1E1E1E" },
+        champagne: "#E8E8E8",
+        hairline: "#E5E5E5",
       },
       borderRadius: {
         none: "0px",

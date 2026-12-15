@@ -73,7 +73,7 @@ const FiltersDrawer = ({
             aria-label={t("store.refineTitle")}
             data-testid="filters-drawer"
             className={clsx(
-              "flex h-full w-full flex-col bg-ivory-paper shadow-[-24px_0_64px_-32px_rgba(20,17,12,0.16)] transition-transform ease-luxury small:w-[50vw] small:min-w-[480px] small:max-w-[720px]",
+              "flex h-full w-full flex-col bg-ivory-paper shadow-[-24px_0_64px_-32px_rgba(17,17,17,0.16)] transition-transform ease-luxury small:w-[50vw] small:min-w-[480px] small:max-w-[720px]",
               open
                 ? "translate-x-0 duration-500"
                 : "translate-x-full duration-300",
