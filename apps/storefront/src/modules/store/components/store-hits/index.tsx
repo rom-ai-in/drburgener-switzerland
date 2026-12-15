@@ -20,6 +20,7 @@ type ProductHit = Hit<
     title: string | null
     handle: string | null
     thumbnail: string | null
+    hover_image?: string | null
   } & HitPricing
 >
 
@@ -105,6 +106,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                         src={hit.thumbnail}
                         alt={hit.title || ""}
                         natural
+                        hoverSrc={hit.hover_image}
                       />
                     ) : null}
                     <div

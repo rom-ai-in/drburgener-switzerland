@@ -32,6 +32,12 @@ export default async function ProductPreview({
 }) {
   const { cheapestPrice } = getProductPrice({ product })
   const image = product.thumbnail || product.images?.[0]?.url
+  // 2e visuel au survol : 1re image de galerie distincte de la vignette
+  const hoverImage =
+    [...(product.images ?? [])]
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+      .map((i) => i.url)
+      .find((u) => u && u !== image) ?? null
 
   const caption = (
     <div className="mt-4 flex flex-col items-start gap-y-1.5">
@@ -58,7 +64,7 @@ export default async function ProductPreview({
             href={`/products/${product.handle}`}
             className="block w-full"
           >
-            <CardImage src={image || ""} alt={product.title || ""} natural />
+            <CardImage src={image || ""} alt={product.title || ""} natural hoverSrc={hoverImage} />
           </LocalizedClientLink>
           <QuickAdd handle={product.handle} />
         </div>
@@ -81,7 +87,7 @@ export default async function ProductPreview({
           className="block h-full w-full"
         >
           {image ? (
-            <CardImage src={image} alt={product.title || ""} />
+            <CardImage src={image} alt={product.title || ""} hoverSrc={hoverImage} />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
               <PlaceholderImage size={32} />

@@ -16,6 +16,8 @@ const PRODUCT_GRAPH_FIELDS = [
   "description",
   "handle",
   "thumbnail",
+  "images.url",
+  "images.rank",
   "status",
   "created_at",
   "sales_channels.id",
@@ -31,6 +33,7 @@ type ProductRow = {
   description?: string | null;
   handle?: string | null;
   thumbnail?: string | null;
+  images?: ({ url?: string | null; rank?: number | null } | null)[] | null;
   status?: string | null;
   created_at?: string | Date | null;
   deleted_at?: string | Date | null;
@@ -50,6 +53,8 @@ const productFields = search.define({
   handle: search.keyword().retrievable(),
   // Returned on hits only: never filtered, sorted or faceted on.
   thumbnail: search.keyword().retrievable(),
+  // 2e visuel des cartes au survol (1re image de galerie ≠ vignette).
+  hover_image: search.keyword().retrievable(),
   created_at: search.date().sortable().retrievable(),
   category: search.keyword().array().filterable().facetable().retrievable(),
   labels: search.keyword().array().filterable().facetable().retrievable(),
@@ -81,6 +86,13 @@ function toDocument(
     .map((salesChannel) => salesChannel?.id?.trim())
     .filter((id): id is string => Boolean(id));
 
+  const hoverImage =
+    (product.images ?? [])
+      .filter((image): image is { url?: string | null; rank?: number | null } => Boolean(image?.url))
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+      .map((image) => image.url as string)
+      .find((url) => url !== product.thumbnail) ?? null;
+
   return {
     id: product.id,
     status: product.status ?? null,
@@ -89,6 +101,7 @@ function toDocument(
     description: product.description ?? null,
     handle: product.handle ?? null,
     thumbnail: product.thumbnail ?? null,
+    hover_image: hoverImage,
     created_at: product.created_at ?? null,
     category,
     labels,

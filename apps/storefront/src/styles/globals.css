@@ -162,6 +162,17 @@
     @apply inline-flex min-h-[32px] items-center gap-x-2 text-xs font-medium uppercase tracking-caps text-ink underline decoration-ink decoration-1 underline-offset-[7px] transition-colors duration-200 hover:text-gold-deep hover:decoration-gold-deep;
   }
 
+  /* Signature manuscrite (PNG détouré) teintée par la couleur de fond :
+     bg-gold-deep, bg-ivory… — un seul fichier pour fonds clairs et sombres */
+  .signature {
+    -webkit-mask: url("/media/2024/04/pauline-burgener-signature.webp") no-repeat left center / contain;
+    mask: url("/media/2024/04/pauline-burgener-signature.webp") no-repeat left center / contain;
+  }
+  [dir="rtl"] .signature {
+    -webkit-mask-position: right center;
+    mask-position: right center;
+  }
+
   /* ── Surfaces ────────────────────────────────────────────────────────
      Toute surface teintée ou encadrée porte un padding interne : jamais de
      texte collé au bord. panel = carte de contenu ; panel-quiet = encart. */

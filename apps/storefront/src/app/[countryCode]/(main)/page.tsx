@@ -12,6 +12,11 @@ import { toJsonLd } from "@lib/util/product-structured-data"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@lib/util/site"
 import { buildRegionsReturnPolicies } from "@lib/util/store-policies"
 import { Reveal, RevealGroup } from "@modules/common/components/reveal"
+import FounderLetter from "@modules/home/components/founder-letter"
+import GoodSkincare from "@modules/home/components/good-skincare"
+import MaisonWorld from "@modules/home/components/maison-world"
+import PressStrip from "@modules/home/components/press-strip"
+import TreatmentFilms from "@modules/home/components/treatment-films"
 
 export const dynamic = "force-dynamic"
 
@@ -41,30 +46,6 @@ export async function generateMetadata(props: {
   }
 }
 
-const DESTINATIONS = [
-  {
-    eyebrowKey: "home.dest.gifts.eyebrow",
-    titleKey: "home.dest.gifts.title",
-    ctaKey: "home.dest.gifts.cta",
-    href: "/categories/gifts",
-    img: "/media/2024/05/Essential-Collection-2.webp",
-  },
-  {
-    eyebrowKey: "home.dest.face.eyebrow",
-    titleKey: "home.dest.face.title",
-    ctaKey: "home.dest.face.cta",
-    href: "/categories/face",
-    img: "/media/2026/05/Diamond-Glow-Serum.webp",
-  },
-  {
-    eyebrowKey: "home.dest.solutions.eyebrow",
-    titleKey: "home.dest.solutions.title",
-    ctaKey: "home.dest.solutions.cta",
-    href: "/categories/skincare-solutions",
-    img: "/media/2024/05/New-13.webp",
-  },
-]
-
 // Consultation à la clinique (Rue du Midi, Lausanne) — photo réelle de la maison
 const MAISON_IMG =
   "https://drburgener.com/wp-content/uploads/2024/05/CliniqueBurgener-43-1-scaled.jpg"
@@ -87,9 +68,6 @@ const CAMPAIGN = [
     img: "/media/2026/12/TIMERENEW10.webp",
   },
 ]
-
-const CRAFT_IMG =
-  "/media/2026/05/My-skin-x-caroline-1-2000x1792.webp"
 
 export default async function Home(props: {
   params: Promise<{ countryCode: string }>
@@ -164,57 +142,7 @@ export default async function Home(props: {
         </div>
       </section>
 
-      {/* ── Explore the maison ── */}
-      <section className="section bg-ivory-deep">
-        <div className="content-container">
-          <Reveal className="mb-11 text-center">
-            <p className="t-eyebrow mb-4">
-              {t("home.destinations.eyebrow")}
-            </p>
-            <h2 className="t-section-title">
-              {t("home.destinations.title")}
-            </h2>
-          </Reveal>
-          <RevealGroup className="grid grid-cols-1 gap-5 small:grid-cols-3">
-            {DESTINATIONS.map((d) => (
-              <LocalizedClientLink
-                key={d.href}
-                href={d.href}
-                className="group relative block overflow-hidden"
-              >
-                <div className="relative aspect-[3/4] w-full">
-                  <Image
-                    src={d.img}
-                    alt={t(d.titleKey)}
-                    fill
-                    quality={75}
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-900 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-noir/15 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-7 text-left">
-                    <p className="text-2xs font-medium uppercase tracking-caps-lg text-gold-soft">
-                      {t(d.eyebrowKey)}
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl font-light text-ivory small:text-3xl">
-                      {t(d.titleKey)}
-                    </h3>
-                    <p className="mt-3 flex items-center gap-2 text-2xs font-medium uppercase tracking-caps text-ivory/85">
-                      {t(d.ctaKey)}
-                      <span
-                        aria-hidden="true"
-                        className="transition-transform duration-300 group-hover:translate-x-1"
-                      >
-                        →
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </LocalizedClientLink>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
+      <GoodSkincare />
 
       {/* ── The Collection ── */}
       <section className="section bg-ivory">
@@ -248,6 +176,10 @@ export default async function Home(props: {
           </RevealGroup>
         </div>
       </section>
+
+      <FounderLetter />
+
+      <TreatmentFilms />
 
       {/* ── The Campaign — triptyque lifestyle ── */}
       <section className="section bg-ivory-deep" data-testid="campaign-section">
@@ -287,42 +219,6 @@ export default async function Home(props: {
         </div>
       </section>
 
-      {/* ── The Savoir-faire ── */}
-      <section className="section bg-ivory" data-testid="savoir-faire-section">
-        <div className="content-container">
-          <RevealGroup className="grid grid-cols-1 items-center gap-12 small:grid-cols-2 small:gap-16">
-            <div className="relative aspect-[10/9] w-full overflow-hidden">
-              <Image
-                src={CRAFT_IMG}
-                alt={t("home.alt.craft")}
-                fill
-                quality={75}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <p className="t-eyebrow mb-5 flex items-center gap-3">
-                <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
-                {t("home.craft.eyebrow")}
-              </p>
-              <h2 className="t-section-title">
-                {t("home.craft.title")}
-              </h2>
-              <p className="mt-6 max-w-md t-body">
-                {t("home.craft.copy")}
-              </p>
-              <LocalizedClientLink
-                href="/categories/luxurious-vitamin-c-radiance-skincare"
-                className={buttonVariants({ variant: "secondary", className: "mt-10" })}
-              >
-                {t("home.craft.cta")}
-              </LocalizedClientLink>
-            </div>
-          </RevealGroup>
-        </div>
-      </section>
-
       {/* ── The Burgener Clinic ── */}
       <section className="section bg-noir text-ivory">
         <div className="content-container">
@@ -358,6 +254,10 @@ export default async function Home(props: {
           </RevealGroup>
         </div>
       </section>
+
+      <MaisonWorld />
+
+      <PressStrip />
     </>
   )
 }

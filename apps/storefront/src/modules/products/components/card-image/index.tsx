@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import PlaceholderImage from "@modules/common/icons/placeholder-image"
 
@@ -20,13 +20,29 @@ export default function CardImage({
   src,
   alt,
   natural = false,
+  hoverSrc,
 }: {
   src: string
   alt: string
   /** Ratio naturel pleine largeur — grille LV « collée », jamais coupée. */
   natural?: boolean
+  /**
+   * Deuxième visuel montré au survol (comme le shop actuel : 1re image de
+   * la galerie, fondu 600 ms). Uniquement sur les appareils à pointeur
+   * (hover:hover) — jamais chargé sur mobile.
+   */
+  hoverSrc?: string | null
 }) {
   const [failed, setFailed] = useState(false)
+  const [canHover, setCanHover] = useState(false)
+  const [hoverReady, setHoverReady] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)")
+    const sync = () => setCanHover(mq.matches)
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
   // fondu d'apparition au chargement (pas d'image qui « claque ») ; une
   // image déjà en cache (complete avant hydratation) est montrée d'emblée
   const [loaded, setLoaded] = useState(false)
@@ -46,7 +62,7 @@ export default function CardImage({
     )
   }
 
-  return (
+  const main = (
     <img
       src={src}
       alt={alt}
@@ -64,5 +80,38 @@ export default function CardImage({
         loaded ? "opacity-100" : "opacity-0",
       ].join(" ")}
     />
+  )
+
+  if (!hoverSrc || hoverSrc === src || !canHover) return main
+
+  const hover = (
+    <img
+      src={hoverSrc}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      onLoad={() => setHoverReady(true)}
+      data-hover-img
+      className={[
+        "pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-600 ease-luxury",
+        hoverReady && loaded ? "group-hover:opacity-100" : "",
+      ].join(" ")}
+    />
+  )
+
+  // en mode « natural » l'image principale donne la hauteur : la 2e se pose
+  // par-dessus dans le même cadre ; sinon le parent est déjà positionné.
+  return natural ? (
+    <div className="relative">
+      {main}
+      {hover}
+    </div>
+  ) : (
+    <>
+      {main}
+      {hover}
+    </>
   )
 }
