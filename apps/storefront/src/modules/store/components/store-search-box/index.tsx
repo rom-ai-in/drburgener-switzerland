@@ -54,7 +54,7 @@ const StoreSearchBox = () => {
         }}
         placeholder={t("common.searchPlaceholder")}
         aria-label={t("common.search")}
-        className="w-full bg-transparent py-2 text-[0.85rem] tracking-[0.01em] text-ink outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
+        className="w-full bg-transparent py-2 text-sm tracking-[0.01em] text-ink outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
         data-testid="store-search-input"
       />
       {inputValue && (

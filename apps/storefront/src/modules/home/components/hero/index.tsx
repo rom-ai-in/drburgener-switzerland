@@ -31,14 +31,14 @@ const Hero = async () => {
 
         {/* ── Zone texte : surface ivoire dédiée, toujours lisible ── */}
         <div className="order-2 flex items-center small:order-1">
-          <div className="mx-auto w-full max-w-[600px] px-6 py-14 small:px-12 small:py-20 lg:px-16">
-            <p className="mb-6 flex items-center gap-4 text-[0.66rem] font-medium uppercase tracking-[0.34em] text-gold-deep">
+          <div className="mx-auto w-full max-w-[600px] px-6 py-14 small:px-12 small:py-20 small:px-16">
+            <p className="mb-6 flex items-center gap-4 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
               <span className="h-px w-9 bg-gold-soft" aria-hidden="true" />
               {t("hero.eyebrow")}
             </p>
 
             <h1
-              className="font-display text-[2.5rem] font-light leading-[1.08] tracking-tight text-ink small:text-[3.4rem] lg:text-6xl"
+              className="font-display text-display-sm font-light leading-[1.08] tracking-tight text-ink small:text-display-lg small:text-6xl"
               data-testid="hero-title"
             >
               {t("hero.titlePre")}
@@ -46,28 +46,28 @@ const Hero = async () => {
               {t("hero.titlePost")}
             </h1>
 
-            <p className="mt-7 max-w-[46ch] text-[0.95rem] font-light leading-relaxed text-ink-soft">
+            <p className="mt-7 max-w-[46ch] text-body font-light leading-relaxed text-ink-soft">
               {t("hero.copy")}
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <LocalizedClientLink
                 href="/store"
-                className="inline-flex min-h-[48px] items-center justify-center border border-ink bg-ink px-9 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ivory-paper transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
+                className="inline-flex min-h-[48px] items-center justify-center border border-ink bg-ink px-9 text-2xs font-medium uppercase tracking-caps text-ivory-paper transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
                 data-testid="hero-cta-shop"
               >
                 {t("hero.ctaShop")}
               </LocalizedClientLink>
               <LocalizedClientLink
                 href="/contact"
-                className="inline-flex min-h-[48px] items-center justify-center border border-ink/25 bg-transparent px-9 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:border-gold-deep hover:text-gold-deep"
+                className="inline-flex min-h-[48px] items-center justify-center border border-ink/25 bg-transparent px-9 text-2xs font-medium uppercase tracking-caps text-ink transition-colors duration-300 hover:border-gold-deep hover:text-gold-deep"
                 data-testid="hero-cta-clinic"
               >
                 {t("home.clinic.eyebrow")}
               </LocalizedClientLink>
             </div>
 
-            <p className="mt-12 text-[0.6rem] uppercase tracking-[0.24em] text-ink-muted">
+            <p className="mt-12 text-2xs uppercase tracking-caps-lg text-ink-muted">
               {t("hero.trust")}
             </p>
           </div>

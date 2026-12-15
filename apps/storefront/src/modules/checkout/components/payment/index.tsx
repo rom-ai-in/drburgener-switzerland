@@ -171,7 +171,7 @@ const Payment = ({
 
           {paidByGiftcard && (
             <div className="flex flex-col w-1/3">
-              <Text className="text-[0.95rem] font-medium text-ink mb-1">
+              <Text className="text-body font-medium text-ink mb-1">
                 {t("checkout.paymentMethod")}
               </Text>
               <Text
@@ -209,7 +209,7 @@ const Payment = ({
           {cart && paymentReady && activeSession ? (
             <div className="flex items-start gap-x-1 w-full">
               <div className="flex flex-col w-1/3">
-                <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                <Text className="text-body font-medium text-ink mb-1">
                   {t("checkout.paymentMethod")}
                 </Text>
                 <Text
@@ -221,7 +221,7 @@ const Payment = ({
                 </Text>
               </div>
               <div className="flex flex-col w-1/3">
-                <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                <Text className="text-body font-medium text-ink mb-1">
                   {t("checkout.paymentDetails")}
                 </Text>
                 <div
@@ -239,7 +239,7 @@ const Payment = ({
             </div>
           ) : paidByGiftcard ? (
             <div className="flex flex-col w-1/3">
-              <Text className="text-[0.95rem] font-medium text-ink mb-1">
+              <Text className="text-body font-medium text-ink mb-1">
                 {t("checkout.paymentMethod")}
               </Text>
               <Text

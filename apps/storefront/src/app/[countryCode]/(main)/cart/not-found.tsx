@@ -20,7 +20,7 @@ export default async function NotFound() {
       </p>
       <Link
         href="/"
-        className="border-b border-ink pb-1 text-[0.7rem] uppercase tracking-[0.25em] text-ink transition-colors duration-200 hover:border-gold-soft hover:text-gold-deep"
+        className="border-b border-ink pb-1 text-2xs uppercase tracking-caps-lg text-ink transition-colors duration-200 hover:border-gold-soft hover:text-gold-deep"
       >
         {t("notfound.cta")}
       </Link>

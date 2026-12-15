@@ -263,7 +263,7 @@ const fr: Record<string, string> = {
   // ── Cart ──
   "cart.eyebrow": "Dr Burgener Switzerland",
   "cart.title": "Votre panier",
-  "cart.itemsIn": "{count} article{s} dans votre panier",
+  "cart.itemsIn": "{count} articles dans votre panier",
   "cart.item": "article",
   "cart.items": "articles",
   "cart.empty.title": "Votre panier attend son premier trésor",
@@ -459,6 +459,11 @@ const fr: Record<string, string> = {
   "checkout.backToCart": "Retour au panier",
   "checkout.back": "Retour",
   "checkout.contact": "Contact",
+  "store.productsCount_one": "{count} produit",
+  "cart.itemsIn_one": "{count} article dans votre panier",
+  "search.results_one": "{count} résultat",
+  "account.pieces_one": "{count} pièce",
+  "cart.unit": "unité",
 }
 
 export default fr

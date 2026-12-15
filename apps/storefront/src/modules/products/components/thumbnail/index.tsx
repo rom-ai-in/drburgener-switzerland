@@ -1,6 +1,7 @@
-import { Container, clx } from "@modules/common/components/ui"
-import Image from "next/image"
-import React from "react"
+"use client"
+
+import { clx } from "@modules/common/components/ui"
+import React, { useState } from "react"
 
 import PlaceholderImage from "@modules/common/icons/placeholder-image"
 
@@ -14,6 +15,11 @@ type ThumbnailProps = {
   "data-testid"?: string
 }
 
+/**
+ * Vignette produit canonique (panier, tiroir, commandes) : cadre carré net,
+ * fond papier + filet hairline, packshot en `contain` (jamais coupé), sans
+ * ombre ni arrondi. <img> natif eager : fiable dans les tiroirs/portails.
+ */
 const Thumbnail: React.FC<ThumbnailProps> = ({
   thumbnail,
   images,
@@ -24,16 +30,17 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   "data-testid": dataTestid,
 }) => {
   const initialImage = thumbnail || images?.[0]?.url
+  const [failed, setFailed] = useState(false)
 
   return (
-    <Container
+    <div
       className={clx(
-        "relative w-full overflow-hidden p-4 bg-ivory-deep shadow-elevation-card-rest rounded-large group-hover:shadow-elevation-card-hover transition-shadow ease-in-out duration-150",
+        "relative w-full overflow-hidden border border-hairline bg-ivory-paper",
         className,
         {
           "aspect-[11/14]": isFeatured,
           "aspect-[9/16]": !isFeatured && size !== "square",
-          "aspect-[1/1]": size === "square",
+          "aspect-square": size === "square",
           "w-[180px]": size === "small",
           "w-[290px]": size === "medium",
           "w-[440px]": size === "large",
@@ -42,29 +49,22 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
       )}
       data-testid={dataTestid}
     >
-      <ImageOrPlaceholder image={initialImage} size={size} alt={alt} />
-    </Container>
-  )
-}
-
-const ImageOrPlaceholder = ({
-  image,
-  size,
-  alt,
-}: Pick<ThumbnailProps, "size" | "alt"> & { image?: string }) => {
-  return image ? (
-    <Image
-      src={image}
-      alt={alt ?? ""}
-      className="absolute inset-0 object-contain object-center p-2"
-      draggable={false}
-      quality={50}
-      sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
-      fill
-    />
-  ) : (
-    <div className="w-full h-full absolute inset-0 flex items-center justify-center">
-      <PlaceholderImage size={size === "small" ? 16 : 24} />
+      {initialImage && !failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={initialImage}
+          alt={alt}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-contain object-center"
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center text-ink-muted">
+          <PlaceholderImage size={size === "small" ? 16 : 24} />
+        </div>
+      )}
     </div>
   )
 }

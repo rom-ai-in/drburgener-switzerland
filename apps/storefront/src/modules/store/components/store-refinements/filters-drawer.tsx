@@ -90,10 +90,10 @@ const FiltersDrawer = ({
             {/* en-tête éditorial */}
             <div className="flex items-start justify-between border-b border-hairline px-8 py-7 small:px-12">
               <div>
-                <p className="text-[0.58rem] font-semibold uppercase tracking-[0.34em] text-gold-deep">
+                <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
                   {t("store.eyebrow")}
                 </p>
-                <h2 className="mt-2 font-display text-[1.45rem] font-light leading-tight text-ink">
+                <h2 className="mt-2 font-display text-2xl font-light leading-tight text-ink">
                   {t("store.refineTitle")}
                 </h2>
               </div>
@@ -112,7 +112,7 @@ const FiltersDrawer = ({
             {/* corps — tri (mobile) puis filtres */}
             <div className="flex-1 overflow-y-auto px-8 pb-12 no-scrollbar small:px-12">
               <div className="border-b border-hairline py-6 small:hidden">
-                <span className="mb-4 block text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+                <span className="mb-4 block text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
                   {t("store.sortBy")}
                 </span>
                 <SortButtons currencyCode={currencyCode} />
@@ -127,7 +127,7 @@ const FiltersDrawer = ({
                   type="button"
                   onClick={clearAll}
                   data-testid="clear-all-button"
-                  className="h-12 shrink-0 border border-hairline px-5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
+                  className="h-12 shrink-0 border border-hairline px-5 text-2xs font-medium uppercase tracking-caps text-ink-soft transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
                 >
                   {t("common.clearAll")}
                 </button>
@@ -136,7 +136,7 @@ const FiltersDrawer = ({
                 type="button"
                 onClick={onClose}
                 data-testid="apply-filters-button"
-                className="flex h-12 flex-1 items-center justify-center bg-noir text-[0.68rem] font-medium uppercase tracking-[0.24em] text-champagne transition-colors duration-200 hover:bg-gold-deep"
+                className="flex h-12 flex-1 items-center justify-center bg-noir text-2xs font-medium uppercase tracking-caps-lg text-champagne transition-colors duration-200 hover:bg-gold-deep"
               >
                 {nbHits === null
                   ? t("store.viewResults")

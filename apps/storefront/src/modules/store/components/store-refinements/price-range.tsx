@@ -49,7 +49,7 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
 
   return (
     <div className={clsx(SECTION, "flex flex-col gap-y-4")}>
-      <span className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+      <span className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
         {t("store.price")}
       </span>
 
@@ -81,10 +81,10 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
         </Slider.Root>
 
         <div className="flex items-center justify-between">
-          <span className="text-[0.75rem] tabular-nums text-ink">
+          <span className="text-xs tabular-nums text-ink">
             {format(value[0])}
           </span>
-          <span className="text-[0.75rem] tabular-nums text-ink">
+          <span className="text-xs tabular-nums text-ink">
             {format(value[1])}
           </span>
         </div>

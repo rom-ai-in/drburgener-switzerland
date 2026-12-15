@@ -8,7 +8,7 @@ const inputCls =
   "w-full border-b border-hairline bg-transparent py-3 text-sm text-ink placeholder:text-ink-muted/60 transition-colors duration-300 focus:border-gold-deep focus:outline-none"
 
 const labelCls =
-  "mb-1 block text-[10px] uppercase tracking-[0.24em] text-ink-muted"
+  "mb-1 block text-2xs uppercase tracking-caps-lg text-ink-muted"
 
 export default function ContactForm() {
   const t = useT()
@@ -62,7 +62,7 @@ export default function ContactForm() {
       </div>
       <button
         type="submit"
-        className="cursor-pointer bg-ink px-9 py-3.5 text-[10px] uppercase tracking-[0.28em] text-ivory transition-colors duration-300 hover:bg-gold-deep"
+        className="cursor-pointer bg-ink px-9 py-3.5 text-2xs uppercase tracking-caps-lg text-ivory transition-colors duration-300 hover:bg-gold-deep"
       >
         {t("contact.send")}
       </button>

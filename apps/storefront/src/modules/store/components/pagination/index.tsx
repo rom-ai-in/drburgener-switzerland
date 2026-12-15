@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation"
  * Pagination serveur (catégories / collections) — modèle Louis Vuitton :
  * chevrons fins ‹ › + numéros de page en texte pur, page active = or
  * souligné fin. Préserve les autres paramètres d'URL (?sortBy,
- * ?optionValueIds…). Les tokens starter (font-display text-2xl font-light-plus, text-ink-*)
+ * ?optionValueIds…). Les tokens starter (font-display text-2xl font-light, text-ink-*)
  * sont supprimés.
  */
 export function Pagination({
@@ -41,7 +41,7 @@ export function Pagination({
       aria-current={isCurrent ? "page" : undefined}
       data-testid="pagination-page"
       className={clx(
-        "flex h-11 min-w-[2.75rem] items-center justify-center px-1.5 text-[0.85rem] tracking-[0.08em] transition-colors duration-200",
+        "flex h-11 min-w-[2.75rem] items-center justify-center px-1.5 text-sm tracking-caps-sm transition-colors duration-200",
         isCurrent
           ? "font-medium text-gold-deep underline decoration-gold-soft underline-offset-[6px]"
           : "text-ink-soft hover:text-gold-deep"
@@ -54,7 +54,7 @@ export function Pagination({
   const ellipsis = (key: string) => (
     <span
       key={key}
-      className="flex h-11 cursor-default items-center px-1 text-[0.8rem] text-ink-muted"
+      className="flex h-11 cursor-default items-center px-1 text-meta text-ink-muted"
     >
       …
     </span>

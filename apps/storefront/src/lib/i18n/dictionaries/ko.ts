@@ -459,6 +459,7 @@ const ko: Record<string, string> = {
   "checkout.backToCart": "장바구니로 돌아가기",
   "checkout.back": " 돌아가기",
   "checkout.contact": "연락처",
+  "cart.unit": "개",
 }
 
 export default ko

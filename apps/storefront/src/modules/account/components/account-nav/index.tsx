@@ -33,7 +33,7 @@ const AccountNav = ({
         {route !== `/${countryCode}/account` ? (
           <LocalizedClientLink
             href="/account"
-            className="flex items-center gap-x-2 py-2 text-[0.8rem] uppercase tracking-[0.18em] text-ink-soft"
+            className="flex items-center gap-x-2 py-2 text-meta uppercase tracking-caps text-ink-soft"
             data-testid="account-main-link"
           >
             <>
@@ -44,19 +44,19 @@ const AccountNav = ({
         ) : (
           <>
             <div className="mb-6 px-8">
-              <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+              <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
                 {t("account.myAccount")}
               </span>
               <p className="mt-1 font-display text-xl font-light text-ink">
                 {t("account.hello", { name: customer?.first_name ?? "" })}
               </p>
             </div>
-            <div className="text-[0.95rem]">
+            <div className="text-body">
               <ul>
                 <li>
                   <LocalizedClientLink
                     href="/account/profile"
-                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-[0.8rem] uppercase tracking-[0.16em] text-ink-soft"
+                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-soft"
                     data-testid="profile-link"
                   >
                     <>
@@ -71,7 +71,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/addresses"
-                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-[0.8rem] uppercase tracking-[0.16em] text-ink-soft"
+                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-soft"
                     data-testid="addresses-link"
                   >
                     <>
@@ -86,7 +86,7 @@ const AccountNav = ({
                 <li>
                   <LocalizedClientLink
                     href="/account/orders"
-                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-[0.8rem] uppercase tracking-[0.16em] text-ink-soft"
+                    className="flex items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-soft"
                     data-testid="orders-link"
                   >
                     <div className="flex items-center gap-x-3">
@@ -99,7 +99,7 @@ const AccountNav = ({
                 <li>
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between border-b border-hairline px-8 py-4 text-[0.8rem] uppercase tracking-[0.16em] text-ink-muted"
+                    className="flex w-full items-center justify-between border-b border-hairline px-8 py-4 text-meta uppercase tracking-caps text-ink-muted"
                     onClick={handleLogout}
                     data-testid="logout-button"
                   >
@@ -120,7 +120,7 @@ const AccountNav = ({
       <div className="hidden small:block" data-testid="account-nav">
         <div>
           <div className="pb-7">
-            <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+            <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
               {t("account.myAccount")}
             </span>
             <p className="mt-2 font-display text-xl font-light text-ink">
@@ -168,7 +168,7 @@ const AccountNav = ({
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex items-center gap-x-3 py-4 text-[0.8rem] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-gold-deep"
+                className="flex items-center gap-x-3 py-4 text-meta uppercase tracking-caps text-ink-muted transition-colors hover:text-gold-deep"
                 data-testid="logout-button"
               >
                 <ArrowRightOnRectangle size={16} />
@@ -202,7 +202,7 @@ const AccountNavLink = ({
     <LocalizedClientLink
       href={href}
       className={clx(
-        "flex items-center py-4 text-[0.8rem] uppercase tracking-[0.16em] transition-colors",
+        "flex items-center py-4 text-meta uppercase tracking-caps transition-colors",
         active ? "text-gold-deep" : "text-ink-soft hover:text-gold-deep"
       )}
       data-testid={dataTestId}

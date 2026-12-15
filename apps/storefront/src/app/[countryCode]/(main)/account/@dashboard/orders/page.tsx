@@ -22,7 +22,7 @@ export default async function Orders() {
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-10">
-        <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+        <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
           {t("account.orders.eyebrow")}
         </span>
         <h1 className="mt-3 font-display text-4xl font-light text-ink">

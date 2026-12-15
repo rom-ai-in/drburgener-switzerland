@@ -53,7 +53,7 @@ export default async function CategoryTemplate({
       {/* ── En-tête éditorial ── */}
       <div className="mb-10 border-b border-hairline pb-7">
         {parents.length > 0 && (
-          <div className="mb-3 flex flex-row items-center gap-2 text-[0.66rem] uppercase tracking-[0.16em] text-ink-muted">
+          <div className="mb-3 flex flex-row items-center gap-2 text-2xs uppercase tracking-caps text-ink-muted">
             {parents.map((parent) => (
               <span key={parent.id} className="flex items-center gap-2">
                 <LocalizedClientLink

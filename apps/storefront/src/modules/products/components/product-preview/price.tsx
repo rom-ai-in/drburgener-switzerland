@@ -10,7 +10,7 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
     <span className="flex items-baseline gap-2 whitespace-nowrap">
       {price.price_type === "sale" && (
         <span
-          className="text-[0.78rem] font-light text-ink-muted line-through"
+          className="text-meta font-light text-ink-muted line-through"
           data-testid="original-price"
         >
           {price.original_price}
@@ -18,7 +18,7 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
       )}
       <span
         className={clx(
-          "text-[0.88rem] font-light tracking-[0.04em]",
+          "text-sm font-light tracking-[0.04em]",
           price.price_type === "sale" ? "text-gold-deep" : "text-ink"
         )}
         data-testid="price"

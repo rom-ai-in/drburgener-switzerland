@@ -67,7 +67,7 @@ export default function ProductPrice({
         </>
       )}
       <span
-        className="mt-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-muted"
+        className="mt-1.5 text-2xs font-medium uppercase tracking-caps text-ink-muted"
         data-testid="product-vat-note"
       >
         {t("pdp.vatNote", {

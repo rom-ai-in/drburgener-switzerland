@@ -2,7 +2,6 @@ import ItemsTemplate from "./items"
 import Summary from "./summary"
 import EmptyCartMessage from "../components/empty-cart-message"
 import SignInPrompt from "../components/sign-in-prompt"
-import Divider from "@modules/common/components/divider"
 import { getServerT } from "@lib/i18n/server"
 import { HttpTypes } from "@medusajs/types"
 
@@ -13,54 +12,36 @@ const CartTemplate = async ({
   cart: HttpTypes.StoreCart | null
   customer: HttpTypes.StoreCustomer | null
 }) => {
-  const itemCount = cart?.items?.length ?? 0
+  const itemCount =
+    cart?.items?.reduce((acc, item) => acc + item.quantity, 0) ?? 0
   const t = await getServerT()
 
   return (
-    <div className="py-12 sm:py-16">
-      <div className="content-container" data-testid="cart-container">
-        {cart?.items?.length ? (
-          <>
-            <div className="mb-10 sm:mb-14">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
-                {t("cart.eyebrow")}
-              </p>
-              <h1 className="mt-3 font-display text-4xl font-light tracking-tight text-ink sm:text-5xl">
-                {t("cart.title")}
-              </h1>
-              <p className="mt-2 text-sm text-ink-muted">
-                {t("cart.itemsIn", { count: itemCount })}
-              </p>
+    <div className="content-container" data-testid="cart-container">
+      {cart?.items?.length ? (
+        <>
+          <header className="page-header">
+            <p className="t-eyebrow">{t("cart.eyebrow")}</p>
+            <h1 className="mt-4 t-page-title">{t("cart.title")}</h1>
+            <p className="mt-3 t-meta">
+              {t("cart.itemsIn", { count: itemCount })}
+            </p>
+          </header>
+          <div className="grid grid-cols-1 gap-y-12 pb-16 small:grid-cols-[minmax(0,1fr)_400px] small:gap-x-16 small:pb-24">
+            <div className="flex min-w-0 flex-col gap-y-10">
+              <ItemsTemplate cart={cart} />
+              {!customer && <SignInPrompt />}
             </div>
-            <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-16">
-              <div className="flex flex-col py-6 gap-y-6">
-                {!customer && (
-                  <>
-                    <SignInPrompt />
-                    <Divider />
-                  </>
-                )}
-                <ItemsTemplate cart={cart} />
+            <aside className="relative">
+              <div className="small:sticky small:top-32">
+                {cart.region && <Summary cart={cart} />}
               </div>
-              <div className="relative">
-                <div className="flex flex-col gap-y-8 sticky top-12">
-                  {cart && cart.region && (
-                    <>
-                      <div className="py-6">
-                        <Summary cart={cart} />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </>
-        ) : (
-          <div>
-            <EmptyCartMessage />
+            </aside>
           </div>
-        )}
-      </div>
+        </>
+      ) : (
+        <EmptyCartMessage />
+      )}
     </div>
   )
 }

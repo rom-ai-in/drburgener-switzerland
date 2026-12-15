@@ -57,7 +57,7 @@ const OptionsPicker = ({
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex items-center justify-between px-1">
-        <span className="text-[0.62rem] font-medium uppercase tracking-[0.28em] text-gold-deep">
+        <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
           Options
         </span>
       </div>
@@ -106,10 +106,10 @@ const OptionsPicker = ({
               <Accordion.Header>
                 <Accordion.Trigger className="flex w-full items-center justify-between py-3 text-left">
                   <div className="flex items-center gap-2">
-                    <span className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink">
+                    <span className="text-2xs font-medium uppercase tracking-caps text-ink">
                       {option.title || "Option"}
                     </span>
-                    <span className="text-[0.7rem] text-ink-muted">
+                    <span className="text-2xs text-ink-muted">
                       ({selectedCount})
                     </span>
                   </div>
@@ -135,7 +135,7 @@ const OptionsPicker = ({
                         key={value.id}
                         onClick={() => toggleValue(value.id)}
                         className={clsx(
-                          "flex h-10 items-center border px-4 text-[0.75rem] transition-colors duration-150",
+                          "flex h-10 items-center border px-4 text-xs transition-colors duration-150",
                           {
                             "border-gold-deep bg-ivory-deep text-gold-deep":
                               isSelected,

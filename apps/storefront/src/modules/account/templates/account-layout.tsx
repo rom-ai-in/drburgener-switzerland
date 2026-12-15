@@ -27,7 +27,7 @@ const AccountLayout: React.FC<AccountLayoutProps> = ({
         {/* Client advisory */}
         <div className="mt-16 flex flex-col gap-y-6 border-t border-hairline pt-10 small:flex-row small:items-center small:justify-between">
           <div className="max-w-md">
-            <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+            <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
               Client Advisory
             </span>
             <h3 className="mt-3 font-display text-2xl font-light text-ink">

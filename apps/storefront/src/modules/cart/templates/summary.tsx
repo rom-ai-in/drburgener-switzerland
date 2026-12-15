@@ -1,9 +1,8 @@
 "use client"
 
-import { Button, Heading } from "@modules/common/components/ui"
+import { buttonVariants } from "@modules/common/components/ui"
 
 import CartTotals from "@modules/common/components/cart-totals"
-import Divider from "@modules/common/components/divider"
 import DiscountCode from "@modules/checkout/components/discount-code"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useT } from "@lib/i18n"
@@ -23,6 +22,7 @@ function getCheckoutStep(cart: HttpTypes.StoreCart) {
   }
 }
 
+/** Récapitulatif panier — surface teintée unique, un seul filet (avant le total). */
 const Summary = ({ cart }: SummaryProps) => {
   const t = useT()
   const step = getCheckoutStep(cart)
@@ -35,29 +35,29 @@ const Summary = ({ cart }: SummaryProps) => {
   ]
 
   return (
-    <div className="flex flex-col gap-y-4">
-      <Heading level="h2" className="text-[2rem] leading-[2.75rem]">
-        {t("cart.summary")}
-      </Heading>
-      <DiscountCode cart={cart} />
-      <Divider />
-      <CartTotals totals={cart} />
+    <div className="panel-quiet flex flex-col" data-testid="cart-summary">
+      <h2 className="t-block-title">{t("cart.summary")}</h2>
+      <div className="mt-6">
+        <CartTotals totals={cart} />
+      </div>
       <LocalizedClientLink
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
+        className={buttonVariants({ size: "medium", className: "mt-8 w-full" })}
       >
-        <Button className="w-full h-11 text-[0.8rem] uppercase tracking-[0.14em]">
-          {t("common.checkout")}
-        </Button>
+        {t("common.checkout")}
       </LocalizedClientLink>
-      <ul className="mt-2 flex flex-col gap-y-3 border-t border-hairline pt-6">
+      <div className="mt-6">
+        <DiscountCode cart={cart} />
+      </div>
+      <ul className="mt-6 flex flex-col gap-y-3 border-t border-hairline pt-6">
         {reassurances.map((line) => (
           <li
             key={line}
-            className="flex items-start gap-x-3 text-[0.8rem] leading-snug text-ink-soft"
+            className="flex items-start gap-x-3 text-meta leading-snug text-ink-soft"
           >
             <span
-              className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold"
+              className="mt-[0.45rem] h-1 w-1 shrink-0 rounded-full bg-gold"
               aria-hidden
             />
             {line}

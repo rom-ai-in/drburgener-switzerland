@@ -1,7 +1,8 @@
 "use client"
 
-import { Table, Text, clx } from "@modules/common/components/ui"
+import { clx } from "@modules/common/components/ui"
 import { updateLineItem } from "@lib/data/cart"
+import { useT } from "@lib/i18n"
 import { HttpTypes } from "@medusajs/types"
 import CartItemSelect from "@modules/cart/components/cart-item-select"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -20,7 +21,13 @@ type ItemProps = {
   currencyCode: string
 }
 
+/**
+ * Ligne panier canonique (liste, pas de tableau — lisible à 320 px) :
+ * vignette carrée | titre + variante + prix | quantité + retrait.
+ * `preview` = version compacte du récapitulatif checkout.
+ */
 const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
+  const t = useT()
   const [updating, setUpdating] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -40,104 +47,109 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       })
   }
 
-  // TODO: Update this to grab the actual max inventory
-  const maxQtyFromInventory = 10
-  const maxQuantity = item.variant?.manage_inventory ? 10 : maxQtyFromInventory
+  const maxQuantity = 10
+  const isPreview = type === "preview"
 
   return (
-    <Table.Row className="w-full" data-testid="product-row">
-      <Table.Cell className="!pl-0 p-4 w-24">
-        <LocalizedClientLink
-          href={`/products/${item.product_handle}`}
-          className={clx("flex", {
-            "w-16": type === "preview",
-            "small:w-24 w-12": type === "full",
-          })}
-        >
-          <Thumbnail
-            thumbnail={item.thumbnail}
-            images={item.variant?.product?.images}
-            size="square"
-          />
-        </LocalizedClientLink>
-      </Table.Cell>
+    <li
+      className={clx(
+        "grid items-start border-b border-hairline last:border-b-0",
+        isPreview
+          ? "grid-cols-[64px_1fr] gap-x-4 py-4"
+          : "grid-cols-[88px_1fr] gap-x-5 py-6 small:grid-cols-[120px_1fr] small:gap-x-8 small:py-8"
+      )}
+      data-testid="product-row"
+    >
+      <LocalizedClientLink
+        href={`/products/${item.product_handle}`}
+        className="block"
+        aria-label={item.product_title ?? undefined}
+      >
+        <Thumbnail
+          thumbnail={item.thumbnail}
+          images={item.variant?.product?.images}
+          size="square"
+          alt={item.product_title ?? ""}
+        />
+      </LocalizedClientLink>
 
-      <Table.Cell className="text-left">
-        <Text
-          className="text-[0.95rem] font-medium text-ink"
-          data-testid="product-title"
-        >
-          {item.product_title}
-        </Text>
-        <LineItemOptions variant={item.variant} data-testid="product-variant" />
-      </Table.Cell>
-
-      {type === "full" && (
-        <Table.Cell>
-          <div className="flex gap-2 items-center w-28">
-            <DeleteButton id={item.id} data-testid="product-delete-button" />
-            <CartItemSelect
-              value={item.quantity}
-              onChange={(value) => changeQuantity(parseInt(value.target.value))}
-              className="w-14 h-10 p-4"
-              data-testid="product-select-button"
+      <div className="flex min-w-0 flex-col">
+        <div className="flex items-start justify-between gap-x-4">
+          <div className="min-w-0">
+            <LocalizedClientLink
+              href={`/products/${item.product_handle}`}
+              className="text-sm leading-snug text-ink transition-colors duration-200 hover:text-gold-deep"
+              data-testid="product-title"
             >
-              {/* TODO: Update this with the v2 way of managing inventory */}
-              {Array.from(
-                {
-                  length: Math.min(maxQuantity, 10),
-                },
-                (_, i) => (
-                  <option value={i + 1} key={i}>
-                    {i + 1}
-                  </option>
-                )
-              )}
-
-              <option value={1} key={1}>
-                1
-              </option>
-            </CartItemSelect>
-            {updating && <Spinner />}
-          </div>
-          <ErrorMessage error={error} data-testid="product-error-message" />
-        </Table.Cell>
-      )}
-
-      {type === "full" && (
-        <Table.Cell className="hidden small:table-cell">
-          <LineItemUnitPrice
-            item={item}
-            style="tight"
-            currencyCode={currencyCode}
-          />
-        </Table.Cell>
-      )}
-
-      <Table.Cell className="!pr-0">
-        <span
-          className={clx("!pr-0", {
-            "flex flex-col items-end h-full justify-center": type === "preview",
-          })}
-        >
-          {type === "preview" && (
-            <span className="flex gap-x-1 ">
-              <Text className="text-ink-muted">{item.quantity}x </Text>
-              <LineItemUnitPrice
-                item={item}
-                style="tight"
-                currencyCode={currencyCode}
+              {item.product_title}
+            </LocalizedClientLink>
+            <div className="mt-1">
+              <LineItemOptions
+                variant={item.variant}
+                data-testid="product-variant"
               />
-            </span>
-          )}
-          <LineItemPrice
-            item={item}
-            style="tight"
-            currencyCode={currencyCode}
-          />
-        </span>
-      </Table.Cell>
-    </Table.Row>
+            </div>
+          </div>
+          <div className="shrink-0 text-right">
+            <LineItemPrice
+              item={item}
+              style="tight"
+              currencyCode={currencyCode}
+            />
+          </div>
+        </div>
+
+        {isPreview ? (
+          <p className="mt-2 t-meta">
+            {item.quantity} ×{" "}
+            <LineItemUnitPrice
+              item={item}
+              style="tight"
+              currencyCode={currencyCode}
+              inline
+            />
+          </p>
+        ) : (
+          <>
+            {item.quantity > 1 && (
+              <p className="mt-2 t-meta">
+                <LineItemUnitPrice
+                  item={item}
+                  style="tight"
+                  currencyCode={currencyCode}
+                  inline
+                />{" "}
+                / {t("cart.unit")}
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 small:mt-6">
+              <CartItemSelect
+                label={t("common.quantity")}
+                value={item.quantity}
+                onChange={(event) =>
+                  changeQuantity(parseInt(event.target.value))
+                }
+                data-testid="product-select-button"
+              >
+                {Array.from(
+                  { length: Math.max(maxQuantity, item.quantity) },
+                  (_, i) => (
+                    <option value={i + 1} key={i}>
+                      {i + 1}
+                    </option>
+                  )
+                )}
+              </CartItemSelect>
+              <DeleteButton id={item.id} data-testid="product-delete-button">
+                {t("common.remove")}
+              </DeleteButton>
+              {updating && <Spinner />}
+            </div>
+            <ErrorMessage error={error} data-testid="product-error-message" />
+          </>
+        )}
+      </div>
+    </li>
   )
 }
 

@@ -23,7 +23,7 @@ const countItems = (cart?: HttpTypes.StoreCart | null) =>
 
 // Typographie utilitaire identique au reste du header.
 const TRIGGER_CLASS =
-  "text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors duration-200 hover:text-gold-deep"
+  "text-2xs font-medium uppercase tracking-caps text-ink-soft transition-colors duration-200 hover:text-gold-deep"
 
 /**
  * Panier — drawer maison plein écran (façon maison de luxe) :
@@ -85,11 +85,32 @@ const CartDropdown = ({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`${TRIGGER_CLASS} focus:outline-none`}
+        className={`${TRIGGER_CLASS} relative -mr-3 flex h-11 min-w-[44px] items-center justify-center px-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft small:mr-0 small:h-auto small:min-w-0 small:px-0`}
         data-testid="nav-cart-link"
         aria-haspopup="dialog"
+        aria-label={`${t("nav.cart")} (${totalItems})`}
       >
-        {`${t("nav.cart")} (${totalItems})`}
+        {/* mobile : sac + compteur ; desktop : libellé « Panier (n) » */}
+        <span className="relative small:hidden" aria-hidden>
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            className="h-[19px] w-[19px]"
+            stroke="currentColor"
+            strokeWidth="1.1"
+          >
+            <path d="M4 6.5h12l-1 11H5l-1-11Z" />
+            <path d="M7.25 8.5V5.75a2.75 2.75 0 0 1 5.5 0V8.5" />
+          </svg>
+          {totalItems > 0 && (
+            <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-ink px-1 text-wordmark font-medium tracking-normal text-ivory">
+              {totalItems}
+            </span>
+          )}
+        </span>
+        <span className="hidden small:inline" aria-hidden>
+          {`${t("nav.cart")} (${totalItems})`}
+        </span>
       </button>
 
       <Dialog open={open} onClose={() => setOpen(false)} className="relative z-[70]">
@@ -126,7 +147,7 @@ const CartDropdown = ({
               >
                 {/* en-tête */}
                 <div className="flex items-center justify-between border-b border-hairline px-6 py-5">
-                  <h3 className="font-display text-base font-medium uppercase tracking-[0.28em] text-ink">
+                  <h3 className="font-display text-base font-medium uppercase tracking-caps-lg text-ink">
                     {t("cart.title")}
                     {totalItems > 0 && (
                       <span className="ml-3 text-gold-deep">({totalItems})</span>
@@ -176,7 +197,7 @@ const CartDropdown = ({
                               <div className="flex flex-col flex-1">
                                 <div className="flex items-start justify-between">
                                   <div className="flex flex-col overflow-ellipsis whitespace-nowrap mr-4 w-[180px]">
-                                    <h3 className="overflow-hidden text-ellipsis text-[0.9rem] text-ink">
+                                    <h3 className="overflow-hidden text-ellipsis text-sm text-ink">
                                       <LocalizedClientLink
                                         href={`/products/${item.product_handle}`}
                                         onClick={() => setOpen(false)}
@@ -191,7 +212,7 @@ const CartDropdown = ({
                                       data-value={item.variant}
                                     />
                                     <span
-                                      className="mt-1 text-[0.75rem] text-ink-muted"
+                                      className="mt-1 text-xs text-ink-muted"
                                       data-testid="cart-item-quantity"
                                       data-value={item.quantity}
                                     >
@@ -209,7 +230,7 @@ const CartDropdown = ({
                               </div>
                               <DeleteButton
                                 id={item.id}
-                                className="mt-1 text-[0.75rem]"
+                                className="mt-1 text-xs"
                                 data-testid="cart-item-remove-button"
                               >
                                 {t("common.remove")}
@@ -223,10 +244,10 @@ const CartDropdown = ({
                     <div className="flex flex-col gap-y-4 border-t border-hairline p-6">
                       <div className="flex items-center justify-between">
                         <span className="flex flex-col">
-                          <span className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink">
+                          <span className="text-2xs font-medium uppercase tracking-caps text-ink">
                             {t("cart.subtotal")}
                           </span>
-                          <span className="mt-0.5 text-[0.62rem] normal-case tracking-normal text-ink-muted">
+                          <span className="mt-0.5 text-2xs normal-case tracking-normal text-ink-muted">
                             {t("vat.included", {
                               amount: convertToLocale({
                                 amount: Math.round(subtotal - subtotal / 1.081),
@@ -236,7 +257,7 @@ const CartDropdown = ({
                           </span>
                         </span>
                         <span
-                          className="text-[0.95rem] font-medium text-ink"
+                          className="text-body font-medium text-ink"
                           data-testid="cart-subtotal"
                           data-value={subtotal}
                         >
@@ -249,7 +270,7 @@ const CartDropdown = ({
                       <LocalizedClientLink
                         href="/checkout"
                         onClick={() => setOpen(false)}
-                        className="flex h-12 w-full items-center justify-center bg-noir text-[0.7rem] font-medium uppercase tracking-[0.24em] text-champagne transition-colors duration-200 hover:bg-gold-deep"
+                        className="flex h-12 w-full items-center justify-center bg-noir text-2xs font-medium uppercase tracking-caps-lg text-champagne transition-colors duration-200 hover:bg-gold-deep"
                         data-testid="go-to-checkout-button"
                       >
                         {t("cart.checkout")}
@@ -257,7 +278,7 @@ const CartDropdown = ({
                       <LocalizedClientLink
                         href="/cart"
                         onClick={() => setOpen(false)}
-                        className="flex h-11 w-full items-center justify-center border border-hairline text-[0.66rem] font-medium uppercase tracking-[0.24em] text-ink transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
+                        className="flex h-11 w-full items-center justify-center border border-hairline text-2xs font-medium uppercase tracking-caps-lg text-ink transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
                         data-testid="go-to-cart-button"
                       >
                         {t("cart.goToCart")}
@@ -267,16 +288,16 @@ const CartDropdown = ({
                 ) : (
                   <div className="flex flex-1 flex-col">
                     <div className="flex flex-col items-center justify-center gap-y-4 py-16">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gold-soft text-[0.8rem] text-gold-deep">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gold-soft text-meta text-gold-deep">
                         <span>0</span>
                       </div>
-                      <span className="text-[0.85rem] text-ink-soft">
+                      <span className="text-sm text-ink-soft">
                         {t("cart.emptyDropdown")}
                       </span>
                       <LocalizedClientLink
                         href="/store"
                         onClick={() => setOpen(false)}
-                        className="mt-2 flex h-11 items-center justify-center bg-noir px-8 text-[0.66rem] font-medium uppercase tracking-[0.24em] text-champagne transition-colors duration-200 hover:bg-gold-deep"
+                        className="mt-2 flex h-11 items-center justify-center bg-noir px-8 text-2xs font-medium uppercase tracking-caps-lg text-champagne transition-colors duration-200 hover:bg-gold-deep"
                       >
                         <span className="sr-only">Go to all products page</span>
                         {t("cart.explore")}

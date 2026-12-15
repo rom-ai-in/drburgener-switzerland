@@ -14,7 +14,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
       <div className="hidden small:block">
         {/* Greeting */}
         <div className="mb-10">
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+          <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
             Welcome
           </span>
           <h1
@@ -39,7 +39,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
         {/* Stats */}
         <div className="mb-12 flex items-start gap-x-16 border-t border-hairline pt-8">
           <div className="flex flex-col gap-y-2">
-            <span className="text-[0.7rem] uppercase tracking-[0.2em] text-ink-muted">
+            <span className="text-2xs uppercase tracking-caps text-ink-muted">
               Profile
             </span>
             <div className="flex items-end gap-x-2">
@@ -50,14 +50,14 @@ const Overview = ({ customer, orders }: OverviewProps) => {
               >
                 {getProfileCompletion(customer)}%
               </span>
-              <span className="pb-0.5 text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted">
+              <span className="pb-0.5 text-2xs uppercase tracking-caps text-ink-muted">
                 Completed
               </span>
             </div>
           </div>
 
           <div className="flex flex-col gap-y-2">
-            <span className="text-[0.7rem] uppercase tracking-[0.2em] text-ink-muted">
+            <span className="text-2xs uppercase tracking-caps text-ink-muted">
               Addresses
             </span>
             <div className="flex items-end gap-x-2">
@@ -68,7 +68,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
               >
                 {customer?.addresses?.length || 0}
               </span>
-              <span className="pb-0.5 text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted">
+              <span className="pb-0.5 text-2xs uppercase tracking-caps text-ink-muted">
                 Saved
               </span>
             </div>
@@ -78,12 +78,12 @@ const Overview = ({ customer, orders }: OverviewProps) => {
         {/* Recent orders */}
         <div className="flex flex-col gap-y-5">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+            <h2 className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
               Recent orders
             </h2>
             <LocalizedClientLink
               href="/account/orders"
-              className="text-[0.7rem] uppercase tracking-[0.16em] text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
+              className="text-2xs uppercase tracking-caps text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
             >
               View all
             </LocalizedClientLink>
@@ -104,7 +104,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                     >
                       <div className="grid flex-1 grid-cols-3 gap-x-4 text-sm">
                         <div className="flex flex-col gap-y-1">
-                          <span className="text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
+                          <span className="text-2xs uppercase tracking-caps text-ink-muted">
                             Date
                           </span>
                           <span
@@ -118,7 +118,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                           </span>
                         </div>
                         <div className="flex flex-col gap-y-1">
-                          <span className="text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
+                          <span className="text-2xs uppercase tracking-caps text-ink-muted">
                             Order
                           </span>
                           <span
@@ -130,7 +130,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                           </span>
                         </div>
                         <div className="flex flex-col gap-y-1">
-                          <span className="text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
+                          <span className="text-2xs uppercase tracking-caps text-ink-muted">
                             Total
                           </span>
                           <span className="text-ink" data-testid="order-amount">

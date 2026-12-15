@@ -27,7 +27,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
 
   return (
     <div className="flex flex-col gap-y-1 border-t border-hairline py-6 first:border-t-0 first:pt-0">
-      <span className="mb-2 text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+      <span className="mb-2 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
         {title}
       </span>
       <ul className="flex flex-col">
@@ -36,7 +36,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
             <label className="group flex cursor-pointer items-center justify-between gap-x-3 py-[0.55rem]">
               <span
                 className={clsx(
-                  "min-w-0 break-words text-[0.8rem] leading-snug transition-colors duration-200",
+                  "min-w-0 break-words text-meta leading-snug transition-colors duration-200",
                   item.isRefined
                     ? "font-medium text-gold-deep underline decoration-gold-soft underline-offset-4"
                     : "text-ink-soft group-hover:text-ink",
@@ -44,7 +44,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
               >
                 {item.label}
               </span>
-              <span className="shrink-0 text-[0.68rem] tabular-nums text-ink-muted">
+              <span className="shrink-0 text-2xs tabular-nums text-ink-muted">
                 ({item.count})
               </span>
               <input

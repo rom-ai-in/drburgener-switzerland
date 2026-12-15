@@ -26,7 +26,7 @@ export default async function Checkout() {
         </p>
         <LocalizedClientLink
           href="/store"
-          className="mt-8 inline-flex h-12 items-center justify-center bg-noir px-10 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ivory transition-colors hover:bg-gold-deep"
+          className="mt-8 inline-flex h-12 items-center justify-center bg-noir px-10 text-2xs font-medium uppercase tracking-caps-lg text-ivory transition-colors hover:bg-gold-deep"
         >
           {t("checkout.emptyCartCta")}
         </LocalizedClientLink>

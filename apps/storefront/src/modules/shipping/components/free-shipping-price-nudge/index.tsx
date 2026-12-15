@@ -147,7 +147,7 @@ function NudgeBody({
   const t = useT()
   return (
     <div className="space-y-3">
-      <div className="flex justify-between text-[0.8rem] text-ink-muted">
+      <div className="flex justify-between text-meta text-ink-muted">
         <div>
           {price.target_reached ? (
             <div className="flex items-center gap-1.5">
@@ -244,14 +244,14 @@ function FreeShippingPopup({
 
         <div className="flex gap-3">
           <LocalizedClientLink
-            className="flex-grow text-center text-[0.8rem] uppercase tracking-[0.14em] py-2.5 px-4 border border-ink/20 text-ink hover:border-ink/40 transition-colors duration-300"
+            className="flex-grow text-center text-meta uppercase tracking-caps-sm py-2.5 px-4 border border-ink/20 text-ink hover:border-ink/40 transition-colors duration-300"
             href="/cart"
           >
             {t("cart.nudge.viewCart")}
           </LocalizedClientLink>
 
           <LocalizedClientLink
-            className="flex-grow text-center text-[0.8rem] uppercase tracking-[0.14em] py-2.5 px-4 bg-noir text-champagne hover:bg-noir/90 transition-colors duration-300"
+            className="flex-grow text-center text-meta uppercase tracking-caps-sm py-2.5 px-4 bg-noir text-champagne hover:bg-noir/90 transition-colors duration-300"
             href="/store"
           >
             {t("cart.nudge.viewProducts")}

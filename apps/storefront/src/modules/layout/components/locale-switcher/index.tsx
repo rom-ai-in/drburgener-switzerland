@@ -77,7 +77,7 @@ export default function LocaleSwitcher({
       className="relative hidden small:flex items-center"
     >
       <ListboxButton
-        className="flex items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors hover:text-gold-deep focus:outline-none"
+        className="flex items-center gap-1.5 text-2xs font-medium uppercase tracking-caps text-ink-soft transition-colors hover:text-gold-deep focus:outline-none"
         data-testid="locale-switcher-button"
       >
         <span>{isPending ? "…" : shortLabel(value)}</span>
@@ -101,7 +101,7 @@ export default function LocaleSwitcher({
           <ListboxOption
             key={l.code}
             value={l.code}
-            className="flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors hover:bg-ivory-deep hover:text-gold-deep data-[focus]:bg-ivory-deep"
+            className="flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-2xs font-medium uppercase tracking-caps text-ink-soft transition-colors hover:bg-ivory-deep hover:text-gold-deep data-[focus]:bg-ivory-deep"
           >
             <span>{shortLabel(l.code)}</span>
             <span className="normal-case tracking-normal text-ink-muted">

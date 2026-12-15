@@ -28,16 +28,16 @@ const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
       {/* ── En-tête éditorial ── */}
       <section className="border-b border-hairline bg-ivory-deep/40">
         <Reveal className="content-container flex flex-col items-center px-6 py-14 text-center small:py-20">
-          <p className="text-[0.58rem] font-semibold uppercase tracking-[0.34em] text-gold-deep">
+          <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
             {t("store.eyebrow")}
           </p>
           <h1
-            className="mt-5 font-display text-[2.4rem] font-light leading-[1.05] text-ink small:text-[3.4rem]"
+            className="mt-5 font-display text-display-sm font-light leading-[1.05] text-ink small:text-display-lg"
             data-testid="store-page-title"
           >
             {t("store.title")}
           </h1>
-          <p className="mt-5 max-w-[58ch] text-[0.85rem] leading-relaxed text-ink-soft">
+          <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-ink-soft">
             {t("store.copy")}
           </p>
           <span aria-hidden className="mt-9 h-px w-16 bg-gold-soft" />

@@ -32,7 +32,7 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
         data-testid="store-toolbar"
       >
         <span
-          className="text-[0.64rem] font-medium uppercase tracking-[0.24em] text-ink-muted"
+          className="text-2xs font-medium uppercase tracking-caps-lg text-ink-muted"
           data-testid="results-count"
         >
           {nbHits === null
@@ -46,7 +46,7 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
             className="relative flex items-center gap-2"
             data-testid="sort-select-wrap"
           >
-            <span className="hidden text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-muted small:inline">
+            <span className="hidden text-2xs font-medium uppercase tracking-caps text-ink-muted small:inline">
               {t("store.sortBy")}
             </span>
             <select
@@ -54,7 +54,7 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
               onChange={(event) => refine(event.target.value)}
               aria-label={t("store.sortBy")}
               data-testid="sort-select"
-              className="h-10 cursor-pointer appearance-none border-b border-hairline bg-transparent pl-1 pr-6 text-[0.72rem] uppercase tracking-[0.12em] text-ink outline-none transition-colors duration-200 hover:border-gold-deep focus:border-gold-deep"
+              className="h-10 cursor-pointer appearance-none border-b border-hairline bg-transparent pl-1 pr-6 text-xs uppercase tracking-caps-sm text-ink outline-none transition-colors duration-200 hover:border-gold-deep focus:border-gold-deep"
             >
               {sortOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -81,13 +81,13 @@ export const StoreToolbar = ({ currencyCode }: { currencyCode: string }) => {
             type="button"
             onClick={() => setFiltersOpen(true)}
             data-testid="open-filters-button"
-            className="flex h-10 shrink-0 items-center gap-2 border border-hairline px-4 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
+            className="flex h-10 shrink-0 items-center gap-2 border border-hairline px-4 text-2xs font-medium uppercase tracking-caps text-ink transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
           >
             {t("store.filter")}
             {activeCount > 0 && (
               <span
                 data-testid="filters-count-badge"
-                className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold-deep px-1 text-[0.58rem] font-semibold text-ivory"
+                className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold-deep px-1 text-2xs font-semibold text-ivory"
               >
                 {activeCount}
               </span>

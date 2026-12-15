@@ -103,7 +103,7 @@ const Addresses = ({
                     className="flex flex-col w-1/3"
                     data-testid="shipping-address-summary"
                   >
-                    <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                    <Text className="text-body font-medium text-ink mb-1">
                       {t("checkout.shippingAddress")}
                     </Text>
                     <Text className="text-sm text-ink-soft">
@@ -127,7 +127,7 @@ const Addresses = ({
                     className="flex flex-col w-1/3 "
                     data-testid="shipping-contact-summary"
                   >
-                    <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                    <Text className="text-body font-medium text-ink mb-1">
                       {t("checkout.contact")}
                     </Text>
                     <Text className="text-sm text-ink-soft">
@@ -142,7 +142,7 @@ const Addresses = ({
                     className="flex flex-col w-1/3"
                     data-testid="billing-address-summary"
                   >
-                    <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                    <Text className="text-body font-medium text-ink mb-1">
                       {t("checkout.billingAddress")}
                     </Text>
 

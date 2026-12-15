@@ -62,7 +62,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           placeholder={t("search.placeholder")}
           aria-label={t("search.button")}
           autoFocus
-          className="w-full bg-transparent py-5 text-[0.9rem] text-ink outline-none placeholder:text-ink-muted"
+          className="w-full bg-transparent py-5 text-sm text-ink outline-none placeholder:text-ink-muted"
           data-testid="search-input"
         />
       </div>
@@ -70,14 +70,14 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
       <div className="flex-1 overflow-y-auto">
         {!hasInput ? (
           <p
-            className="px-6 py-8 text-center text-[0.8rem] text-ink-muted"
+            className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-empty"
           >
             Start typing to search for products.
           </p>
         ) : status === "error" ? (
           <p
-            className="px-6 py-8 text-center text-[0.8rem] text-ink"
+            className="px-6 py-8 text-center text-meta text-ink"
             data-testid="search-error"
           >
             Couldn&apos;t search products
@@ -85,7 +85,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           </p>
         ) : !isSettled ? (
           <p
-            className="px-6 py-8 text-center text-[0.8rem] text-ink-muted"
+            className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-loading"
           >
             Searching&hellip;
@@ -98,14 +98,14 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
           </ul>
         ) : isPending || !query.trim() ? (
           <p
-            className="px-6 py-8 text-center text-[0.8rem] text-ink-muted"
+            className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-loading"
           >
             Searching&hellip;
           </p>
         ) : (
           <p
-            className="px-6 py-8 text-center text-[0.8rem] text-ink-muted"
+            className="px-6 py-8 text-center text-meta text-ink-muted"
             data-testid="search-no-results"
           >
             No products found for &quot;{query}&quot;
@@ -131,7 +131,7 @@ const Search = () => {
           open()
         }}
         aria-label={t("search.button")}
-        className="flex items-center text-ink-soft transition-colors duration-200 hover:text-gold-deep"
+        className="flex h-11 w-11 items-center justify-center text-ink-soft transition-colors duration-200 hover:text-gold-deep small:h-auto small:w-auto"
         data-testid="nav-search-button"
       >
         <MagnifyingGlass />

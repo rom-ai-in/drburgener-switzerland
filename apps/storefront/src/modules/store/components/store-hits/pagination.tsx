@@ -31,7 +31,7 @@ const SearchPagination = () => {
       aria-current={page === currentRefinement ? "page" : undefined}
       data-testid="pagination-page"
       className={clx(
-        "flex h-11 min-w-[2.75rem] items-center justify-center px-1.5 text-[0.85rem] tracking-[0.08em] transition-colors duration-200",
+        "flex h-11 min-w-[2.75rem] items-center justify-center px-1.5 text-sm tracking-caps-sm transition-colors duration-200",
         page === currentRefinement
           ? "font-medium text-gold-deep underline decoration-gold-soft underline-offset-[6px]"
           : "text-ink-soft hover:text-gold-deep",
@@ -44,7 +44,7 @@ const SearchPagination = () => {
   const ellipsis = (key: string) => (
     <span
       key={key}
-      className="flex h-11 cursor-default items-center px-1 text-[0.8rem] text-ink-muted"
+      className="flex h-11 cursor-default items-center px-1 text-meta text-ink-muted"
     >
       …
     </span>

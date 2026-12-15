@@ -58,7 +58,7 @@ const ProductInfo = async ({ product }: ProductInfoProps) => {
       {product.collection && (
         <LocalizedClientLink
           href={`/collections/${product.collection.handle}`}
-          className="group flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold-deep transition-colors hover:text-gold"
+          className="group flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep transition-colors hover:text-gold"
         >
           <span
             className="h-px w-8 bg-gold-soft transition-all group-hover:w-12"
@@ -69,14 +69,14 @@ const ProductInfo = async ({ product }: ProductInfoProps) => {
       )}
 
       <h1
-        className="font-display text-4xl font-light leading-[1.08] text-ink small:text-[3.25rem]"
+        className="font-display text-4xl font-light leading-[1.08] text-ink small:text-display-lg"
         data-testid="product-title"
       >
         {product.title}
       </h1>
 
       <p
-        className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-ink-muted"
+        className="text-2xs font-medium uppercase tracking-caps-lg text-ink-muted"
         data-testid="product-swiss-line"
       >
         {t("pdp.swissLine")}
@@ -85,14 +85,14 @@ const ProductInfo = async ({ product }: ProductInfoProps) => {
       <div className="h-px w-full bg-hairline" aria-hidden="true" />
 
       <p
-        className="whitespace-pre-line text-[0.95rem] leading-7 text-ink-soft"
+        className="whitespace-pre-line text-body leading-7 text-ink-soft"
         data-testid="product-description"
       >
         {product.description}
       </p>
 
       <ul
-        className="flex flex-col gap-y-3.5 border-t border-hairline pt-6 text-[0.8rem] leading-5 text-ink-soft"
+        className="flex flex-col gap-y-3.5 border-t border-hairline pt-6 text-meta leading-5 text-ink-soft"
         data-testid="product-trust-markers"
       >
         {TRUST_MARKERS.map((marker) => (

@@ -27,7 +27,7 @@ const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
 
   return (
     <div className={clx(SECTION)}>
-      <span className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+      <span className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
         {t("store.offer")}
       </span>
       <label className="group mt-3 flex cursor-pointer items-center justify-between gap-x-3">
@@ -50,12 +50,12 @@ const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
               )}
             />
           </span>
-          <span className="text-[0.78rem] text-ink-soft transition-colors duration-200 group-hover:text-ink">
+          <span className="text-meta text-ink-soft transition-colors duration-200 group-hover:text-ink">
             {t("store.onSaleOnly")}
           </span>
         </span>
         {typeof value.count === "number" && (
-          <span className="text-[0.68rem] text-ink-muted">
+          <span className="text-2xs text-ink-muted">
             ({value.count})
           </span>
         )}

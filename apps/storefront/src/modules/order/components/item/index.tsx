@@ -1,5 +1,4 @@
 import { HttpTypes } from "@medusajs/types"
-import { Table, Text } from "@modules/common/components/ui"
 
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
@@ -11,46 +10,41 @@ type ItemProps = {
   currencyCode: string
 }
 
+/** Ligne de commande (confirmation, détail compte) — grammaire de la ligne panier compacte. */
 const Item = ({ item, currencyCode }: ItemProps) => {
   return (
-    <Table.Row className="w-full" data-testid="product-row">
-      <Table.Cell className="!pl-0 p-4 w-24">
-        <div className="flex w-16">
-          <Thumbnail thumbnail={item.thumbnail} size="square" />
-        </div>
-      </Table.Cell>
-
-      <Table.Cell className="text-left">
-        <Text
-          className="text-[0.95rem] font-medium text-ink"
-          data-testid="product-name"
-        >
-          {item.product_title}
-        </Text>
-        <LineItemOptions variant={item.variant} data-testid="product-variant" />
-      </Table.Cell>
-
-      <Table.Cell className="!pr-0">
-        <span className="!pr-0 flex flex-col items-end h-full justify-center">
-          <span className="flex gap-x-1 ">
-            <Text className="text-ink-muted">
-              <span data-testid="product-quantity">{item.quantity}</span>x{" "}
-            </Text>
+    <li
+      className="grid grid-cols-[64px_1fr] items-start gap-x-4 border-b border-hairline py-5 small:grid-cols-[80px_1fr] small:gap-x-6"
+      data-testid="product-row"
+    >
+      <Thumbnail
+        thumbnail={item.thumbnail}
+        size="square"
+        alt={item.product_title ?? ""}
+      />
+      <div className="flex min-w-0 items-start justify-between gap-x-4">
+        <div className="min-w-0">
+          <p className="text-sm leading-snug text-ink" data-testid="product-name">
+            {item.product_title}
+          </p>
+          <div className="mt-1">
+            <LineItemOptions variant={item.variant} data-testid="product-variant" />
+          </div>
+          <p className="mt-2 t-meta">
+            <span data-testid="product-quantity">{item.quantity}</span> ×{" "}
             <LineItemUnitPrice
               item={item}
               style="tight"
               currencyCode={currencyCode}
+              inline
             />
-          </span>
-
-          <LineItemPrice
-            item={item}
-            style="tight"
-            currencyCode={currencyCode}
-          />
-        </span>
-      </Table.Cell>
-    </Table.Row>
+          </p>
+        </div>
+        <div className="shrink-0 text-right">
+          <LineItemPrice item={item} style="tight" currencyCode={currencyCode} />
+        </div>
+      </div>
+    </li>
   )
 }
 

@@ -39,7 +39,7 @@ const SortSelect = ({ current }: { current?: SortOptions }) => {
       className="relative flex h-10 items-center gap-3"
       data-testid="sort-select-wrap"
     >
-      <span className="hidden text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-muted small:inline">
+      <span className="hidden text-2xs font-medium uppercase tracking-caps text-ink-muted small:inline">
         {t("store.sortBy")}
       </span>
       <select
@@ -47,7 +47,7 @@ const SortSelect = ({ current }: { current?: SortOptions }) => {
         onChange={(event) => onChange(event.target.value)}
         aria-label={t("store.sortBy")}
         data-testid="sort-select"
-        className="h-10 cursor-pointer appearance-none border-b border-hairline bg-transparent pl-1 pr-6 text-[0.72rem] uppercase tracking-[0.12em] text-ink outline-none transition-colors duration-200 hover:border-gold-deep focus:border-gold-deep"
+        className="h-10 cursor-pointer appearance-none border-b border-hairline bg-transparent pl-1 pr-6 text-xs uppercase tracking-caps-sm text-ink outline-none transition-colors duration-200 hover:border-gold-deep focus:border-gold-deep"
       >
         <option value="">{t("store.sort.relevance")}</option>
         <option value="created_at">{t("store.sort.newest")}</option>

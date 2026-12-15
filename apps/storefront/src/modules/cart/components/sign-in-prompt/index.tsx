@@ -1,26 +1,32 @@
-import { Button, Heading, Text } from "@modules/common/components/ui"
+import { buttonVariants } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { getServerT } from "@lib/i18n/server"
 
+/** Encart connexion (panier invité) — surface teintée, padding canonique. */
 const SignInPrompt = async () => {
   const t = await getServerT()
   return (
-    <div className="flex items-center justify-between bg-ivory-paper">
-      <div>
-        <Heading level="h2" className="font-display text-xl font-light text-ink">
+    <div
+      className="panel-quiet flex flex-col gap-y-5 small:flex-row small:items-center small:justify-between small:gap-x-10"
+      data-testid="sign-in-prompt"
+    >
+      <div className="min-w-0">
+        <h2 className="font-display text-2xl font-light leading-tight text-ink">
           {t("account.haveAccount")}
-        </Heading>
-        <Text className="mt-2 text-[0.85rem] text-ink-soft">
-          {t("account.signInBetter")}
-        </Text>
+        </h2>
+        <p className="mt-2 t-body">{t("account.signInBetter")}</p>
       </div>
-      <div>
-        <LocalizedClientLink href="/account">
-          <Button variant="secondary" className="h-10" data-testid="sign-in-button">
-            {t("account.signIn")}
-          </Button>
-        </LocalizedClientLink>
-      </div>
+      <LocalizedClientLink
+        href="/account"
+        className={buttonVariants({
+          variant: "secondary",
+          size: "small",
+          className: "w-full shrink-0 small:w-auto",
+        })}
+        data-testid="sign-in-button"
+      >
+        {t("account.signIn")}
+      </LocalizedClientLink>
     </div>
   )
 }

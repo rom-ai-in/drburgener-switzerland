@@ -45,7 +45,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
       <div className="flex items-center justify-between ">
         <div className="flex items-center gap-x-4">
           <Radio checked={selectedPaymentOptionId === paymentProviderId} />
-          <Text className="text-[0.95rem]">
+          <Text className="text-body">
             {isManual(paymentProviderId) ? t("checkout.paymentManual") : (paymentInfo?.title || paymentProviderId)}
           </Text>
           {isManual(paymentProviderId) && isDevelopment && (
@@ -57,7 +57,7 @@ const PaymentContainer: React.FC<PaymentContainerProps> = ({
         </span>
       </div>
       {isManual(paymentProviderId) && isDevelopment && (
-        <PaymentTest className="small:hidden text-[10px]" />
+        <PaymentTest className="small:hidden text-2xs" />
       )}
       {children}
     </RadioGroupOption>
@@ -87,7 +87,7 @@ export const StripePaymentContainer = ({
       {selectedPaymentOptionId === paymentProviderId &&
         (stripeReady ? (
           <div className="my-4 transition-all duration-150 ease-in-out">
-            <Text className="text-[0.95rem] font-medium text-ink mb-1">
+            <Text className="text-body font-medium text-ink mb-1">
               Enter your payment details:
             </Text>
             <PaymentElement

@@ -24,7 +24,7 @@ const SortProducts = ({
       data-testid={dataTestId}
       className="flex flex-wrap items-center gap-x-5 gap-y-1"
     >
-      <span className="text-[9px] uppercase tracking-[0.28em] text-gold-deep">
+      <span className="text-2xs uppercase tracking-caps-lg text-gold-deep">
         Sort
       </span>
       {sortOptions.map((o) => (
@@ -32,7 +32,7 @@ const SortProducts = ({
           key={o.value}
           type="button"
           onClick={() => setQueryParams("sortBy", o.value)}
-          className={`cursor-pointer border-b pb-0.5 text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
+          className={`cursor-pointer border-b pb-0.5 text-2xs uppercase tracking-caps transition-colors duration-300 ${
             sortBy === o.value
               ? "border-gold-deep text-gold-deep"
               : "border-transparent text-ink-soft hover:text-ink"

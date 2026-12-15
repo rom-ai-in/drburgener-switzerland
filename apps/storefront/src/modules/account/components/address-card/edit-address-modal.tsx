@@ -85,7 +85,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
               {address.company}
             </Text>
           )}
-          <Text className="flex flex-col text-left text-[0.95rem] mt-2">
+          <Text className="flex flex-col text-left text-body mt-2">
             <span data-testid="address-address">
               {address.address_1}
               {address.address_2 && <span>, {address.address_2}</span>}
@@ -209,7 +209,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
               />
             </div>
             {formState.error && (
-              <div className="text-rose-500 text-sm py-2">
+              <div className="text-danger text-sm py-2">
                 {formState.error}
               </div>
             )}

@@ -9,6 +9,7 @@ type LineItemPriceProps = {
   currencyCode: string
 }
 
+/** Total de ligne : prix courant encre, prix barré discret, remise en or. */
 const LineItemPrice = ({
   item,
   style = "default",
@@ -20,43 +21,36 @@ const LineItemPrice = ({
   const hasReducedPrice = currentPrice < originalPrice
 
   return (
-    <div className="flex flex-col gap-x-2 text-ink-soft items-end">
-      <div className="text-left">
-        {hasReducedPrice && (
-          <>
-            <p>
-              {style === "default" && (
-                <span className="text-ink-soft">Original: </span>
-              )}
-              <span
-                className="line-through text-ink-muted"
-                data-testid="product-original-price"
-              >
-                {convertToLocale({
-                  amount: originalPrice,
-                  currency_code: currencyCode,
-                })}
-              </span>
-            </p>
-            {style === "default" && (
-              <span className="text-gold-deep">
-                -{getPercentageDiff(originalPrice, currentPrice || 0)}%
-              </span>
-            )}
-          </>
-        )}
-        <span
-          className={clx("text-[0.95rem]", {
-            "text-gold-deep": hasReducedPrice,
-          })}
-          data-testid="product-price"
-        >
-          {convertToLocale({
-            amount: currentPrice,
-            currency_code: currencyCode,
-          })}
+    <div className="flex flex-col items-end gap-y-0.5">
+      {hasReducedPrice && (
+        <span className="flex items-baseline gap-x-2 text-meta">
+          <span
+            className="text-ink-muted line-through"
+            data-testid="product-original-price"
+          >
+            {convertToLocale({
+              amount: originalPrice,
+              currency_code: currencyCode,
+            })}
+          </span>
+          {style === "default" && (
+            <span className="text-gold-deep">
+              -{getPercentageDiff(originalPrice, currentPrice || 0)}%
+            </span>
+          )}
         </span>
-      </div>
+      )}
+      <span
+        className={clx("text-sm text-ink", {
+          "text-gold-deep": hasReducedPrice,
+        })}
+        data-testid="product-price"
+      >
+        {convertToLocale({
+          amount: currentPrice,
+          currency_code: currencyCode,
+        })}
+      </span>
     </div>
   )
 }

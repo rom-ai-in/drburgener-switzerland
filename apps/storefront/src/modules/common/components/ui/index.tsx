@@ -29,7 +29,7 @@ export const Text = forwardRef<HTMLParagraphElement, TextProps>(
     return (
       <Component
         ref={ref}
-        className={clsx("text-[0.95rem] leading-relaxed text-ink-soft", className)}
+        className={clsx("text-body leading-relaxed text-ink-soft", className)}
         {...props}
       >
         {children}
@@ -66,11 +66,35 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
 Heading.displayName = "Heading"
 
 // Button Component — boutons luxe : coins nets, capitales espacées, encre → or
+type ButtonVariant = "primary" | "secondary" | "transparent"
+type ButtonSize = "small" | "medium" | "large"
+
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "transparent"
-  size?: "small" | "medium" | "large"
+  variant?: ButtonVariant
+  size?: ButtonSize
   isLoading?: boolean
 }
+
+/**
+ * Classes canoniques d'un bouton — à appliquer aussi aux LIENS qui ont
+ * l'apparence d'un bouton (jamais <a><button/></a> : HTML invalide).
+ */
+export const buttonVariants = ({
+  variant = "primary",
+  size = "medium",
+  className,
+}: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) =>
+  clsx(
+    "inline-flex select-none items-center justify-center gap-2 rounded-none font-medium uppercase tracking-caps text-xs leading-none whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft focus-visible:ring-offset-2 focus-visible:ring-offset-ivory disabled:pointer-events-none disabled:opacity-40",
+    variant === "primary" && "bg-ink text-ivory hover:bg-gold-deep",
+    variant === "secondary" &&
+      "border border-ink bg-transparent text-ink hover:border-gold-deep hover:text-gold-deep",
+    variant === "transparent" && "bg-transparent text-ink hover:bg-ivory-deep",
+    size === "small" && "h-10 px-5",
+    size === "medium" && "h-12 px-8",
+    size === "large" && "h-14 px-10",
+    className
+  )
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -89,20 +113,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || isLoading}
-        className={clsx(
-          "inline-flex gap-2 items-center justify-center rounded-none font-medium uppercase tracking-[0.18em] text-[0.72rem] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft focus-visible:ring-offset-2 focus-visible:ring-offset-ivory disabled:pointer-events-none disabled:opacity-40",
-          variant === "primary" && "bg-ink text-ivory hover:bg-gold-deep",
-          variant === "secondary" &&
-            "bg-transparent text-ink border border-ink hover:border-gold-deep hover:text-gold-deep",
-          variant === "transparent" && "bg-transparent text-ink hover:bg-ivory-deep",
-          size === "small" && "h-9 px-4",
-          size === "medium" && "h-11 px-6",
-          size === "large" && "h-12 px-8",
-          className
-        )}
+        aria-busy={isLoading || undefined}
+        className={buttonVariants({ variant, size, className })}
         {...props}
       >
-        {isLoading ? "…" : children}
+        {isLoading ? (
+          <span
+            aria-hidden
+            className="h-3.5 w-3.5 animate-spin rounded-full border border-current border-t-transparent"
+          />
+        ) : (
+          children
+        )}
       </button>
     )
   }
@@ -117,7 +139,7 @@ export const Container = forwardRef<HTMLDivElement, ContainerProps>(
     return (
       <div
         ref={ref}
-        className={clsx("bg-ivory-paper border border-hairline p-4", className)}
+        className={clsx("panel", className)}
         {...props}
       >
         {children}
@@ -138,13 +160,13 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
       <span
         ref={ref}
         className={clsx(
-          "inline-flex items-center rounded-full px-2.5 py-1 text-[0.7rem] font-medium tracking-wide",
-          color === "green" && "bg-[#e9efe6] text-[#41563f]",
-          color === "red" && "bg-[#f5e8e5] text-[#8a3d31]",
-          color === "blue" && "bg-[#e7ecf3] text-[#3c4f69]",
-          color === "orange" && "bg-[#f4ebe1] text-[#8a5c34]",
+          "inline-flex items-center rounded-full px-2.5 py-1 text-2xs font-medium tracking-wide",
+          color === "green" && "bg-success-bg text-success",
+          color === "red" && "bg-danger-bg text-danger",
+          color === "blue" && "bg-info-bg text-info",
+          color === "orange" && "bg-warning-bg text-warning",
           color === "grey" && "bg-ivory-deep text-ink-soft",
-          color === "purple" && "bg-[#ebe7f1] text-[#55436a]",
+          color === "purple" && "bg-ivory-deep text-ink-soft",
           className
         )}
         {...props}
@@ -207,7 +229,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(
       <label
         ref={ref}
         className={clsx(
-          "text-[0.7rem] uppercase tracking-[0.16em] text-ink-muted",
+          "text-2xs uppercase tracking-caps text-ink-muted",
           className
         )}
         {...props}
@@ -233,7 +255,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             className={clsx(
-              "w-full bg-transparent border-none py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted/40 outline-none disabled:cursor-not-allowed disabled:opacity-40",
+              "w-full bg-transparent border-none py-2.5 text-body text-ink placeholder:text-ink-muted/40 outline-none disabled:cursor-not-allowed disabled:opacity-40",
               className
             )}
             {...props}
@@ -325,7 +347,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
       <th
         ref={ref}
         className={clsx(
-          "h-12 px-4 text-left align-middle text-[0.7rem] uppercase tracking-[0.14em] font-normal text-ink-muted [&:has([role=checkbox])]:pr-0",
+          "h-12 px-4 text-left align-middle text-2xs uppercase tracking-caps-sm font-normal text-ink-muted [&:has([role=checkbox])]:pr-0",
           className
         )}
         {...props}

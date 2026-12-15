@@ -1,24 +1,24 @@
-import { Heading, Text } from "@modules/common/components/ui"
-
-import InteractiveLink from "@modules/common/components/interactive-link"
+import { buttonVariants } from "@modules/common/components/ui"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { getServerT } from "@lib/i18n/server"
 
+/** Panier vide — en-tête de page canonique + CTA unique. */
 const EmptyCartMessage = async () => {
   const t = await getServerT()
   return (
-    <div className="py-48 px-2 flex flex-col justify-center items-start" data-testid="empty-cart-message">
-      <Heading
-        level="h1"
-        className="font-display text-4xl font-light text-ink"
+    <div
+      className="page-header flex min-h-[50vh] flex-col items-start justify-center pb-24 small:pb-32"
+      data-testid="empty-cart-message"
+    >
+      <p className="t-eyebrow">{t("cart.eyebrow")}</p>
+      <h1 className="mt-4 t-page-title">{t("cart.title")}</h1>
+      <p className="mt-5 max-w-[32rem] t-body">{t("cart.empty.body")}</p>
+      <LocalizedClientLink
+        href="/store"
+        className={buttonVariants({ className: "mt-10" })}
       >
-        {t("cart.title")}
-      </Heading>
-      <Text className="mt-4 mb-6 max-w-[32rem] text-[0.95rem] leading-7 text-ink-soft">
-        {t("cart.empty.body")}
-      </Text>
-      <div>
-        <InteractiveLink href="/store">{t("cart.empty.cta")}</InteractiveLink>
-      </div>
+        {t("cart.empty.cta")}
+      </LocalizedClientLink>
     </div>
   )
 }

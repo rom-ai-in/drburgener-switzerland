@@ -46,7 +46,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
         {label && (
           <Label>
             {label}
-            {required && <span className="text-rose-500"> *</span>}
+            {required && <span className="text-gold-deep"> *</span>}
           </Label>
         )}
         <div
@@ -65,7 +65,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
             defaultValue={defaultValue}
             required={required}
             {...props}
-            className="appearance-none flex-1 bg-transparent border-none py-2.5 pr-8 text-[0.95rem] text-ink outline-none cursor-pointer"
+            className="appearance-none flex-1 bg-transparent border-none py-2.5 pr-8 text-body text-ink outline-none cursor-pointer"
           >
             <option disabled value="">
               {placeholder}

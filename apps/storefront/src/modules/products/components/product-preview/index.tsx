@@ -35,7 +35,7 @@ export default async function ProductPreview({
   const caption = (
     <div className="mt-5 flex items-baseline justify-between gap-4">
       <h3
-        className="min-w-0 flex-1 text-[0.92rem] font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
+        className="min-w-0 flex-1 text-sm font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
         data-testid="product-title"
       >
         {product.title}

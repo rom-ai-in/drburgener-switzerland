@@ -69,18 +69,18 @@ export default async function ProductRitual() {
         {/* En-tête éditorial */}
         <Reveal className="flex flex-col gap-y-5 small:flex-row small:items-end small:justify-between small:gap-x-16">
           <div>
-            <p className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+            <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
               {t("nav.side.maison")} · Savoir-faire
             </p>
             <h2
-              className="mt-3 font-display text-[2.1rem] font-light leading-tight text-ink small:text-[2.6rem]"
+              className="mt-3 font-display text-3xl font-light leading-tight text-ink small:text-display"
               data-testid="ritual-title"
             >
               {t("pdp.ritual.title")}
             </h2>
           </div>
           <p
-            className="max-w-[46ch] text-[0.85rem] leading-6 text-ink-soft small:pb-1.5 small:text-right"
+            className="max-w-[46ch] text-sm leading-6 text-ink-soft small:pb-1.5 small:text-right"
             data-testid="ritual-copy"
           >
             {t("pdp.ritual.copy")}
@@ -105,7 +105,7 @@ export default async function ProductRitual() {
             >
               <div className="flex items-center gap-4">
                 <span
-                  className="font-display text-[1.9rem] font-light leading-none text-gold-soft"
+                  className="font-display text-3xl font-light leading-none text-gold-soft"
                   aria-hidden="true"
                 >
                   {step.n}
@@ -113,12 +113,12 @@ export default async function ProductRitual() {
                 <RitualIcon name={step.icon} />
               </div>
               <h3
-                className="mt-6 font-display text-[1.35rem] font-light text-ink"
+                className="mt-6 font-display text-xl font-light text-ink"
                 data-testid={`ritual-step-${step.n}-title`}
               >
                 {t(`${step.key}.title`)}
               </h3>
-              <p className="mt-3 text-[0.82rem] leading-6 text-ink-soft">
+              <p className="mt-3 text-meta leading-6 text-ink-soft">
                 {t(`${step.key}.text`)}
               </p>
             </li>

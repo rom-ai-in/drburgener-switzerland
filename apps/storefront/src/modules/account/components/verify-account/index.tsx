@@ -40,7 +40,7 @@ const VerifyAccount = () => {
       className="mx-auto flex w-full max-w-sm flex-col items-center gap-y-5 text-center"
       data-testid="verify-account-page"
     >
-      <p className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+      <p className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
         Dr Burgener
       </p>
       <h1 className="font-display text-3xl font-light leading-tight text-ink small:text-4xl">

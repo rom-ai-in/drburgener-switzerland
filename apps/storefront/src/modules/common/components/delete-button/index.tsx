@@ -1,17 +1,25 @@
+"use client"
+
 import { deleteLineItem } from "@lib/data/cart"
 import { notifyCartUpdated } from "@lib/util/cart-events"
 import { Spinner, Trash } from "@medusajs/icons"
 import { clx } from "@modules/common/components/ui"
 import { useState } from "react"
 
+/**
+ * Retrait d'une ligne : lien texte capitales (registre maison), icône seule
+ * quand aucun libellé n'est fourni. Cible tactile ≥ 32 px.
+ */
 const DeleteButton = ({
   id,
   children,
   className,
+  "data-testid": dataTestid,
 }: {
   id: string
   children?: React.ReactNode
   className?: string
+  "data-testid"?: string
 }) => {
   const [isDeleting, setIsDeleting] = useState(false)
 
@@ -25,20 +33,23 @@ const DeleteButton = ({
   }
 
   return (
-    <div
+    <button
+      type="button"
       className={clx(
-        "flex items-center justify-between text-sm",
+        "inline-flex min-h-[32px] items-center gap-x-1.5 text-2xs font-medium uppercase tracking-caps text-ink-muted underline-offset-4 transition-colors duration-200 hover:text-gold-deep hover:underline disabled:opacity-40",
         className
       )}
+      onClick={() => handleDelete(id)}
+      disabled={isDeleting}
+      data-testid={dataTestid}
     >
-      <button
-        className="flex gap-x-1 text-ink-soft hover:text-ink cursor-pointer"
-        onClick={() => handleDelete(id)}
-      >
-        {isDeleting ? <Spinner className="animate-spin" /> : <Trash />}
-        <span>{children}</span>
-      </button>
-    </div>
+      {isDeleting ? (
+        <Spinner className="h-3.5 w-3.5 animate-spin" />
+      ) : (
+        !children && <Trash className="h-4 w-4" />
+      )}
+      {children && <span>{children}</span>}
+    </button>
   )
 }
 

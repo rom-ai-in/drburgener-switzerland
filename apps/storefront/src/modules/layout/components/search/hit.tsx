@@ -46,7 +46,7 @@ const SearchHit = ({ hit, onNavigate }: SearchHitProps) => {
             </div>
           )}
         </div>
-        <span className="line-clamp-2 text-[0.85rem] text-ink transition-colors duration-200 group-hover:text-gold-deep">
+        <span className="line-clamp-2 text-sm text-ink transition-colors duration-200 group-hover:text-gold-deep">
           {hit.title}
         </span>
       </LocalizedClientLink>

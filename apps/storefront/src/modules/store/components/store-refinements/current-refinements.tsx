@@ -92,13 +92,13 @@ const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
       data-testid="current-refinements"
     >
       <div className="flex items-center justify-between gap-x-2">
-        <span className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+        <span className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
           {t("common.appliedFilters")}
         </span>
         {canClearAll && (
           <button
             onClick={clearAll}
-            className="text-[0.66rem] uppercase tracking-[0.16em] text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
+            className="text-2xs uppercase tracking-caps text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
             data-testid="clear-refinements"
           >
             {t("common.clearAll")}
@@ -119,7 +119,7 @@ const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
               <button
                 onClick={() => refine(refinement)}
                 aria-label={`${t("common.remove")} ${label}`}
-                className="flex h-8 items-center gap-x-1.5 border border-hairline px-3 text-[0.7rem] tracking-[0.04em] text-ink-soft transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
+                className="flex h-8 items-center gap-x-1.5 border border-hairline px-3 text-2xs tracking-[0.04em] text-ink-soft transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep"
                 data-testid="remove-refinement"
               >
                 {label}

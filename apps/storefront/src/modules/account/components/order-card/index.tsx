@@ -47,13 +47,13 @@ const OrderCard = async ({ order }: OrderCardProps) => {
             </span>
           </span>
           <span
-            className="text-[0.7rem] uppercase tracking-[0.2em] text-ink-muted"
+            className="text-2xs uppercase tracking-caps text-ink-muted"
             data-testid="order-created-at"
           >
             {formattedDate}
           </span>
         </div>
-        <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep">
+        <span className="text-2xs font-medium uppercase tracking-caps text-gold-deep">
           {STATUS_LABEL_KEY[order.status ?? ""]
             ? t(STATUS_LABEL_KEY[order.status ?? ""])
             : order.status}
@@ -99,13 +99,13 @@ const OrderCard = async ({ order }: OrderCardProps) => {
               currency_code: order.currency_code,
             })}
           </span>
-          <span className="text-xs uppercase tracking-[0.16em] text-ink-muted">
+          <span className="text-xs uppercase tracking-caps text-ink-muted">
             {t("account.pieces", { count: numberOfLines })}
           </span>
         </div>
         <LocalizedClientLink
           href={`/account/orders/details/${order.id}`}
-          className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep underline-offset-4 transition-colors hover:text-gold hover:underline"
+          className="text-2xs font-medium uppercase tracking-caps text-gold-deep underline-offset-4 transition-colors hover:text-gold hover:underline"
           data-testid="order-details-link"
         >
           {t("account.orders.view")}

@@ -51,7 +51,7 @@ export default function CardImage({
       className={
         natural
           ? "h-auto w-full"
-          : "absolute inset-0 h-full w-full object-contain object-center transition-transform duration-[900ms] ease-luxury group-hover:scale-[1.03]"
+          : "absolute inset-0 h-full w-full object-contain object-center transition-transform duration-900 ease-luxury group-hover:scale-[1.03]"
       }
     />
   )

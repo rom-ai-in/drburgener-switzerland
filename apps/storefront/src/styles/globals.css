@@ -17,15 +17,6 @@
     scrollbar-width: none; /* Firefox */
   }
 
-  input:focus ~ label,
-  input:not(:placeholder-shown) ~ label {
-    @apply -translate-y-2 text-xsmall-regular;
-  }
-
-  input:focus ~ label {
-    @apply left-0;
-  }
-
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -35,9 +26,11 @@
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    border: 1px solid #212121;
-    -webkit-text-fill-color: #212121;
-    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    /* champs ouverts (filet seul) : l'autofill ne doit ni encadrer ni
+       blanchir — on garde l'encre et le fond papier de la maison */
+    -webkit-text-fill-color: #1a1712;
+    -webkit-box-shadow: 0 0 0px 1000px #fffdf8 inset;
+    caret-color: #1a1712;
     transition: background-color 5000s ease-in-out 0s;
   }
 
@@ -50,8 +43,72 @@
 }
 
 @layer components {
+  /* ── Système de mise en page canonique ─────────────────────────────────
+     Gouttière unique 24 px mobile → 40 px desktop ; rythme vertical des
+     sections 64 → 96 px ; en-tête de page 48 → 64 px. */
   .content-container {
-    @apply max-w-[1440px] w-full mx-auto px-6;
+    @apply max-w-[1440px] w-full mx-auto px-6 small:px-10;
+  }
+
+  .section {
+    @apply py-16 small:py-24;
+  }
+
+  .section-sm {
+    @apply py-12 small:py-16;
+  }
+
+  .page-header {
+    @apply pt-12 pb-10 small:pt-16 small:pb-14;
+  }
+
+  /* ── Typographie canonique ───────────────────────────────────────────── */
+  .t-eyebrow {
+    @apply text-2xs font-medium uppercase tracking-caps-lg text-gold-deep;
+  }
+
+  .t-label {
+    @apply text-2xs font-normal uppercase tracking-caps text-ink-muted;
+  }
+
+  .t-page-title {
+    @apply font-display text-display-sm font-light tracking-[-0.01em] text-ink small:text-display-lg;
+  }
+
+  .t-section-title {
+    @apply font-display text-3xl font-light leading-[1.12] text-ink small:text-display;
+  }
+
+  .t-block-title {
+    @apply font-display text-2xl font-light leading-tight text-ink small:text-title;
+  }
+
+  .t-item-title {
+    @apply font-display text-xl font-light leading-snug text-ink;
+  }
+
+  .t-body {
+    @apply text-body leading-relaxed text-ink-soft;
+  }
+
+  .t-meta {
+    @apply text-meta text-ink-muted;
+  }
+
+  /* Lien texte souligné (CTA secondaire éditorial) */
+  .t-link {
+    @apply inline-flex items-center gap-x-2 border-b border-ink pb-1 text-xs font-medium uppercase tracking-caps text-ink transition-colors duration-200 hover:border-gold-deep hover:text-gold-deep;
+  }
+
+  /* ── Surfaces ────────────────────────────────────────────────────────
+     Toute surface teintée ou encadrée porte un padding interne : jamais de
+     texte collé au bord. panel = carte de contenu ; panel-quiet = encart. */
+  .panel {
+    @apply border border-hairline bg-ivory-paper p-6 small:p-8;
+  }
+
+  .panel-quiet {
+    @apply bg-ivory-deep p-6 small:p-8;
   }
 
   .contrast-btn {

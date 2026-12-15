@@ -26,7 +26,7 @@ export default async function Footer() {
 
   return (
     <footer className="w-full border-t border-hairline bg-ivory-paper">
-      <div className="content-container flex w-full flex-col py-16 sm:py-20">
+      <div className="content-container flex w-full flex-col py-16 xsmall:py-20">
         <div className="flex flex-col gap-y-12 small:flex-row small:items-start small:justify-between">
           {/* Brand */}
           <div className="max-w-sm">
@@ -36,7 +36,7 @@ export default async function Footer() {
             >
               Dr Burgener
             </LocalizedClientLink>
-            <p className="mt-2 text-[0.7rem] uppercase tracking-[0.28em] text-ink-muted">
+            <p className="mt-2 t-label">
               {t("footer.since")}
             </p>
             <p className="mt-6 text-sm leading-relaxed text-ink-soft">
@@ -45,19 +45,19 @@ export default async function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-x-10 gap-y-10 md:gap-x-20">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-10 small:gap-x-20">
             <div className="flex flex-col gap-y-3">
-              <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+              <span className="t-eyebrow">
                 {t("footer.collections")}
               </span>
               <ul
-                className="flex flex-col gap-y-2.5"
+                className="flex flex-col gap-y-1"
                 data-testid="footer-collections"
               >
                 {COLLECTIONS.map((c) => (
                   <li key={c.handle}>
                     <LocalizedClientLink
-                      className="text-sm text-ink-soft transition-colors hover:text-gold-deep"
+                      className="inline-block py-1.5 text-sm text-ink-soft transition-colors hover:text-gold-deep"
                       href={`/categories/${c.handle}`}
                       data-testid="footer-category-link"
                     >
@@ -69,14 +69,14 @@ export default async function Footer() {
             </div>
 
             <div className="flex flex-col gap-y-3">
-              <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+              <span className="t-eyebrow">
                 {t("footer.customerCare")}
               </span>
-              <ul className="flex flex-col gap-y-2.5">
+              <ul className="flex flex-col gap-y-1">
                 {CUSTOMER_CARE.map((l) => (
                   <li key={l.href}>
                     <LocalizedClientLink
-                      className="text-sm text-ink-soft transition-colors hover:text-gold-deep"
+                      className="inline-block py-1.5 text-sm text-ink-soft transition-colors hover:text-gold-deep"
                       href={l.href}
                     >
                       {t(l.labelKey)}
@@ -89,11 +89,11 @@ export default async function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex w-full flex-col gap-y-3 border-t border-hairline pt-6 text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex w-full flex-col gap-y-3 border-t border-hairline pt-6 text-ink-muted xsmall:flex-row xsmall:items-center xsmall:justify-between">
           <span className="text-xs">
             {t("footer.copyright", { year: new Date().getFullYear() })}
           </span>
-          <span className="text-[0.7rem] uppercase tracking-[0.24em]">
+          <span className="text-2xs uppercase tracking-caps-lg">
             {t("footer.tagline")}
           </span>
         </div>

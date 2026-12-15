@@ -165,7 +165,7 @@ export function Reveal({
       ref,
       "data-reveal": "",
       className: [
-        "transition-[opacity,transform] duration-[600ms] ease-luxury",
+        "transition-[opacity,transform] duration-600 ease-luxury",
         "motion-reduce:transition-none",
         visible ? SHOWN[variant] : HIDDEN[variant],
         className,

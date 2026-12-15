@@ -87,14 +87,14 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
           onClick={() => setOpen(true)}
           aria-label={t("nav.menu")}
           aria-expanded={open}
-          className="relative flex h-full items-center gap-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-200 hover:text-gold-deep focus:outline-none"
+          className="relative -ml-3 flex h-11 min-w-[44px] items-center justify-center gap-2.5 px-3 text-2xs font-medium uppercase tracking-caps text-ink transition-colors duration-200 hover:text-gold-deep focus:outline-none focus-visible:ring-1 focus-visible:ring-gold-soft"
         >
-          <span className="flex flex-col gap-[3.5px]" aria-hidden="true">
-            <span className="h-px w-4 bg-current" />
-            <span className="h-px w-4 bg-current" />
-            <span className="h-px w-4 bg-current" />
+          <span className="flex flex-col gap-[4px]" aria-hidden="true">
+            <span className="h-px w-[18px] bg-current" />
+            <span className="h-px w-[18px] bg-current" />
+            <span className="h-px w-[18px] bg-current" />
           </span>
-          {t("nav.menu")}
+          <span className="hidden xsmall:inline">{t("nav.menu")}</span>
         </button>
 
         {mounted &&
@@ -117,7 +117,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                 <LocalizedClientLink
                   href="/"
                   onClick={() => setOpen(false)}
-                  className="font-display text-base font-medium uppercase tracking-[0.3em] text-ink"
+                  className="font-display text-base font-medium uppercase tracking-caps-xl text-ink"
                 >
                   Dr Burgener
                 </LocalizedClientLink>
@@ -137,7 +137,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                 {MENU_SECTIONS.map((section, si) => (
                   <div key={section.eyebrowKey} className={si > 0 ? "mt-9" : ""}>
                     <p
-                      className="animate-fade-up mb-4 text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep"
+                      className="animate-fade-up mb-4 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep"
                       style={{ animationDelay: `${60 + si * 60}ms` }}
                     >
                       {t(section.eyebrowKey)}
@@ -154,7 +154,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                             <LocalizedClientLink
                               href={item.href}
                               onClick={() => setOpen(false)}
-                              className="group flex min-h-[56px] items-center justify-between border-b border-hairline/60 font-display text-[1.7rem] font-light text-ink transition-colors duration-200 hover:text-gold-deep"
+                              className="group flex min-h-[56px] items-center justify-between border-b border-hairline/60 font-display text-title font-light text-ink transition-colors duration-200 hover:text-gold-deep"
                               data-testid={`${(item.labelKey ?? item.label!)
                                 .toLowerCase()
                                 .replace(/[^a-z]+/g, "-")}-link`}
@@ -211,7 +211,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                     />
                   </div>
                 </div>
-                <span className="mt-4 block text-[0.62rem] uppercase tracking-[0.22em] text-ink-muted">
+                <span className="mt-4 block text-2xs uppercase tracking-caps-lg text-ink-muted">
                   © {new Date().getFullYear()} Dr Burgener Switzerland
                 </span>
               </div>

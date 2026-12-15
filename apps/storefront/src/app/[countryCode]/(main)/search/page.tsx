@@ -53,12 +53,12 @@ export default async function SearchPage(props: Props) {
         className="mb-10 mt-6 max-w-xl"
       />
       {query && (
-        <p className="mb-6 text-[0.8rem] uppercase tracking-[0.16em] text-ink-muted">
+        <p className="mb-6 text-meta uppercase tracking-caps text-ink-muted">
           {t("search.results", { count: response.count })}
         </p>
       )}
       {query && response.products.length === 0 ? (
-        <p className="text-[0.9rem] leading-7 text-ink-soft">
+        <p className="text-sm leading-7 text-ink-soft">
           {t("search.noResults", { query })}
         </p>
       ) : (

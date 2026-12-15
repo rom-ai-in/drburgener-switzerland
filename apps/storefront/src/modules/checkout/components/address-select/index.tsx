@@ -39,7 +39,7 @@ const AddressSelect = ({
     <Listbox onChange={handleSelect} value={selectedAddress?.id}>
       <div className="relative">
         <Listbox.Button
-          className="relative w-full flex justify-between items-center px-0 py-2.5 text-left bg-transparent border-b border-hairline cursor-default focus:outline-none focus-visible:border-gold-soft text-[0.95rem] text-ink"
+          className="relative w-full flex justify-between items-center px-0 py-2.5 text-left bg-transparent border-b border-hairline cursor-default focus:outline-none focus-visible:border-gold-soft text-body text-ink"
           data-testid="shipping-address-select"
         >
           {({ open }) => (
@@ -64,7 +64,7 @@ const AddressSelect = ({
           leaveTo="opacity-0"
         >
           <Listbox.Options
-            className="absolute z-20 w-full overflow-auto text-sm bg-ivory-paper border border-top-0 max-h-60 focus:outline-none sm:text-sm"
+            className="absolute z-20 w-full overflow-auto text-sm bg-ivory-paper border border-t-0 max-h-60 focus:outline-none xsmall:text-sm"
             data-testid="shipping-address-options"
           >
             {addresses.map((address) => {
@@ -89,7 +89,7 @@ const AddressSelect = ({
                           {address.company}
                         </span>
                       )}
-                      <div className="flex flex-col text-left text-[0.95rem] mt-2">
+                      <div className="flex flex-col text-left text-body mt-2">
                         <span>
                           {address.address_1}
                           {address.address_2 && (

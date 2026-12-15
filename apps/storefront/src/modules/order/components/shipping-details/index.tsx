@@ -26,7 +26,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           className="flex flex-col w-full small:w-1/3"
           data-testid="shipping-address-summary"
         >
-          <Text className="mb-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep">
+          <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
             {t("order.shippingAddress")}
           </Text>
           <Text className="text-sm text-ink-soft">
@@ -50,7 +50,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           className="flex flex-col w-full small:w-1/3"
           data-testid="shipping-contact-summary"
         >
-          <Text className="mb-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep">
+          <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
             {t("help.contact")}
           </Text>
           <Text className="text-sm text-ink-soft">
@@ -63,7 +63,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           className="flex flex-col w-full small:w-1/3"
           data-testid="shipping-method-summary"
         >
-          <Text className="mb-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep">
+          <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
             {t("order.method")}
           </Text>
           <Text className="text-sm text-ink-soft">

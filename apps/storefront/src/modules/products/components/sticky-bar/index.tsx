@@ -63,10 +63,10 @@ export default function StickyBar({
           </LocalizedClientLink>
         )}
         <div className="flex min-w-0 flex-1 flex-col justify-center">
-          <span className="truncate font-display text-[1.05rem] font-light text-ink">
+          <span className="truncate font-display text-base font-light text-ink">
             {product.title}
           </span>
-          <span className="mt-0.5 text-[0.58rem] font-medium uppercase tracking-[0.26em] text-gold-deep">
+          <span className="mt-0.5 text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
             {t("pdp.sticky.label")}
           </span>
         </div>

@@ -19,7 +19,7 @@ const Login = ({ setCurrentView }: Props) => {
       className="flex w-full max-w-md flex-col items-center"
       data-testid="login-page"
     >
-      <span className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-gold-deep">
+      <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
         {t("account.login.eyebrow")}
       </span>
       <h1 className="mt-4 text-center font-display text-4xl font-light text-ink">

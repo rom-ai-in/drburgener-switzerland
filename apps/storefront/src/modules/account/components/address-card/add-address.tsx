@@ -135,7 +135,7 @@ const AddAddress = ({
             </div>
             {formState.error && (
               <div
-                className="text-rose-500 text-sm py-2"
+                className="text-danger text-sm py-2"
                 data-testid="address-error"
               >
                 {formState.error}

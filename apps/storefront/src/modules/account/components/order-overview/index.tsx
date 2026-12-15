@@ -18,7 +18,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
       className="flex w-full flex-col items-center gap-y-5 py-20 text-center"
       data-testid="no-orders-container"
     >
-      <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+      <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
         Your history
       </span>
       <h2 className="font-display text-3xl font-light text-ink">
@@ -32,7 +32,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
         <LocalizedClientLink
           href="/"
           passHref
-          className="inline-block border border-ink px-9 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-ivory-paper"
+          className="inline-block border border-ink px-9 py-3.5 text-2xs font-medium uppercase tracking-caps text-ink transition-colors hover:bg-ink hover:text-ivory-paper"
           data-testid="continue-shopping-button"
         >
           Discover the collections

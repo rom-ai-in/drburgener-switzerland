@@ -14,7 +14,7 @@ export default async function CheckoutLayout({
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
             href="/cart"
-            className="group flex flex-1 basis-0 items-center gap-x-2 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors hover:text-gold-deep"
+            className="group flex flex-1 basis-0 items-center gap-x-2 text-2xs font-medium uppercase tracking-caps text-ink-soft transition-colors hover:text-gold-deep"
             data-testid="back-to-cart-link"
           >
             <ChevronDown className="rotate-90 transition-transform duration-300 group-hover:-translate-x-0.5" size={14} />

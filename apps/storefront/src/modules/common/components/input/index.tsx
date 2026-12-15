@@ -44,7 +44,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {(topLabel || label) && (
           <Label>
             {topLabel || label}
-            {required && <span className="text-rose-500"> *</span>}
+            {required && <span className="text-gold-deep"> *</span>}
           </Label>
         )}
         <div className="relative flex items-center border-b border-hairline transition-colors duration-200 focus-within:border-gold-soft">
@@ -52,7 +52,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             type={inputType}
             name={name}
             required={required}
-            className="block w-full bg-transparent border-none py-2.5 pr-8 text-[0.95rem] text-ink placeholder:text-ink-muted/40 outline-none appearance-none"
+            className="block w-full bg-transparent border-none py-2.5 pr-8 text-body text-ink placeholder:text-ink-muted/40 outline-none appearance-none"
             {...props}
             ref={inputRef}
           />

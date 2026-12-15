@@ -459,6 +459,7 @@ const ja: Record<string, string> = {
   "checkout.backToCart": "カートに戻る",
   "checkout.back": "戻る",
   "checkout.contact": "連絡先",
+  "cart.unit": "個",
 }
 
 export default ja

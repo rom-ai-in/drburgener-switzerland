@@ -32,7 +32,7 @@ export default async function OrderCompletedTemplate({
           data-testid="order-complete-container"
         >
           <div className="mb-2">
-            <span className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-gold-deep">
+            <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
               {t("order.confirmed.eyebrow")}
             </span>
             <Heading

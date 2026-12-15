@@ -24,7 +24,7 @@ export default async function Profile() {
   return (
     <div className="w-full" data-testid="profile-page-wrapper">
       <div className="mb-10 flex flex-col gap-y-3">
-        <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+        <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
           Your details
         </span>
         <h1 className="font-display text-4xl font-light text-ink">Profile</h1>

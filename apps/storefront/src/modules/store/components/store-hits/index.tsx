@@ -60,7 +60,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
         <p className="font-display text-2xl font-light text-ink">
           {t("common.errorTitle")}
         </p>
-        <p className="mt-3 text-[0.8rem] text-ink-soft">
+        <p className="mt-3 text-meta text-ink-soft">
           {error?.message ?? t("common.tryAgain")}
         </p>
       </div>
@@ -76,10 +76,10 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
           className="border-t border-hairline py-20 text-center"
           data-testid="no-products"
         >
-          <p className="font-display text-[1.6rem] font-light text-ink">
+          <p className="font-display text-2xl font-light text-ink">
             {t("store.empty.title")}
           </p>
-          <p className="mx-auto mt-3 max-w-[42ch] text-[0.8rem] leading-relaxed text-ink-soft">
+          <p className="mx-auto mt-3 max-w-[42ch] text-meta leading-relaxed text-ink-soft">
             {t("store.empty.body")}
           </p>
         </div>
@@ -120,7 +120,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                   className="mt-4 flex items-baseline justify-between gap-4"
                 >
                   <h3
-                    className="min-w-0 flex-1 text-[0.88rem] font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
+                    className="min-w-0 flex-1 text-sm font-normal leading-snug tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-gold-deep"
                     data-testid="product-title"
                   >
                     {hit.title}
@@ -131,7 +131,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                 {/* Découverte au survol */}
                 <p
                   aria-hidden
-                  className="mt-2.5 translate-y-1 text-[0.58rem] font-medium uppercase tracking-[0.26em] text-gold-deep opacity-0 transition-all duration-300 ease-luxury group-hover:translate-y-0 group-hover:opacity-100"
+                  className="mt-2.5 translate-y-1 text-2xs font-medium uppercase tracking-caps-lg text-gold-deep opacity-0 transition-all duration-300 ease-luxury group-hover:translate-y-0 group-hover:opacity-100"
                 >
                   {t("common.discover")}
                 </p>

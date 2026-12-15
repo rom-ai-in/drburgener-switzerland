@@ -99,10 +99,10 @@ const OptionRefinements = () => {
             <Accordion.Header>
               <Accordion.Trigger className="flex w-full items-center justify-between py-2 text-left">
                 <div className="flex items-center gap-2">
-                  <span className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+                  <span className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
                     {group.title}
                   </span>
-                  <span className="text-[0.66rem] text-ink-muted">
+                  <span className="text-2xs text-ink-muted">
                     ({selectedCount})
                   </span>
                 </div>
@@ -124,7 +124,7 @@ const OptionRefinements = () => {
                     onClick={() => refine(value.value)}
                     aria-pressed={value.isRefined}
                     className={clsx(
-                      "flex h-9 items-center gap-x-1.5 border px-3.5 text-[0.72rem] tracking-[0.04em] transition-colors duration-200",
+                      "flex h-9 items-center gap-x-1.5 border px-3.5 text-xs tracking-[0.04em] transition-colors duration-200",
                       {
                         "border-gold-deep bg-ivory-deep text-gold-deep":
                           value.isRefined,

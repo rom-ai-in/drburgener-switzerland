@@ -46,28 +46,28 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
   const t = useT()
   return (
-    <div className="py-8 text-[0.9rem] leading-6 text-ink-soft">
+    <div className="py-8 text-sm leading-6 text-ink-soft">
       <div className="grid grid-cols-2 gap-x-8 gap-y-5">
         <div className="flex flex-col gap-y-1">
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-muted">
+          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
             {t("pdp.details.origin")}
           </span>
           <p className="text-ink">{product.origin_country ?? "Switzerland"}</p>
         </div>
         <div className="flex flex-col gap-y-1">
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-muted">
+          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
             {t("pdp.details.type")}
           </span>
           <p className="text-ink">{product.type ? product.type.value : "Skincare"}</p>
         </div>
         <div className="flex flex-col gap-y-1">
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-muted">
+          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
             {t("pdp.details.material")}
           </span>
           <p className="text-ink">{product.material ?? "—"}</p>
         </div>
         <div className="flex flex-col gap-y-1">
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-muted">
+          <span className="text-2xs font-medium uppercase tracking-caps text-ink-muted">
             {t("pdp.details.weight")}
           </span>
           <p className="text-ink">{product.weight ? `${product.weight} g` : "—"}</p>
@@ -80,7 +80,7 @@ const ProductInfoTab = ({ product }: ProductTabsProps) => {
 const ShippingInfoTab = () => {
   const t = useT()
   return (
-    <div className="py-8 text-[0.9rem] leading-6 text-ink-soft">
+    <div className="py-8 text-sm leading-6 text-ink-soft">
       <div className="grid grid-cols-1 gap-y-8">
         <div className="flex items-start gap-x-3">
           <FastDelivery />

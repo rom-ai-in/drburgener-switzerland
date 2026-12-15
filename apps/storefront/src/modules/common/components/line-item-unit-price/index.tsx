@@ -6,12 +6,15 @@ type LineItemUnitPriceProps = {
   item: HttpTypes.StoreCartLineItem | HttpTypes.StoreOrderLineItem
   style?: "default" | "tight"
   currencyCode: string
+  /** rendu en ligne (dans une phrase « 2 × CHF 390 ») */
+  inline?: boolean
 }
 
 const LineItemUnitPrice = ({
   item,
   style = "default",
   currencyCode,
+  inline,
 }: LineItemUnitPriceProps) => {
   const total = item.total ?? 0
   const original_total = item.original_total ?? 0
@@ -21,33 +24,28 @@ const LineItemUnitPrice = ({
     ((original_total - total) / original_total) * 100
   )
 
+  const Wrapper = inline ? "span" : "div"
+
   return (
-    <div className="flex flex-col text-ink-muted justify-center h-full">
+    <Wrapper
+      className={clx(
+        inline ? "inline" : "flex h-full flex-col justify-center",
+        "text-ink-soft"
+      )}
+    >
       {hasReducedPrice && (
-        <>
-          <p>
-            {style === "default" && (
-              <span className="text-ink-muted">Original: </span>
-            )}
-            <span
-              className="line-through"
-              data-testid="product-unit-original-price"
-            >
-              {convertToLocale({
-                amount: original_total / item.quantity,
-                currency_code: currencyCode,
-              })}
-            </span>
-          </p>
-          {style === "default" && (
-            <span className="text-gold-deep">-{percentage_diff}%</span>
-          )}
-        </>
+        <span className="mr-1.5 text-ink-muted line-through" data-testid="product-unit-original-price">
+          {convertToLocale({
+            amount: original_total / item.quantity,
+            currency_code: currencyCode,
+          })}
+        </span>
+      )}
+      {hasReducedPrice && style === "default" && !inline && (
+        <span className="text-gold-deep">-{percentage_diff}%</span>
       )}
       <span
-        className={clx("text-[0.95rem]", {
-          "text-gold-deep": hasReducedPrice,
-        })}
+        className={clx({ "text-gold-deep": hasReducedPrice })}
         data-testid="product-unit-price"
       >
         {convertToLocale({
@@ -55,7 +53,7 @@ const LineItemUnitPrice = ({
           currency_code: currencyCode,
         })}
       </span>
-    </div>
+    </Wrapper>
   )
 }
 

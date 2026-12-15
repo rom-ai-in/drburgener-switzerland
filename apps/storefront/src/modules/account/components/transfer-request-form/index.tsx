@@ -24,7 +24,7 @@ export default function TransferRequestForm() {
 
   return (
     <div className="flex flex-col gap-y-4 w-full">
-      <div className="grid sm:grid-cols-2 items-center gap-x-8 gap-y-4 w-full">
+      <div className="grid xsmall:grid-cols-2 items-center gap-x-8 gap-y-4 w-full">
         <div className="flex flex-col gap-y-1">
           <Heading level="h3" className="!text-sm font-semibold text-ink">
             Order transfers
@@ -36,7 +36,7 @@ export default function TransferRequestForm() {
         </div>
         <form
           action={formAction}
-          className="flex flex-col gap-y-1 sm:items-end"
+          className="flex flex-col gap-y-1 xsmall:items-end"
         >
           <div className="flex flex-col gap-y-2 w-full">
             <Input className="w-full" name="order_id" placeholder="Order ID" />
@@ -51,19 +51,19 @@ export default function TransferRequestForm() {
         </form>
       </div>
       {!state.success && state.error && (
-        <Text className="text-[0.95rem] text-rose-500 text-right">
+        <Text className="text-body text-danger text-right">
           {state.error}
         </Text>
       )}
       {showSuccess && (
         <div className="flex justify-between p-4 bg-ivory-deep/40 w-full self-stretch items-center">
           <div className="flex gap-x-2 items-center">
-            <CheckCircleMiniSolid className="w-4 h-4 text-emerald-500" />
+            <CheckCircleMiniSolid className="w-4 h-4 text-success" />
             <div className="flex flex-col gap-y-1">
-              <Text className="text-[0.95rem] font-medium text-ink">
+              <Text className="text-body font-medium text-ink">
                 Transfer for order {state.order?.id} requested
               </Text>
-              <Text className="text-[0.95rem] text-ink-soft">
+              <Text className="text-body text-ink-soft">
                 Transfer request email sent to {state.order?.email}
               </Text>
             </div>

@@ -459,6 +459,7 @@ const ar: Record<string, string> = {
   "checkout.backToCart": "العودة إلى السلة",
   "checkout.back": "عودة",
   "checkout.contact": "معلومات الاتصال",
+  "cart.unit": "للقطعة",
 }
 
 export default ar

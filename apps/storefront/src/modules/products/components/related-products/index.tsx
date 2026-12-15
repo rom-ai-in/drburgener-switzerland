@@ -52,7 +52,7 @@ export default async function RelatedProducts({
   return (
     <div className="product-page-constraint">
       <div className="flex flex-col items-center text-center mb-16">
-        <span className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-gold-deep mb-6">
+        <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep mb-6">
           {t("pdp.related.title")}
         </span>
         <p className="font-display text-2xl font-light text-ink max-w-lg">

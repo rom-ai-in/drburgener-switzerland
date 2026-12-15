@@ -1,34 +1,23 @@
-import { Table } from "@modules/common/components/ui"
+import { clx } from "@modules/common/components/ui"
 
-const SkeletonLineItem = () => {
+/** Squelette d'une ligne panier/commande — même grille que la ligne réelle. */
+const SkeletonLineItem = ({ compact }: { compact?: boolean }) => {
   return (
-    <Table.Row className="w-full m-4">
-      <Table.Cell className="p-4 w-24">
-        <div className="flex w-24 h-24 p-4 bg-ivory-deep animate-pulse" />
-      </Table.Cell>
-      <Table.Cell className="text-left">
-        <div className="flex flex-col gap-y-2">
-          <div className="w-32 h-4 bg-ivory-deep animate-pulse" />
-          <div className="w-24 h-4 bg-ivory-deep animate-pulse" />
-        </div>
-      </Table.Cell>
-      <Table.Cell>
-        <div className="flex gap-2 items-center">
-          <div className="w-6 h-8 bg-ivory-deep animate-pulse" />
-          <div className="w-14 h-10 bg-ivory-deep animate-pulse" />
-        </div>
-      </Table.Cell>
-      <Table.Cell>
-        <div className="flex gap-2">
-          <div className="w-12 h-6 bg-ivory-deep animate-pulse" />
-        </div>
-      </Table.Cell>
-      <Table.Cell>
-        <div className="flex gap-2 justify-end">
-          <div className="w-12 h-6 bg-ivory-deep animate-pulse" />
-        </div>
-      </Table.Cell>
-    </Table.Row>
+    <li
+      className={clx(
+        "grid items-start border-b border-hairline last:border-b-0",
+        compact
+          ? "grid-cols-[64px_1fr] gap-x-4 py-4"
+          : "grid-cols-[88px_1fr] gap-x-5 py-6 small:grid-cols-[120px_1fr] small:gap-x-8 small:py-8"
+      )}
+    >
+      <div className="aspect-square w-full animate-pulse bg-ivory-deep" />
+      <div className="flex flex-col gap-y-2">
+        <div className="h-4 w-2/3 animate-pulse bg-ivory-deep" />
+        <div className="h-3 w-1/3 animate-pulse bg-ivory-deep" />
+        {!compact && <div className="mt-4 h-10 w-32 animate-pulse bg-ivory-deep" />}
+      </div>
+    </li>
   )
 }
 

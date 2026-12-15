@@ -146,16 +146,16 @@ export default async function Home(props: {
       <section className="bg-ivory py-20 small:py-32">
         <div className="content-container">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="mb-7 flex items-center justify-center gap-3 text-[0.62rem] font-medium uppercase tracking-[0.34em] text-gold-deep">
+            <p className="mb-7 flex items-center justify-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
               <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
               {t("home.manifesto.eyebrow")}
               <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
             </p>
-            <p className="font-display text-[1.55rem] font-light leading-[1.4] text-ink small:text-4xl small:leading-[1.3]">
+            <p className="font-display text-2xl font-light leading-[1.4] text-ink small:text-4xl small:leading-[1.3]">
               {t("home.manifesto.title")}
             </p>
             <div className="mx-auto mt-9 h-px w-16 bg-gold-soft" aria-hidden="true" />
-            <p className="mx-auto mt-9 max-w-xl text-[0.85rem] leading-relaxed text-ink-soft">
+            <p className="mx-auto mt-9 max-w-xl text-sm leading-relaxed text-ink-soft">
               {t("home.manifesto.copy")}
             </p>
           </Reveal>
@@ -166,10 +166,10 @@ export default async function Home(props: {
       <section className="bg-ivory-deep py-16 small:py-24">
         <div className="content-container">
           <Reveal className="mb-11 text-center">
-            <p className="mb-3 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-deep">
+            <p className="mb-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
               {t("home.destinations.eyebrow")}
             </p>
-            <h2 className="font-display text-3xl font-light text-ink small:text-[2.75rem]">
+            <h2 className="font-display text-3xl font-light text-ink small:text-display">
               {t("home.destinations.title")}
             </h2>
           </Reveal>
@@ -187,17 +187,17 @@ export default async function Home(props: {
                     fill
                     quality={75}
                     sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-900 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-noir/80 via-noir/15 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-7 text-left">
-                    <p className="text-[0.56rem] font-medium uppercase tracking-[0.3em] text-gold-soft">
+                    <p className="text-2xs font-medium uppercase tracking-caps-xl text-gold-soft">
                       {t(d.eyebrowKey)}
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-light text-ivory small:text-3xl">
                       {t(d.titleKey)}
                     </h3>
-                    <p className="mt-3 flex items-center gap-2 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ivory/85">
+                    <p className="mt-3 flex items-center gap-2 text-2xs font-medium uppercase tracking-caps text-ivory/85">
                       {t(d.ctaKey)}
                       <span
                         aria-hidden="true"
@@ -219,7 +219,7 @@ export default async function Home(props: {
         <div className="content-container">
           <Reveal className="mb-10 flex items-end justify-between gap-6">
             <div>
-              <p className="mb-3 flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.3em] text-gold-deep">
+              <p className="mb-3 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.collection.eyebrow")}
               </p>
@@ -229,14 +229,14 @@ export default async function Home(props: {
             </div>
             <LocalizedClientLink
               href="/store"
-              className="shrink-0 border-b border-ink pb-1 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-gold hover:text-gold-deep"
+              className="shrink-0 border-b border-ink pb-1 text-2xs font-medium uppercase tracking-caps text-ink transition-colors hover:border-gold hover:text-gold-deep"
             >
               {t("common.viewAll")}
             </LocalizedClientLink>
           </Reveal>
           <RevealGroup
             as="ul"
-            className="grid grid-cols-2 gap-x-6 gap-y-14 small:grid-cols-3 lg:grid-cols-4"
+            className="grid grid-cols-2 gap-x-6 gap-y-14 small:grid-cols-3 small:grid-cols-4"
           >
             {products.map((product) => (
               <li key={product.id}>
@@ -251,10 +251,10 @@ export default async function Home(props: {
       <section className="bg-ivory-deep py-16 small:py-24" data-testid="campaign-section">
         <div className="content-container">
           <Reveal className="mb-11 text-center">
-            <p className="mb-3 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-deep">
+            <p className="mb-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
               {t("home.campaign.eyebrow")}
             </p>
-            <h2 className="font-display text-3xl font-light text-ink small:text-[2.75rem]">
+            <h2 className="font-display text-3xl font-light text-ink small:text-display">
               {t("home.campaign.title")}
             </h2>
           </Reveal>
@@ -268,11 +268,11 @@ export default async function Home(props: {
                     fill
                     quality={75}
                     sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-900 ease-out group-hover:scale-105"
                   />
                 </div>
                 <figcaption className="mt-5 text-center">
-                  <p className="text-[0.58rem] font-medium uppercase tracking-[0.3em] text-gold-deep">
+                  <p className="text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
                     {t(c.eyebrowKey)}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
@@ -300,19 +300,19 @@ export default async function Home(props: {
               />
             </div>
             <div>
-              <p className="mb-5 flex items-center gap-3 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-deep">
+              <p className="mb-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-deep">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.craft.eyebrow")}
               </p>
               <h2 className="font-display text-3xl font-light leading-tight text-ink small:text-5xl">
                 {t("home.craft.title")}
               </h2>
-              <p className="mt-6 max-w-md text-[0.9rem] leading-relaxed text-ink-soft">
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-soft">
                 {t("home.craft.copy")}
               </p>
               <LocalizedClientLink
                 href="/categories/luxurious-vitamin-c-radiance-skincare"
-                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-ink px-9 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-ivory"
+                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-ink px-9 text-2xs font-medium uppercase tracking-caps text-ink transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep hover:text-ivory"
               >
                 {t("home.craft.cta")}
               </LocalizedClientLink>
@@ -336,19 +336,19 @@ export default async function Home(props: {
               />
             </div>
             <div>
-              <p className="mb-5 flex items-center gap-3 text-[0.62rem] font-medium uppercase tracking-[0.32em] text-gold-soft">
+              <p className="mb-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-caps-xl text-gold-soft">
                 <span className="h-px w-8 bg-gold-soft" aria-hidden="true" />
                 {t("home.clinic.eyebrow")}
               </p>
               <h2 className="font-display text-3xl font-light leading-tight text-ivory small:text-5xl">
                 {t("home.clinic.title")}
               </h2>
-              <p className="mt-6 max-w-md text-[0.9rem] leading-relaxed text-ivory/70">
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70">
                 {t("home.clinic.copy")}
               </p>
               <LocalizedClientLink
                 href="/contact"
-                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-gold bg-gold px-9 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
+                className="mt-9 inline-flex min-h-[48px] items-center justify-center border border-gold bg-gold px-9 text-2xs font-medium uppercase tracking-caps text-ivory transition-colors duration-300 hover:border-gold-deep hover:bg-gold-deep"
               >
                 {t("home.clinic.cta")}
               </LocalizedClientLink>

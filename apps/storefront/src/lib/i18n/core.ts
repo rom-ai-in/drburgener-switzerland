@@ -20,7 +20,12 @@ export function translate(
 ): string {
   const base = baseOf(locale)
   const dict = (dictionaries as Record<string, Record<string, string>>)[base]
-  let value = dict?.[key] ?? dictionaries.en[key] ?? key
+  // Pluriel : clé `<key>_one` utilisée quand count === 1 (langues à
+  // singulier/pluriel : en, fr, de, it, es, pt) ; sinon forme générale.
+  const en = dictionaries.en as Record<string, string>
+  const one =
+    vars && Number(vars.count) === 1 ? dict?.[`${key}_one`] : undefined
+  let value = one ?? dict?.[key] ?? en[key] ?? key
 
   if (vars) {
     for (const [name, replacement] of Object.entries(vars)) {

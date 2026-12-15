@@ -198,7 +198,7 @@ const Shipping: React.FC<ShippingProps> = ({
               </span>
             </div>
             <div data-testid="delivery-options-container">
-              <div className="pb-8 md:pt-0 pt-2">
+              <div className="pb-8 small:pt-0 pt-2">
                 {hasPickupOptions && (
                   <RadioGroup
                     value={showPickupOptions}
@@ -227,7 +227,7 @@ const Shipping: React.FC<ShippingProps> = ({
                         <MedusaRadio
                           checked={showPickupOptions === PICKUP_OPTION_ON}
                         />
-                        <span className="text-[0.95rem]">
+                        <span className="text-body">
                           Pick up your order
                         </span>
                       </div>
@@ -262,7 +262,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           {
                             "border-ink":
                               option.id === shippingMethodId,
-                            "hover:shadow-brders-none cursor-not-allowed":
+                            "cursor-not-allowed":
                               isDisabled,
                           }
                         )}
@@ -271,7 +271,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           <MedusaRadio
                             checked={option.id === shippingMethodId}
                           />
-                          <span className="text-[0.95rem]">
+                          <span className="text-body">
                             {option.name}
                           </span>
                         </div>
@@ -311,7 +311,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 </span>
               </div>
               <div data-testid="delivery-options-container">
-                <div className="pb-8 md:pt-0 pt-2">
+                <div className="pb-8 small:pt-0 pt-2">
                   <RadioGroup
                     value={shippingMethodId}
                     onChange={(v) => {
@@ -332,7 +332,7 @@ const Shipping: React.FC<ShippingProps> = ({
                             {
                               "border-ink":
                                 option.id === shippingMethodId,
-                              "hover:shadow-brders-none cursor-not-allowed":
+                              "cursor-not-allowed":
                                 option.insufficient_inventory,
                             }
                           )}
@@ -342,10 +342,10 @@ const Shipping: React.FC<ShippingProps> = ({
                               checked={option.id === shippingMethodId}
                             />
                             <div className="flex flex-col">
-                              <span className="text-[0.95rem]">
+                              <span className="text-body">
                                 {option.name}
                               </span>
-                              <span className="text-[0.95rem] text-ink-muted">
+                              <span className="text-body text-ink-muted">
                                 {formatAddress(
                                   (option as unknown as { service_zone?: { fulfillment_set?: { location?: { address: HttpTypes.StoreCartAddress } } } }).service_zone?.fulfillment_set?.location
                                     ?.address as HttpTypes.StoreCartAddress
@@ -390,7 +390,7 @@ const Shipping: React.FC<ShippingProps> = ({
           <div className="text-sm">
             {cart && (cart.shipping_methods?.length ?? 0) > 0 && (
               <div className="flex flex-col w-1/3">
-                <Text className="text-[0.95rem] font-medium text-ink mb-1">
+                <Text className="text-body font-medium text-ink mb-1">
                   {t("checkout.shippingMethod")}
                 </Text>
                 <Text className="text-sm text-ink-soft">

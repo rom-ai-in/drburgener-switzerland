@@ -106,7 +106,7 @@ const MENU_FALLBACKS = [
 // Typographie unifiée de TOUTES les utilitaires du header
 // (navigation, langue, account, panier) — même corps, même tracking.
 const UTILITY_CLASS =
-  "text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft transition-colors duration-200 hover:text-gold-deep"
+  "text-2xs font-medium uppercase tracking-caps text-ink-soft transition-colors duration-200 hover:text-gold-deep"
 
 type MegaMenu = {
   testId: string
@@ -193,18 +193,18 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
         <div className="content-container grid grid-cols-[minmax(200px,0.9fr)_minmax(0,2fr)_minmax(260px,0.85fr)]">
           {/* Colonne éditoriale */}
           <div className="translate-y-3 py-12 pr-8 opacity-0 transition-all delay-75 duration-500 ease-luxury group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-            <p className="text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+            <p className="text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
               {t(menu.eyebrowKey)}
             </p>
-            <h3 className="mt-3 font-display text-[1.9rem] font-light leading-tight text-ink">
+            <h3 className="mt-3 font-display text-3xl font-light leading-tight text-ink">
               {t(menu.titleKey)}
             </h3>
-            <p className="mt-4 max-w-[28ch] text-[0.8rem] leading-relaxed text-ink-soft">
+            <p className="mt-4 max-w-[28ch] text-meta leading-relaxed text-ink-soft">
               {t(menu.copyKey)}
             </p>
             <LocalizedClientLink
               href={menu.ctaHref}
-              className="group/cta mt-7 inline-flex items-center gap-2 text-[0.64rem] font-medium uppercase tracking-[0.24em] text-gold-deep transition-colors hover:text-ink"
+              className="group/cta mt-7 inline-flex items-center gap-2 text-2xs font-medium uppercase tracking-caps-lg text-gold-deep transition-colors hover:text-ink"
             >
               {t(menu.ctaKey)}
               <span
@@ -229,7 +229,7 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
                 className="translate-y-3 opacity-0 transition-all duration-500 ease-luxury group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
                 style={{ transitionDelay: `${120 + i * 80}ms` }}
               >
-                <p className="mb-5 text-[0.58rem] font-semibold uppercase tracking-[0.3em] text-gold-deep">
+                <p className="mb-5 text-2xs font-semibold uppercase tracking-caps-xl text-gold-deep">
                   {t(col.titleKey)}
                 </p>
                 <ul className="space-y-[0.7rem]">
@@ -237,7 +237,7 @@ function MegaPanel({ menu, t }: { menu: MegaMenu; t: TFunc }) {
                     <li key={l.handle}>
                       <LocalizedClientLink
                         href={`/categories/${l.handle}`}
-                        className="text-[0.82rem] text-ink-soft transition-colors duration-200 hover:text-gold-deep"
+                        className="text-meta text-ink-soft transition-colors duration-200 hover:text-gold-deep"
                       >
                         {t(l.labelKey)}
                       </LocalizedClientLink>
@@ -279,13 +279,13 @@ export default async function Nav() {
     <div className="sticky top-0 inset-x-0 z-50">
       {/* ── Announcement bar ── */}
       <div className="bg-noir text-champagne">
-        <div className="content-container flex h-8 items-center justify-center gap-4 text-[0.58rem] font-medium uppercase tracking-[0.3em]">
+        <div className="content-container flex h-8 items-center justify-center gap-4 whitespace-nowrap text-2xs font-medium uppercase tracking-caps-lg small:tracking-caps-xl">
           <span>{t("announcement.delivery")}</span>
-          <span className="text-gold-soft" aria-hidden>
+          <span className="hidden text-gold-soft xsmall:inline" aria-hidden>
             ·
           </span>
           <span className="hidden xsmall:inline">{t("announcement.samples")}</span>
-          <span className="hidden xsmall:inline text-gold-soft" aria-hidden>
+          <span className="hidden text-gold-soft medium:inline" aria-hidden>
             ·
           </span>
           <span className="hidden medium:inline">
@@ -338,16 +338,22 @@ export default async function Nav() {
             className="flex flex-col items-center leading-none"
             data-testid="nav-store-link"
           >
-            <span className="font-display text-[1.3rem] font-medium uppercase tracking-[0.28em] text-ink">
+            <span
+              data-wordmark
+              className="whitespace-nowrap font-display text-lg font-medium uppercase tracking-caps text-ink small:text-xl small:tracking-caps-lg"
+            >
               Dr Burgener
             </span>
-            <span className="mt-1.5 text-[0.5rem] font-medium uppercase tracking-[0.46em] text-gold-deep">
+            <span
+              data-wordmark
+              className="mt-1.5 whitespace-nowrap text-wordmark font-medium uppercase tracking-caps-xl text-gold-deep"
+            >
               {t("footer.since")}
             </span>
           </LocalizedClientLink>
 
           {/* Right: utilitaires — typographie unifiée */}
-          <div className="flex items-center justify-end gap-x-6">
+          <div className="flex items-center justify-end gap-x-1 small:gap-x-6">
             <Search />
             <LocaleSwitcher locales={locales} currentLocale={currentLocale} />
             <LocalizedClientLink
@@ -364,7 +370,8 @@ export default async function Nav() {
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
-                  {t("nav.cart")} (0)
+                  <span className="hidden small:inline">{t("nav.cart")} (0)</span>
+                  <span className="small:hidden">{t("nav.cart")}</span>
                 </LocalizedClientLink>
               }
             >

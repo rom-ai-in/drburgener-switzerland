@@ -10,6 +10,16 @@ module.exports = {
     "./src/modules/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    // Points de rupture canoniques UNIQUES (pas de sm/md/lg Tailwind par défaut)
+    screens: {
+      "2xsmall": "320px",
+      xsmall: "512px",
+      small: "1024px",
+      medium: "1280px",
+      large: "1440px",
+      xlarge: "1680px",
+      "2xlarge": "1920px",
+    },
     extend: {
       transitionProperty: {
         width: "width margin",
@@ -37,9 +47,18 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
+        // Palette canonique — contrastes WCAG AA vérifiés sur ivory/paper/deep :
+        // ink 16:1 · ink-soft 9:1 · ink-muted 5.1:1 (paper) / 4.6:1 (deep)
+        // gold-deep 5.3:1 (paper) / 4.6:1 (deep) → texte or ; gold & gold-soft
+        // = ornement uniquement (filets, puces, icônes, texte sur noir).
         ivory: { DEFAULT: "#F8F4EC", deep: "#F1EADD", paper: "#FFFDF8" },
-        ink: { DEFAULT: "#1A1712", soft: "#45403A", muted: "#8B8375" },
-        gold: { DEFAULT: "#A8843C", deep: "#8A6A2C", soft: "#C9AD72" },
+        ink: { DEFAULT: "#1A1712", soft: "#45403A", muted: "#6F675A" },
+        gold: { DEFAULT: "#A8843C", deep: "#806229", soft: "#C9AD72" },
+        // États (messages formulaires, statuts commande) — tons sourds maison
+        success: { DEFAULT: "#41563F", bg: "#E9EFE6" },
+        danger: { DEFAULT: "#8A3D31", bg: "#F5E8E5" },
+        info: { DEFAULT: "#3C4F69", bg: "#E7ECF3" },
+        warning: { DEFAULT: "#8A5C34", bg: "#F4EBE1" },
         noir: { DEFAULT: "#14110C", soft: "#211C15" },
         champagne: "#E9DFC7",
         hairline: "#E2D9C8",
@@ -55,17 +74,34 @@ module.exports = {
       maxWidth: {
         "8xl": "100rem",
       },
-      screens: {
-        "2xsmall": "320px",
-        xsmall: "512px",
-        small: "1024px",
-        medium: "1280px",
-        large: "1440px",
-        xlarge: "1680px",
-        "2xlarge": "1920px",
-      },
+      // Échelle typographique canonique (aucune taille arbitraire dans le code)
+      // 2xs 11 · xs 12 · meta 13 · sm 14 · body 15 · base 16 · lg 18 · xl 20
+      // 2xl 24 · title 28 · 3xl 32 · 4xl 36 · display-sm 40 · display 44
+      // 5xl 48 · display-lg 52 · 6xl 60
       fontSize: {
+        // wordmark = sous-ligne du logo et pastille compteur (lockup, hors texte courant)
+        wordmark: ["0.5625rem", { lineHeight: "1" }],
+        "2xs": ["0.6875rem", { lineHeight: "1rem" }],
+        meta: ["0.8125rem", { lineHeight: "1.25rem" }],
+        body: ["0.9375rem", { lineHeight: "1.6" }],
+        title: ["1.75rem", { lineHeight: "1.2" }],
         "3xl": "2rem",
+        "display-sm": ["2.5rem", { lineHeight: "1.08" }],
+        display: ["2.75rem", { lineHeight: "1.08" }],
+        "display-lg": ["3.25rem", { lineHeight: "1.05" }],
+      },
+      // Interlettrage canonique des capitales
+      letterSpacing: {
+        "caps-sm": "0.14em",
+        caps: "0.18em",
+        "caps-lg": "0.24em",
+        "caps-xl": "0.32em",
+      },
+      transitionDuration: {
+        250: "250ms",
+        400: "400ms",
+        600: "600ms",
+        900: "900ms",
       },
       fontFamily: {
         sans: [

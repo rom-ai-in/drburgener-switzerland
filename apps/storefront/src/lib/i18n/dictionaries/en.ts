@@ -459,6 +459,11 @@ const en: Record<string, string> = {
   "checkout.backToCart": "Back to cart",
   "checkout.back": "Back",
   "checkout.contact": "Contact",
+  "store.productsCount_one": "{count} product",
+  "cart.itemsIn_one": "{count} item in your cart",
+  "search.results_one": "{count} result",
+  "account.pieces_one": "{count} piece",
+  "cart.unit": "unit",
 }
 
 export default en

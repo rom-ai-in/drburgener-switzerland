@@ -42,7 +42,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
         <>
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
-              <Text className="text-[0.95rem] font-medium text-ink mb-1">
+              <Text className="text-body font-medium text-ink mb-1">
                 {t("checkout.legalNotice")}
               </Text>
             </div>

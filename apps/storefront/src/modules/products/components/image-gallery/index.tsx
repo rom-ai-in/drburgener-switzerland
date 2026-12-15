@@ -97,7 +97,7 @@ const ImageGallery = ({ images }: { images: HttpTypes.StoreProductImage[] }) => 
             className="flex items-center justify-between px-6 py-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <span className="text-[0.66rem] font-medium uppercase tracking-[0.3em] text-champagne/70">
+            <span className="text-2xs font-medium uppercase tracking-caps-xl text-champagne/70">
               {lightbox + 1} / {images.length}
             </span>
             <button

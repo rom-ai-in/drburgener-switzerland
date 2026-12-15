@@ -83,7 +83,7 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
         )}
       >
         <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
-          <h2 className="font-display text-base font-medium uppercase tracking-[0.28em] text-ink">
+          <h2 className="font-display text-base font-medium uppercase tracking-caps-lg text-ink">
             {t("search.title")}
           </h2>
           <button

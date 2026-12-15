@@ -28,7 +28,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
         {payment && (
           <div className="flex flex-col items-start gap-x-1 gap-y-6 w-full small:flex-row">
             <div className="flex flex-col w-full small:w-1/3">
-              <Text className="mb-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep">
+              <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
                 {t("order.paymentMethod")}
               </Text>
               <Text
@@ -40,7 +40,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
               </Text>
             </div>
             <div className="flex flex-col w-full small:w-2/3">
-              <Text className="mb-1 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-deep">
+              <Text className="mb-1 text-2xs font-medium uppercase tracking-caps text-gold-deep">
                 {t("order.paymentDetails")}
               </Text>
               <div className="flex gap-2 text-sm text-ink-soft items-center">

@@ -47,7 +47,7 @@ export default async function ContactPage() {
       />
 
       <section className="mx-auto max-w-[1400px] px-6 pb-12 pt-16 small:px-12 small:pb-16 small:pt-24">
-        <p className="text-[10px] uppercase tracking-[0.28em] text-gold-deep">
+        <p className="text-2xs uppercase tracking-caps-lg text-gold-deep">
           {t("home.clinic.eyebrow")}
         </p>
         <h1 className="mt-3 font-display text-4xl leading-tight text-ink small:text-6xl">
@@ -73,7 +73,7 @@ export default async function ContactPage() {
           </div>
           <dl className="mt-9 space-y-6 text-sm leading-6 text-ink-soft">
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.24em] text-gold-deep">
+              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
                 {t("contact.address")}
               </dt>
               <dd className="mt-1.5 text-ink">
@@ -83,7 +83,7 @@ export default async function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.24em] text-gold-deep">
+              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
                 {t("contact.telephone")}
               </dt>
               <dd className="mt-1.5">
@@ -96,7 +96,7 @@ export default async function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.24em] text-gold-deep">
+              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
                 {t("contact.email")}
               </dt>
               <dd className="mt-1.5">
@@ -109,7 +109,7 @@ export default async function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.24em] text-gold-deep">
+              <dt className="text-2xs uppercase tracking-caps-lg text-gold-deep">
                 {t("contact.ordersCare")}
               </dt>
               <dd className="mt-1.5">

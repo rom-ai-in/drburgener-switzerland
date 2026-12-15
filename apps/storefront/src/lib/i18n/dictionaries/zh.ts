@@ -459,6 +459,7 @@ const zh: Record<string, string> = {
   "checkout.backToCart": "返回购物车",
   "checkout.back": "返回",
   "checkout.contact": "联系方式",
+  "cart.unit": "件",
 }
 
 export default zh

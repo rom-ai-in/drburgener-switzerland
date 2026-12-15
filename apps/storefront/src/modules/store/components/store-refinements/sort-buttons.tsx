@@ -41,7 +41,7 @@ export const SortButtons = ({
             aria-pressed={isActive}
             data-testid="sort-button"
             className={clx(
-              "whitespace-nowrap border px-3.5 py-2 text-[0.62rem] font-medium uppercase tracking-[0.16em] transition-colors duration-200",
+              "whitespace-nowrap border px-3.5 py-2 text-2xs font-medium uppercase tracking-caps transition-colors duration-200",
               isActive
                 ? "border-gold-deep bg-ivory-deep text-gold-deep"
                 : "border-hairline text-ink-muted hover:border-gold-soft hover:text-ink"

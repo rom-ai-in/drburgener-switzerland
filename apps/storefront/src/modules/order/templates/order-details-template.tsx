@@ -22,7 +22,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
     <div className="flex flex-col gap-y-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <div>
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.24em] text-gold-deep">
+          <span className="text-2xs font-medium uppercase tracking-caps-lg text-gold-deep">
             {t("order.yourOrder")}
           </span>
           <h1 className="mt-2 font-display text-4xl font-light text-ink">
@@ -32,7 +32,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
         </div>
         <LocalizedClientLink
           href="/account/orders"
-          className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
+          className="text-2xs font-medium uppercase tracking-caps text-ink-soft underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
           data-testid="back-to-overview-button"
         >
           ←&nbsp;{t("order.backToOrders")}
