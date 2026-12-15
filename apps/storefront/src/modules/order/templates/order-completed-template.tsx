@@ -41,7 +41,7 @@ export default async function OrderCompletedTemplate({
           <OrderDetails order={order} />
           <ShippingDetails order={order} />
           <PaymentDetails order={order} />
-          <Help />
+          <Help orderNumber={order.display_id} />
         </div>
         <aside>
           <div className="panel-quiet small:sticky small:top-32">

@@ -41,6 +41,8 @@ module.exports = defineConfig({
     }
   },
   modules: [
+    // Demandes du formulaire de contact guidé (/[cc]/contact)
+    { resolve: './src/modules/contact-request' },
     {
       resolve: '@medusajs/medusa/payment',
       options: { providers: paymentProviders },

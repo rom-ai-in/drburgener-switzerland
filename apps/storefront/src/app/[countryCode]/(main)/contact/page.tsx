@@ -1,44 +1,76 @@
 import { Metadata } from "next"
 import Image from "next/image"
 
+import { CONTACT } from "@lib/contact"
+import { retrieveCustomer } from "@lib/data/customer"
 import { getServerT } from "@lib/i18n/server"
-import ContactForm from "@modules/contact/components/contact-form"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Concierge from "@modules/contact/components/concierge"
 
 export const dynamic = "force-dynamic"
 
-// Image lifestyle vérifiée dans le catalogue live (Store API drburgener.com).
-const CLINIC_IMG =
-  "/media/2025/12/My-skin.webp"
+// Consultation à la clinique de Lausanne (médiathèque du site actuel)
+const ASIDE_IMG = "/media/2024/05/clinique-consultation-notes.webp"
 
-export const metadata: Metadata = {
-  title: "The Burgener Clinic — B-mediC, Lausanne",
-  description:
-    "B-mediC aesthetic medicine clinic in Lausanne, founded in 2018 by Dr. Pauline Burgener and Dr. Nicolas Chami. Rue du Midi 12, 1003 Lausanne.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT()
+  return {
+    title: t("cs.meta.title"),
+    description: t("cs.meta.desc"),
+  }
 }
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  name: "B-mediC Aesthetic Clinic — Dr Burgener Switzerland",
-  image: CLINIC_IMG,
+  "@type": "Organization",
+  name: "Dr Burgener Switzerland",
+  legalName: CONTACT.company,
+  email: CONTACT.email,
+  telephone: CONTACT.phoneLabel,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Rue du Midi 12",
-    postalCode: "1003",
-    addressLocality: "Lausanne",
-    addressCountry: "CH",
+    streetAddress: CONTACT.street,
+    postalCode: CONTACT.postalCode,
+    addressLocality: CONTACT.city,
+    addressCountry: CONTACT.country,
   },
-  telephone: "+41213290305",
-  email: "moments@drburgener.com",
-  foundingDate: "2018",
-  founder: [
-    { "@type": "Person", name: "Dr. Pauline Burgener" },
-    { "@type": "Person", name: "Dr. Nicolas Chami" },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: CONTACT.email,
+      telephone: CONTACT.phoneLabel,
+      availableLanguage: ["fr", "en", "de", "it"],
+    },
   ],
 }
 
-export default async function ContactPage() {
-  const t = await getServerT()
+const MORE = [
+  { key: "consult", href: "/consultation" },
+  { key: "clinic", href: "/maison/clinic" },
+  { key: "spas", href: "/maison/spas" },
+] as const
+
+const HELP = [
+  ["orders", "/account/orders"],
+  ["shipping", "/shipping"],
+  ["returns", "/returns"],
+] as const
+
+/**
+ * Service client — formulaire guidé (sujet → précisions → coordonnées →
+ * relecture), coordonnées de la maison et aide rapide, puis les autres
+ * façons de nous rencontrer. `?topic=<sujet>&order=<n°>` pré-remplit.
+ */
+export default async function ContactPage(props: {
+  searchParams: Promise<{ topic?: string; order?: string }>
+}) {
+  const [t, searchParams, customer] = await Promise.all([
+    getServerT(),
+    props.searchParams,
+    retrieveCustomer().catch(() => null),
+  ])
+
   return (
     <div className="bg-ivory-paper" data-testid="contact-page">
       <script
@@ -46,89 +78,112 @@ export default async function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="content-container page-header">
-        <p className="t-eyebrow">
-          {t("home.clinic.eyebrow")}
-        </p>
-        <h1 className="mt-4 t-page-title">
-          {t("contact.h1")}
-        </h1>
-        <p className="mt-5 max-w-2xl t-body">
-          {t("contact.copy")}
-        </p>
-      </section>
+      <div className="content-container page-header">
+        <p className="t-eyebrow">{t("cs.eyebrow")}</p>
+        <h1 className="t-page-title mt-4">{t("cs.h1")}</h1>
+        <p className="t-body mt-5 max-w-2xl">{t("cs.lead")}</p>
+      </div>
 
-      <section className="content-container grid gap-14 pb-16 small:grid-cols-2 small:gap-16 small:pb-24">
-        <div>
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep">
-            <Image
-              src={CLINIC_IMG}
-              alt={t("contact.alt.clinic")}
-              fill
-              priority
-              quality={75}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+      <div className="content-container grid grid-cols-1 gap-16 pb-20 small:grid-cols-12 small:gap-x-16 small:pb-28">
+        <section className="small:col-span-8" aria-label={t("cs.eyebrow")}>
+          <Concierge
+            initialTopic={searchParams.topic}
+            initialOrder={searchParams.order}
+            customer={
+              customer
+                ? {
+                    first_name: customer.first_name,
+                    last_name: customer.last_name,
+                    email: customer.email,
+                    phone: customer.phone,
+                  }
+                : null
+            }
+          />
+        </section>
+
+        <aside className="small:col-span-4">
+          <div className="small:sticky small:top-32">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-ivory-deep">
+              <Image
+                src={ASIDE_IMG}
+                alt={t("cs.aside.alt")}
+                fill
+                quality={75}
+                sizes="(max-width: 1024px) 100vw, 30vw"
+                className="object-cover"
+              />
+            </div>
+
+            <h2 className="t-label mt-10">{t("cs.aside.title")}</h2>
+            <dl className="mt-5 flex flex-col gap-y-6 border-t border-hairline pt-6">
+              <div>
+                <dt className="t-meta">{t("cs.aside.phone")}</dt>
+                <dd className="mt-1">
+                  <a href={CONTACT.phoneHref} className="t-link" dir="ltr">
+                    {CONTACT.phoneLabel}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="t-meta">{t("cs.aside.email")}</dt>
+                <dd className="mt-1">
+                  <a href={`mailto:${CONTACT.email}`} className="t-link normal-case tracking-normal">
+                    {CONTACT.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="t-meta">{t("cs.aside.visit")}</dt>
+                <dd className="mt-1.5 text-body leading-relaxed text-ink">
+                  {CONTACT.company}
+                  <br />
+                  {CONTACT.street}
+                  <br />
+                  {CONTACT.postalCode} {CONTACT.city} · {t("contact.switzerland")}
+                </dd>
+              </div>
+            </dl>
+            <p className="t-meta mt-8 border-t border-hairline pt-6">{t("cs.aside.reply")}</p>
+
+            <h2 className="t-label mt-10">{t("cs.aside.help")}</h2>
+            <ul className="mt-4 border-t border-hairline">
+              {HELP.map(([k, href]) => (
+                <li key={k} className="border-b border-hairline">
+                  <LocalizedClientLink
+                    href={href}
+                    className="group flex min-h-[48px] items-center justify-between text-sm text-ink transition-colors duration-200 hover:text-gold-deep"
+                  >
+                    {t(`cs.aside.${k}`)}
+                    <span
+                      aria-hidden
+                      className="text-ink-muted transition-transform duration-300 ease-luxury group-hover:translate-x-1 rtl:rotate-180"
+                    >
+                      →
+                    </span>
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
           </div>
-          <dl className="mt-10 grid grid-cols-1 gap-8 text-sm leading-6 text-ink-soft xsmall:grid-cols-2">
-            <div>
-              <dt className="t-label">
-                {t("contact.address")}
-              </dt>
-              <dd className="mt-1.5 text-ink">
-                Rue du Midi 12
-                <br />
-                1003 Lausanne
-                <br />
-                {t("contact.switzerland")}
-              </dd>
-            </div>
-            <div>
-              <dt className="t-label">
-                {t("contact.telephone")}
-              </dt>
-              <dd className="mt-1.5">
-                <a
-                  className="inline-block py-1.5 text-ink underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
-                  href="tel:+41213290305"
-                >
-                  +41 21 329 03 05
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="t-label">
-                {t("contact.email")}
-              </dt>
-              <dd className="mt-1.5">
-                <a
-                  className="inline-block py-1.5 text-ink underline-offset-4 transition-colors hover:text-gold-deep hover:underline"
-                  href="mailto:moments@drburgener.com"
-                >
-                  moments@drburgener.com
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="t-label">
-                {t("contact.ordersCare")}
-              </dt>
-              <dd className="mt-1.5">
-                {t("contact.ordersCareBody")}
-              </dd>
-            </div>
-          </dl>
-        </div>
+        </aside>
+      </div>
 
-        <div className="small:pt-4">
-          <h2 className="t-block-title">
-            {t("contact.writeToUs")}
-          </h2>
-          <p className="mt-3 t-body">
-            {t("contact.replyTime")}
-          </p>
-          <ContactForm />
+      <section className="section border-t border-hairline bg-ivory">
+        <div className="content-container">
+          <p className="t-eyebrow">{t("cs.more.eyebrow")}</p>
+          <ul className="mt-10 grid grid-cols-1 gap-12 small:grid-cols-3 small:gap-10">
+            {MORE.map((m, i) => (
+              <li key={m.key} className="border-t border-hairline pt-6">
+                <span className="t-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="t-item-title mt-4">{t(`cs.more.${m.key}.title`)}</h3>
+                <p className="t-body mt-3">{t(`cs.more.${m.key}.body`)}</p>
+                <LocalizedClientLink href={m.href} className="t-link mt-5">
+                  {t("cs.more.cta")}
+                </LocalizedClientLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

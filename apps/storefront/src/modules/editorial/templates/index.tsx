@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import { getEditorial } from "@lib/content/editorial"
 import { withSpaSlugs } from "@lib/content/editorial/spas"
 import { getServerT } from "@lib/i18n/server"
-import ContactForm from "@modules/contact/components/contact-form"
+import Concierge from "@modules/contact/components/concierge"
 import type {
   EditorialContent,
   EditorialPage,
@@ -70,7 +70,9 @@ async function HauteCoutureRequest() {
         <p className="t-eyebrow">Haute Couture</p>
         <h2 className="t-section-title mt-4">{t("hc.request.title")}</h2>
         <p className="t-body mt-5 max-w-xl">{t("hc.request.copy")}</p>
-        <ContactForm subject="Haute Couture" />
+        <div className="mt-12">
+          <Concierge initialTopic="haute-couture" lockTopic />
+        </div>
       </div>
     </section>
   )
