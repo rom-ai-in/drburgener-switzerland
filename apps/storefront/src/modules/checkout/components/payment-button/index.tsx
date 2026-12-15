@@ -6,7 +6,8 @@ import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
 import { useParams } from "next/navigation"
-import React, { useState } from "react"
+import React, { useContext, useState } from "react"
+import { StripeContext } from "../payment-wrapper/stripe-wrapper"
 import ErrorMessage from "../error-message"
 import { getPaymentErrorMessage } from "@lib/util/payment-error"
 import AdyenPaymentButton from "./adyen-payment-button"
@@ -44,10 +45,15 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
     (cart.shipping_methods?.length ?? 0) < 1
 
   const guard: GuardProps = { blocked, blockedReasonId, onBeforePlaceOrder }
+  const stripeReady = useContext(StripeContext)
 
   const paymentSession = cart.payment_collection?.payment_sessions?.[0]
 
   switch (true) {
+    case isStripeLike(paymentSession?.provider_id) && !stripeReady:
+      // Session Stripe sans Elements (clé publique absente / invalide) :
+      // jamais useStripe() hors <Elements> — bouton inactif, pas de crash.
+      return <Button disabled>{t("checkout.selectPayment")}</Button>
     case isStripeLike(paymentSession?.provider_id):
       return (
         <StripePaymentButton

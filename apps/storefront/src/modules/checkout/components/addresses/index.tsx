@@ -44,7 +44,7 @@ const Addresses = ({
   const [message, formAction] = useActionState(setAddresses, null)
 
   return (
-    <div className="border-t border-hairline pt-8 first:border-t-0 first:pt-0">
+    <div className="border-t border-hairline pt-8 first:border-t-0 first:pt-0 peer-data-[ready=true]:border-t-0 peer-data-[ready=true]:pt-0">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import type {
   EditorialImage,
   EditorialPage,
@@ -105,13 +107,17 @@ function Steps({
   s,
   stepLabel,
   discoverLabel,
+  cta,
 }: {
   s: EditorialSection
   stepLabel: string
   discoverLabel: string
+  /** action sous les étapes (ex. « Ajouter le rituel complet au panier ») */
+  cta?: ReactNode
 }) {
   if (!s.steps?.length) return null
   return (
+    <>
     <ol className="mt-10 grid gap-x-10 gap-y-12 small:grid-cols-2 medium:grid-cols-3">
       {s.steps.map((st, i) => (
         <li key={i} className="border-t border-hairline pt-6">
@@ -134,6 +140,12 @@ function Steps({
         </li>
       ))}
     </ol>
+    {cta && (
+      <div className="mt-12 border-t border-hairline pt-10 small:mt-16" data-testid="ritual-steps-cta">
+        {cta}
+      </div>
+    )}
+    </>
   )
 }
 
@@ -141,11 +153,15 @@ export function EditorialSections({
   page,
   stepLabel,
   discoverLabel,
+  stepsCta,
 }: {
   page: EditorialPage
   stepLabel: string
   discoverLabel: string
+  /** rendu sous la PREMIÈRE liste d'étapes de la page */
+  stepsCta?: ReactNode
 }) {
+  const firstSteps = page.sections.findIndex((x) => x.steps?.length)
   return (
     <div data-testid="editorial-sections">
       {page.sections.map((s, i) => {
@@ -183,7 +199,12 @@ export function EditorialSections({
                   <Reveal className="mx-auto max-w-[680px] pt-12 text-center small:pt-16">
                     <SectionText s={s} />
                   </Reveal>
-                  <Steps s={s} stepLabel={stepLabel} discoverLabel={discoverLabel} />
+                  <Steps
+                s={s}
+                stepLabel={stepLabel}
+                discoverLabel={discoverLabel}
+                cta={i === firstSteps ? stepsCta : undefined}
+              />
                 </div>
               )}
             </section>
@@ -206,7 +227,12 @@ export function EditorialSections({
                   <SectionText s={s} />
                 </Reveal>
               </div>
-              <Steps s={s} stepLabel={stepLabel} discoverLabel={discoverLabel} />
+              <Steps
+                s={s}
+                stepLabel={stepLabel}
+                discoverLabel={discoverLabel}
+                cta={i === firstSteps ? stepsCta : undefined}
+              />
             </section>
           )
         }
@@ -216,7 +242,12 @@ export function EditorialSections({
             <Reveal className="mx-auto max-w-[680px] text-center">
               <SectionText s={s} />
             </Reveal>
-            <Steps s={s} stepLabel={stepLabel} discoverLabel={discoverLabel} />
+            <Steps
+                s={s}
+                stepLabel={stepLabel}
+                discoverLabel={discoverLabel}
+                cta={i === firstSteps ? stepsCta : undefined}
+              />
           </section>
         )
       })}

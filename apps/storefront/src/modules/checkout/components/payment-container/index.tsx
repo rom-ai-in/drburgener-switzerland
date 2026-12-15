@@ -92,7 +92,18 @@ export const StripePaymentContainer = ({
               {t("checkout.enterPaymentDetails")}
             </Text>
             <PaymentElement
-              options={{ layout: "accordion" }}
+              options={{
+                // Cartes + Apple Pay + Google Pay + TWINT + PayPal… selon les
+                // moyens activés dans le tableau de bord Stripe
+                // (automatic_payment_methods côté backend).
+                layout: {
+                  type: "accordion",
+                  defaultCollapsed: false,
+                  radios: true,
+                  spacedAccordionItems: false,
+                },
+                business: { name: "Dr Burgener Switzerland" },
+              }}
               onChange={(e) => {
                 setError(null)
                 setPaymentComplete(e.complete)

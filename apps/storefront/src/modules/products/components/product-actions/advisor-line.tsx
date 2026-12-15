@@ -1,29 +1,25 @@
 "use client"
 
-import { CONTACT } from "@lib/contact"
 import { useT } from "@lib/i18n"
+import AdvisorContact from "@modules/common/components/advisor-contact"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 /**
- * « Une question ? » sous le bouton d'achat (LV : « Contacter un
- * conseiller ») : téléphone, e-mail et consultation de peau.
+ * « Besoin d'aide ? » sous le bouton d'achat (LV : « Contacter un
+ * conseiller ») : composant partagé AdvisorContact (téléphone, WhatsApp,
+ * e-mail) + consultation de peau. Un seul bloc conseiller sur la fiche.
  */
 export default function AdvisorLine() {
   const t = useT()
   return (
-    <div className="mt-5 flex flex-col gap-y-2 border-t border-hairline pt-5" data-testid="pdp-advisor">
-      <p className="t-meta">{t("pdp.advisor.title")}</p>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-        <a href={CONTACT.phoneHref} className="t-link">
-          {t("pdp.advisor.call")}
-        </a>
-        <a href={`mailto:${CONTACT.email}`} className="t-link">
-          {t("pdp.advisor.write")}
-        </a>
-        <LocalizedClientLink href="/consultation" className="t-link">
-          {t("pdp.advisor.consult")}
-        </LocalizedClientLink>
-      </div>
+    <div
+      className="mt-5 flex flex-col gap-y-1 border-t border-hairline pt-4"
+      data-testid="pdp-advisor"
+    >
+      <AdvisorContact variant="compact" />
+      <LocalizedClientLink href="/consultation" className="t-link self-start">
+        {t("pdp.advisor.consult")}
+      </LocalizedClientLink>
     </div>
   )
 }

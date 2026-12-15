@@ -4,6 +4,7 @@ import { addToCart } from "@lib/data/cart"
 import { getDefaultVariantId } from "@lib/data/quick-add"
 import { useT } from "@lib/i18n"
 import { notifyCartUpdated } from "@lib/util/cart-events"
+import { track } from "@lib/analytics/track"
 import { useParams, useRouter } from "next/navigation"
 import { MouseEvent, useState } from "react"
 
@@ -31,6 +32,7 @@ const QuickAdd = ({ handle }: { handle: string }) => {
       }
       await addToCart({ variantId, quantity: 1, countryCode })
       notifyCartUpdated()
+      track("add_to_cart", { items: [{ item_id: handle, quantity: 1, item_list_name: "quick_add" }] })
       setState("added")
       setTimeout(() => setState("idle"), 1600)
     } catch {

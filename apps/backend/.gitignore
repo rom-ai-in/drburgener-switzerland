@@ -24,3 +24,5 @@ build
 !.yarn/versions
 
 .medusa
+# Outbox e-mails locale (transport fichier quand RESEND_API_KEY est absent)
+.outbox/

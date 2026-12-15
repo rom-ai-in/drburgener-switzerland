@@ -2,44 +2,30 @@
 
 import { Stripe, StripeElementsOptions } from "@stripe/stripe-js"
 import { Elements } from "@stripe/react-stripe-js"
-import { HttpTypes } from "@medusajs/types"
+import { useLocale } from "@lib/i18n"
 import { createContext } from "react"
+import { stripeAppearance, stripeFonts, toStripeLocale } from "./stripe-client"
 
 type StripeWrapperProps = {
-  paymentSession: HttpTypes.StorePaymentSession
-  stripeKey?: string
-  stripePromise: Promise<Stripe | null> | null
+  clientSecret: string
+  stripePromise: Promise<Stripe | null>
   children: React.ReactNode
 }
 
+/** true = arbre rendu dans un <Elements> Stripe (useStripe/useElements sûrs). */
 export const StripeContext = createContext(false)
 
 const StripeWrapper: React.FC<StripeWrapperProps> = ({
-  paymentSession,
-  stripeKey,
+  clientSecret,
   stripePromise,
   children,
 }) => {
+  const locale = useLocale()
   const options: StripeElementsOptions = {
-    clientSecret: paymentSession!.data?.client_secret as string | undefined,
-  }
-
-  if (!stripeKey) {
-    throw new Error(
-      "Stripe key is missing. Set the NEXT_PUBLIC_STRIPE_KEY (Stripe) or NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY (Medusa Payments) environment variable."
-    )
-  }
-
-  if (!stripePromise) {
-    throw new Error(
-      "Stripe promise is missing. Make sure you have provided a valid Stripe key."
-    )
-  }
-
-  if (!paymentSession?.data?.client_secret) {
-    throw new Error(
-      "Stripe client secret is missing. Cannot initialize Stripe."
-    )
+    clientSecret,
+    appearance: stripeAppearance,
+    fonts: stripeFonts,
+    locale: toStripeLocale(locale),
   }
 
   return (

@@ -12,6 +12,7 @@ import ChevronDown from "@modules/common/icons/chevron-down"
 import MapPin from "@modules/common/icons/map-pin"
 import Package from "@modules/common/icons/package"
 import User from "@modules/common/icons/user"
+import { HeartIcon } from "@modules/wishlist/components/wishlist-heart"
 
 const MOBILE_ROW =
   "flex min-h-14 w-full items-center justify-between border-b border-hairline py-4 text-meta uppercase tracking-caps transition-colors hover:text-gold-deep"
@@ -59,6 +60,7 @@ const AccountNav = ({
                 { href: "/account/profile", icon: <User size={18} />, label: t("account.profile"), id: "profile-link" },
                 { href: "/account/addresses", icon: <MapPin size={18} />, label: t("account.addresses"), id: "addresses-link" },
                 { href: "/account/orders", icon: <Package size={18} />, label: t("account.orders"), id: "orders-link" },
+                { href: "/wishlist", icon: <HeartIcon className="h-[18px] w-[18px]" />, label: t("wishlist.title"), id: "wishlist-link" },
               ].map((item) => (
                 <li key={item.href}>
                   <LocalizedClientLink
@@ -118,6 +120,11 @@ const AccountNav = ({
           <li className="border-b border-hairline">
             <AccountNavLink href="/account/orders" route={route!} data-testid="orders-link">
               {t("account.orders")}
+            </AccountNavLink>
+          </li>
+          <li className="border-b border-hairline">
+            <AccountNavLink href="/wishlist" route={route!} data-testid="wishlist-link">
+              {t("wishlist.title")}
             </AccountNavLink>
           </li>
           <li>

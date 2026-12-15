@@ -1,5 +1,6 @@
 "use client"
 
+import { lineItemsToAnalytics } from "@lib/analytics/line-items"
 import { clx } from "@modules/common/components/ui"
 import { updateLineItem } from "@lib/data/cart"
 import { useT } from "@lib/i18n"
@@ -10,6 +11,7 @@ import DeleteButton from "@modules/common/components/delete-button"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
 import LineItemUnitPrice from "@modules/common/components/line-item-unit-price"
+import LineItemMeasurePrice from "@modules/common/components/line-item-measure-price"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Spinner from "@modules/common/icons/spinner"
 import Thumbnail from "@modules/products/components/thumbnail"
@@ -97,6 +99,11 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               style="tight"
               currencyCode={currencyCode}
             />
+            <LineItemMeasurePrice
+              item={item}
+              currencyCode={currencyCode}
+              className="mt-1"
+            />
           </div>
         </div>
 
@@ -141,7 +148,12 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                   )
                 )}
               </CartItemSelect>
-              <DeleteButton id={item.id} data-testid="product-delete-button">
+              <DeleteButton
+                id={item.id}
+                data-testid="product-delete-button"
+                analyticsItem={lineItemsToAnalytics([item])[0]}
+                currency={currencyCode}
+              >
                 {t("common.remove")}
               </DeleteButton>
               {updating && <Spinner />}

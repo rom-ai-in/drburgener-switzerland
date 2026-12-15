@@ -1,5 +1,6 @@
 "use client"
 
+import { lineItemsToAnalytics } from "@lib/analytics/line-items"
 import {
   Dialog,
   DialogPanel,
@@ -14,6 +15,8 @@ import DeleteButton from "@modules/common/components/delete-button"
 import { buttonVariants } from "@modules/common/components/ui"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
+import LineItemMeasurePrice from "@modules/common/components/line-item-measure-price"
+import AdvisorContact from "@modules/common/components/advisor-contact"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { usePathname } from "next/navigation"
@@ -227,11 +230,16 @@ const CartDropdown = ({
                                     {t("common.quantity")} · {item.quantity}
                                   </p>
                                 </div>
-                                <div className="shrink-0">
+                                <div className="shrink-0 text-right">
                                   <LineItemPrice
                                     item={item}
                                     style="tight"
                                     currencyCode={cartState.currency_code}
+                                  />
+                                  <LineItemMeasurePrice
+                                    item={item}
+                                    currencyCode={cartState.currency_code}
+                                    className="mt-1"
                                   />
                                 </div>
                               </div>
@@ -239,6 +247,8 @@ const CartDropdown = ({
                                 id={item.id}
                                 className="mt-2 self-start"
                                 data-testid="cart-item-remove-button"
+                                analyticsItem={lineItemsToAnalytics([item])[0]}
+                                currency={cartState?.currency_code}
                               >
                                 {t("common.remove")}
                               </DeleteButton>
@@ -290,6 +300,7 @@ const CartDropdown = ({
                       >
                         {t("cart.goToCart")}
                       </LocalizedClientLink>
+                      <AdvisorContact variant="compact" className="mt-2 justify-center" />
                     </div>
                   </>
                 ) : (

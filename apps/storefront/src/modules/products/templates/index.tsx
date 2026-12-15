@@ -4,6 +4,7 @@ import VariantImageGallery from "@modules/products/components/image-gallery/vari
 import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import ProductRitual from "@modules/products/components/product-ritual"
+import ProductProof from "@modules/products/components/product-proof"
 import ProductTabs from "@modules/products/components/product-tabs"
 import ShareProduct from "@modules/products/components/share-product"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -63,6 +64,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           <ShareProduct title={product.title ?? ""} image={product.thumbnail} />
         </div>
       </div>
+
+      {/* Preuves publiées : résultats chiffrés, ingrédients clés, mode d'emploi */}
+      <ProductProof product={product} />
 
       <ProductRitual />
 

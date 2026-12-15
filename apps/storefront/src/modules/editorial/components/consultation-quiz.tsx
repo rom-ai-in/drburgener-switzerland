@@ -1,12 +1,20 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import type { Consultation, EditorialImage } from "@lib/content/editorial/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { buttonVariants } from "@modules/common/components/ui"
+import { useT } from "@lib/i18n"
+import AddRitualToBag from "./add-ritual-to-bag"
 
-type RitualSummary = { title: string; intro: string; hero?: EditorialImage }
+type RitualSummary = {
+  title: string
+  intro: string
+  hero?: EditorialImage
+  /** handles produits des étapes (« Ajouter le rituel complet au panier ») */
+  handles?: string[]
+}
 
 /** Rituel → catégorie catalogue « type de peau » correspondante. */
 const SKIN_CATEGORY: Record<string, string> = {
@@ -27,14 +35,22 @@ export default function ConsultationQuiz({
   quiz,
   rituals,
   discoverLabel,
+  initialResult,
 }: {
   quiz: Consultation
   rituals: Record<string, RitualSummary>
   discoverLabel: string
+  /** `?result=<slug>` : lien partagé qui rouvre directement le résultat */
+  initialResult?: string
 }) {
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const t = useT()
   const total = quiz.questions.length
+  const opened = initialResult && rituals[initialResult] ? initialResult : undefined
+  const [index, setIndex] = useState(opened ? total : 0)
+  const [answers, setAnswers] = useState<Record<string, string>>(
+    opened ? { skin: opened } : {}
+  )
+  const [copied, setCopied] = useState(false)
   const done = index >= total
   const q = quiz.questions[Math.min(index, total - 1)]
 
@@ -45,6 +61,26 @@ export default function ConsultationQuiz({
 
   const skin = answers.skin
   const ritual = skin ? rituals[skin] : undefined
+
+  // URL partageable : /[cc]/consultation?result=<slug> tant que le résultat est affiché
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    const want = done && ritual && skin ? skin : null
+    if (url.searchParams.get("result") === want) return
+    if (want) url.searchParams.set("result", want)
+    else url.searchParams.delete("result")
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash)
+  }, [done, ritual, skin])
+
+  const shareResult = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    } catch {
+      window.prompt(t("wishlist.shareFallback"), window.location.href)
+    }
+  }
 
   return (
     <div className="mx-auto w-full max-w-[720px]" data-testid="consultation-quiz">
@@ -120,10 +156,21 @@ export default function ConsultationQuiz({
               <h2 className="t-section-title mt-8 text-balance">{ritual.title}</h2>
               <p className="t-body mx-auto mt-5 max-w-[560px]">{quiz.resultIntro}</p>
               <p className="t-body mx-auto mt-3 max-w-[560px]">{ritual.intro}</p>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 small:flex-row">
+              {ritual.handles && ritual.handles.length > 0 && skin && (
+                <AddRitualToBag
+                  handles={ritual.handles}
+                  ritualSlug={skin}
+                  className="mx-auto mt-10 max-w-[560px]"
+                />
+              )}
+              <div className="mt-8 flex flex-col items-center justify-center gap-4 small:flex-row">
                 <LocalizedClientLink
                   href={`/rituals/${skin}`}
-                  className={buttonVariants({ size: "large", className: "w-full small:w-auto" })}
+                  className={buttonVariants({
+                    variant: "secondary",
+                    size: "large",
+                    className: "w-full small:w-auto",
+                  })}
                   data-testid="quiz-see-ritual"
                 >
                   {quiz.seeRitual}
@@ -132,7 +179,7 @@ export default function ConsultationQuiz({
                   <LocalizedClientLink
                     href={`/categories/${SKIN_CATEGORY[skin]}`}
                     className={buttonVariants({
-                      variant: "secondary",
+                      variant: "quiet",
                       size: "large",
                       className: "w-full small:w-auto",
                     })}
@@ -141,18 +188,32 @@ export default function ConsultationQuiz({
                   </LocalizedClientLink>
                 )}
               </div>
+              <div className="mt-8">
+                <button
+                  type="button"
+                  onClick={shareResult}
+                  className="t-link"
+                  data-testid="quiz-share-result"
+                >
+                  <span aria-live="polite">
+                    {copied ? t("wishlist.shareCopied") : t("ritual.addAllShareResult")}
+                  </span>
+                </button>
+              </div>
             </>
           ) : null}
-          <button
-            type="button"
-            onClick={() => {
-              setAnswers({})
-              setIndex(0)
-            }}
-            className="t-link mt-10"
-          >
-            {quiz.restart}
-          </button>
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => {
+                setAnswers({})
+                setIndex(0)
+              }}
+              className="t-link"
+            >
+              {quiz.restart}
+            </button>
+          </div>
         </div>
       )}
     </div>

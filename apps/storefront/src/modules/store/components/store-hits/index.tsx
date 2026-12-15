@@ -10,10 +10,13 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import CardImage from "@modules/products/components/card-image"
 import QuickAdd from "@modules/store/components/quick-add"
+import WishlistHeart from "@modules/wishlist/components/wishlist-heart"
 import SearchPagination from "./pagination"
 import { RevealGroup } from "@modules/common/components/reveal"
 import HitPrice, { HitPricing } from "./price"
 import { typo } from "@lib/util/typography"
+import TrackView from "@lib/analytics/track-view"
+import { toItem } from "@lib/analytics/track"
 
 type ProductHit = Hit<
   {
@@ -114,6 +117,11 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
                       className="pointer-events-none absolute inset-0 bg-noir/0 transition-colors duration-500 group-hover:bg-noir/[0.04]"
                     />
                   </LocalizedClientLink>
+                  <WishlistHeart
+                    handle={hit.handle}
+                    title={hit.title || hit.handle}
+                    analytics={{ listName: "store" }}
+                  />
                   <QuickAdd handle={hit.handle} />
                 </div>
 
@@ -142,6 +150,20 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
             ) : null
           )}
         </RevealGroup>
+      )}
+      {!showSkeleton && items.length > 0 && (
+        <TrackView
+          event="view_item_list"
+          dedupeKey={`${currentPage}:${items.map((h) => h.objectID).join(",")}`}
+          payload={{
+            item_list_id: "store",
+            item_list_name: "store",
+            currency: currencyCode,
+            items: items.map((h, i) =>
+              toItem({ handle: h.handle, title: h.title, index: i, listName: "store" })
+            ),
+          }}
+        />
       )}
       <SearchPagination />
     </>

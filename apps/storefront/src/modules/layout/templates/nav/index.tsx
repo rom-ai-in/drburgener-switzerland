@@ -16,6 +16,7 @@ import LocaleSwitcher from "@modules/layout/components/locale-switcher"
 import { getEditorial } from "@lib/content/editorial"
 import Wordmark from "@modules/layout/components/wordmark"
 import MegaNav from "@modules/layout/components/mega-nav"
+import WishlistNavLink from "@modules/wishlist/components/wishlist-nav-link"
 
 // labelKey/titleKey = clés i18n ; label/title = chaînes déjà résolues
 // (menu « La Maison », alimenté par le contenu éditorial localisé).
@@ -407,6 +408,7 @@ export default async function Nav() {
           <div className="flex items-center justify-end gap-x-1 small:gap-x-6">
             <Search />
             <LocaleSwitcher locales={locales ?? []} currentLocale={currentLocale} />
+            <WishlistNavLink />
             <LocalizedClientLink
               className={`${UTILITY_CLASS} hidden small:inline`}
               href="/account"

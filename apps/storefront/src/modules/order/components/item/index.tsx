@@ -3,6 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
 import LineItemUnitPrice from "@modules/common/components/line-item-unit-price"
+import LineItemMeasurePrice from "@modules/common/components/line-item-measure-price"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { typo } from "@lib/util/typography"
 
@@ -43,6 +44,11 @@ const Item = ({ item, currencyCode }: ItemProps) => {
         </div>
         <div className="shrink-0 text-right">
           <LineItemPrice item={item} style="tight" currencyCode={currencyCode} />
+          <LineItemMeasurePrice
+            item={item}
+            currencyCode={currencyCode}
+            className="mt-1"
+          />
         </div>
       </div>
     </li>

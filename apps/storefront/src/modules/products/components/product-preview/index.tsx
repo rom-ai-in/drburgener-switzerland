@@ -5,6 +5,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import PlaceholderImage from "@modules/common/icons/placeholder-image"
 import CardImage from "@modules/products/components/card-image"
 import QuickAdd from "@modules/store/components/quick-add"
+import WishlistHeart from "@modules/wishlist/components/wishlist-heart"
 import PreviewPrice from "./price"
 import { typo } from "@lib/util/typography"
 
@@ -66,6 +67,7 @@ export default async function ProductPreview({
           >
             <CardImage src={image || ""} alt={product.title || ""} natural hoverSrc={hoverImage} />
           </LocalizedClientLink>
+          <WishlistHeart handle={product.handle} title={product.title || product.handle} />
           <QuickAdd handle={product.handle} />
         </div>
         <LocalizedClientLink
@@ -99,6 +101,7 @@ export default async function ProductPreview({
             className="pointer-events-none absolute inset-0 bg-noir/0 transition-colors duration-500 group-hover:bg-noir/[0.04]"
           />
         </LocalizedClientLink>
+        <WishlistHeart handle={product.handle} title={product.title || product.handle} />
         <QuickAdd handle={product.handle} />
       </div>
       <LocalizedClientLink

@@ -5,6 +5,7 @@ import { notifyCartUpdated } from "@lib/util/cart-events"
 import { Spinner, Trash } from "@medusajs/icons"
 import { clx } from "@modules/common/components/ui"
 import { useState } from "react"
+import { track, type AnalyticsItem } from "@lib/analytics/track"
 
 /**
  * Retrait d'une ligne : lien texte capitales (registre maison), icône seule
@@ -15,8 +16,13 @@ const DeleteButton = ({
   children,
   className,
   "data-testid": dataTestid,
+  analyticsItem,
+  currency,
 }: {
   id: string
+  /** article GA4 (remove_from_cart) — optionnel */
+  analyticsItem?: AnalyticsItem
+  currency?: string
   children?: React.ReactNode
   className?: string
   "data-testid"?: string
@@ -26,7 +32,19 @@ const DeleteButton = ({
   const handleDelete = async (id: string) => {
     setIsDeleting(true)
     await deleteLineItem(id)
-      .then(notifyCartUpdated)
+      .then(() => {
+        if (analyticsItem) {
+          track("remove_from_cart", {
+            currency: currency?.toUpperCase(),
+            value:
+              typeof analyticsItem.price === "number"
+                ? analyticsItem.price * (analyticsItem.quantity ?? 1)
+                : undefined,
+            items: [analyticsItem],
+          })
+        }
+        notifyCartUpdated()
+      })
       .catch((_err) => {
         setIsDeleting(false)
       })

@@ -22,7 +22,7 @@ import { useT } from "@lib/i18n"
 
 const Payment = ({
   cart,
-  availablePaymentMethods,
+  availablePaymentMethods: allPaymentMethods,
 }: {
   cart: HttpTypes.StoreCart
   availablePaymentMethods: { id: string }[]
@@ -30,6 +30,16 @@ const Payment = ({
   const t = useT()
   const activeSession = cart.payment_collection?.payment_sessions?.find(
     (paymentSession) => paymentSession.status === "pending"
+  )
+
+  // Stripe sans clé publique (NEXT_PUBLIC_STRIPE_KEY) = option masquée :
+  // le Payment Element ne pourrait pas se charger (fail closed).
+  const availablePaymentMethods = allPaymentMethods.filter((m) =>
+    !isStripeLike(m.id)
+      ? true
+      : m.id.startsWith("pp_medusa-payments_")
+        ? !!process.env.NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY
+        : !!process.env.NEXT_PUBLIC_STRIPE_KEY
   )
 
   const [isLoading, setIsLoading] = useState(false)

@@ -13,6 +13,7 @@ import { HttpTypes } from "@medusajs/types"
 import { useT } from "@lib/i18n"
 import { isSimpleProduct } from "@lib/util/product"
 import { typo } from "@lib/util/typography"
+import WishlistHeart from "@modules/wishlist/components/wishlist-heart"
 
 type MobileActionsProps = {
   product: HttpTypes.StoreProduct
@@ -90,8 +91,9 @@ const MobileActions: React.FC<MobileActionsProps> = ({
               </span>
             )}
           </div>
+          <div className="flex w-full items-stretch gap-x-3">
           <div
-            className={clx("grid w-full grid-cols-2 gap-x-3", {
+            className={clx("grid min-w-0 flex-1 grid-cols-2 gap-x-3", {
               "!grid-cols-1": isSimple,
             })}
           >
@@ -127,6 +129,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 ? t("common.outOfStock")
                 : t("pdp.addToBag")}
             </Button>
+          </div>
+          <WishlistHeart variant="inline" handle={product.handle} title={product.title} />
           </div>
         </div>
       </BottomBar>

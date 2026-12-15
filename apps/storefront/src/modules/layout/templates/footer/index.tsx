@@ -21,6 +21,8 @@ const CUSTOMER_CARE = [
   { labelKey: "footer.returns", href: "/returns" },
   { labelKey: "footer.terms", href: "/terms" },
   { labelKey: "footer.privacy", href: "/privacy" },
+  { labelKey: "withdrawal.footerLink", href: "/withdrawal" },
+  { labelKey: "legal.footerLink", href: "/legal-notice" },
   { labelKey: "footer.contact", href: "/contact" },
   { labelKey: "footer.search", href: "/search" },
 ];

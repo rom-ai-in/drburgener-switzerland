@@ -17,6 +17,8 @@ import {
   EditorialHero,
   EditorialSections,
 } from "@modules/editorial/components/editorial-blocks"
+import AddRitualToBag from "@modules/editorial/components/add-ritual-to-bag"
+import { ritualStepHandles } from "@modules/editorial/ritual-handles"
 import {
   EditorialPartners,
   EditorialPress,
@@ -122,6 +124,7 @@ export async function EditorialPageTemplate({
   const page = groupPages(content, group)[slug]
   if (!page) notFound()
   const L = content.labels
+  const ritualHandles = group === "rituals" ? ritualStepHandles(page) : []
 
   const jsonLd =
     group === "journal"
@@ -157,7 +160,16 @@ export async function EditorialPageTemplate({
         </ol>
       </nav>
       <EditorialHero page={page} />
-      <EditorialSections page={page} stepLabel={L.step} discoverLabel={L.discover} />
+      <EditorialSections
+        page={page}
+        stepLabel={L.step}
+        discoverLabel={L.discover}
+        stepsCta={
+          group === "rituals" && ritualHandles.length ? (
+            <AddRitualToBag handles={ritualHandles} ritualSlug={slug} />
+          ) : undefined
+        }
+      />
       <EditorialPartners
         partners={page.partners && (await withSpaSlugs(page.partners))}
         title={L.partnersByCountry}

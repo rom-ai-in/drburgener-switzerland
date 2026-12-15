@@ -18,6 +18,8 @@ import AdvisorLine from "./advisor-line"
 import MobileActions from "./mobile-actions"
 import StickyBar from "../sticky-bar"
 import { useRouter } from "next/navigation"
+import { track, toItem } from "@lib/analytics/track"
+import WishlistHeart from "@modules/wishlist/components/wishlist-heart"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -132,9 +134,40 @@ export default function ProductActions({
       countryCode,
     })
     notifyCartUpdated()
+    track("add_to_cart", {
+      currency: selectedVariant.calculated_price?.currency_code ?? undefined,
+      items: [
+        toItem({
+          handle: product.handle,
+          title: product.title,
+          variant: selectedVariant.title,
+          price: selectedVariant.calculated_price?.calculated_amount,
+          quantity,
+        }),
+      ],
+    })
 
     setIsAdding(false)
   }
+
+  // GA4 view_item : une fois par fiche ouverte (garde-fou double effet dev)
+  const viewTracked = useRef<string | null>(null)
+  useEffect(() => {
+    if (viewTracked.current === product.id) return
+    viewTracked.current = product.id
+    const v = getDefaultVariant(product)
+    track("view_item", {
+      currency: v?.calculated_price?.currency_code ?? undefined,
+      items: [
+        toItem({
+          handle: product.handle,
+          title: product.title,
+          variant: v?.title,
+          price: v?.calculated_price?.calculated_amount,
+        }),
+      ],
+    })
+  }, [product.id])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -219,7 +252,7 @@ export default function ProductActions({
                 !isValidVariant
               }
               variant="primary"
-              className="min-w-0 flex-1"
+              className="min-w-0 flex-1 !px-3 small:!px-8"
               isLoading={isAdding}
               data-testid="add-product-button"
             >
@@ -229,6 +262,16 @@ export default function ProductActions({
                 ? t("common.outOfStock")
                 : t("pdp.addToBag")}
             </Button>
+            <WishlistHeart
+              variant="inline"
+              handle={product.handle}
+              title={product.title}
+              analytics={{
+                price: selectedVariant?.calculated_price?.calculated_amount,
+                currency: selectedVariant?.calculated_price?.currency_code,
+                listName: "pdp",
+              }}
+            />
           </div>
           <AdvisorLine />
         </form>

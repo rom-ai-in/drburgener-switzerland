@@ -26,6 +26,8 @@ const STATIC_PATHS: { path: string; changeFrequency: Freq; priority: number }[] 
   { path: "/returns", changeFrequency: "monthly", priority: 0.4 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/withdrawal", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/legal-notice", changeFrequency: "yearly", priority: 0.3 },
   { path: "/maison", changeFrequency: "monthly", priority: 0.6 },
   { path: "/rituals", changeFrequency: "monthly", priority: 0.7 },
   { path: "/journal", changeFrequency: "weekly", priority: 0.6 },

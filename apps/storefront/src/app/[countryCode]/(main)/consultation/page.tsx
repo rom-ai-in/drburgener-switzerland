@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import { getEditorial } from "@lib/content/editorial"
 import ConsultationQuiz from "@modules/editorial/components/consultation-quiz"
+import { ritualStepHandles } from "@modules/editorial/ritual-handles"
 
 export const dynamic = "force-dynamic"
 
@@ -13,13 +14,18 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function ConsultationPage() {
+export default async function ConsultationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ result?: string | string[] }>
+}) {
+  const { result } = await searchParams
   const { content } = await getEditorial()
   const quiz = content.consultation
   const rituals = Object.fromEntries(
     Object.entries(content.rituals).map(([slug, r]) => [
       slug,
-      { title: r.title, intro: r.intro, hero: r.hero },
+      { title: r.title, intro: r.intro, hero: r.hero, handles: ritualStepHandles(r) },
     ])
   )
   return (
@@ -34,6 +40,7 @@ export default async function ConsultationPage() {
           quiz={quiz}
           rituals={rituals}
           discoverLabel={content.labels.discover}
+          initialResult={typeof result === "string" ? result : undefined}
         />
       </section>
     </div>

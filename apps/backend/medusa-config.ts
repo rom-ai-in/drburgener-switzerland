@@ -47,5 +47,30 @@ module.exports = defineConfig({
       resolve: '@medusajs/medusa/payment',
       options: { providers: paymentProviders },
     },
+    // Déclarations de rétractation (POST /store/drb/withdrawals)
+    { resolve: './src/modules/withdrawal' },
+    /**
+     * E-mails transactionnels (confirmation, expédition, mot de passe,
+     * rétractation, bienvenue, contact) — 10 langues.
+     * Transport : Resend si RESEND_API_KEY, sinon fichiers dans apps/backend/.outbox/.
+     * Le fournisseur local (canal « feed ») reste actif pour le fil de l'admin.
+     */
+    {
+      resolve: '@medusajs/medusa/notification',
+      options: {
+        providers: [
+          {
+            resolve: './src/modules/drb-notification',
+            id: 'drb',
+            options: { channels: ['email'] },
+          },
+          {
+            resolve: '@medusajs/medusa/notification-local',
+            id: 'local',
+            options: { name: 'Local Notification Provider', channels: ['feed'] },
+          },
+        ],
+      },
+    },
   ],
 })

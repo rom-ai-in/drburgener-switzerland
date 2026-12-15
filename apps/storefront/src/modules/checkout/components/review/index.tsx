@@ -10,14 +10,30 @@ import CheckoutExtrasFields, {
 import { useSearchParams } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 import { useT } from "@lib/i18n"
+import {
+  filterSampleOptions,
+  readGift,
+  readSamples,
+  type SampleOption,
+} from "@lib/samples"
+import SamplesChooser from "@modules/cart/components/samples-chooser"
+import GiftOptionField from "@modules/cart/components/gift-option"
+import AdvisorContact from "@modules/common/components/advisor-contact"
 
-const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
+const Review = ({
+  cart,
+  sampleOptions = [],
+}: {
+  cart: HttpTypes.StoreCart
+  sampleOptions?: SampleOption[]
+}) => {
   const t = useT()
   const searchParams = useSearchParams()
   const extras = useCheckoutExtras(cart)
 
   const step = searchParams.get("step")
   const isOpen = step ? step === "review" : true
+  const metadata = (cart.metadata ?? null) as Record<string, unknown> | null
 
   const paidByGiftcard = !!(
     (cart as unknown as Record<string, unknown>)?.gift_cards && ((cart as unknown as Record<string, unknown>)?.gift_cards as unknown[])?.length > 0 && cart?.total === 0
@@ -43,6 +59,20 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           {t("checkout.review")}
         </Heading>
       </div>
+      {isOpen && (cart.items?.length ?? 0) > 0 && (
+        <div className="mb-8 flex flex-col" data-testid="review-extras">
+          <SamplesChooser
+            options={filterSampleOptions(
+              sampleOptions,
+              (cart.items ?? []).map((i) => i.product_handle),
+              readSamples(metadata)
+            )}
+            selected={readSamples(metadata)}
+            defaultOpen={false}
+          />
+          <GiftOptionField gift={readGift(metadata)} />
+        </div>
+      )}
       {isOpen && <CheckoutExtrasFields state={extras} />}
       {isOpen && previousStepsCompleted && (
         <>
@@ -72,6 +102,9 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             onBeforePlaceOrder={extras.flush}
           />
         </>
+      )}
+      {isOpen && (
+        <AdvisorContact variant="compact" className="mt-6 small:hidden" />
       )}
     </div>
   )

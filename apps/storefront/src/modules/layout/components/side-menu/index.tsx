@@ -40,6 +40,7 @@ const RAW_SECTIONS = [
       { labelKey: "nav.side.maison", href: "/maison" },
       { labelKey: "footer.contact", href: "/contact" },
       { labelKey: "nav.account", href: "/account" },
+      { labelKey: "wishlist.title", href: "/wishlist" },
       { labelKey: "nav.cart", href: "/cart" },
     ],
   },
