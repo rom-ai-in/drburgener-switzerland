@@ -11,6 +11,14 @@ type Loader = () => Promise<{ default: EditorialContent }>
 const LOADERS: Record<string, Loader> = {
   en: () => import("./en"),
   fr: () => import("./fr"),
+  de: () => import("./de"),
+  it: () => import("./it"),
+  es: () => import("./es"),
+  pt: () => import("./pt"),
+  ar: () => import("./ar"),
+  zh: () => import("./zh"),
+  ja: () => import("./ja"),
+  ko: () => import("./ko"),
 }
 
 export async function getEditorial(): Promise<{
