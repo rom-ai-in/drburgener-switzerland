@@ -30,6 +30,9 @@ const DESCRIPTION_WEIGHT = 0.9
 const SEMANTIC_LIFT = 0.018
 const SEMANTIC_MAX = 12
 const MULTI_ARM_BONUS = 0.02
+/** top N sémantique qui départage les résultats texte (requête « dans le thème ») */
+const SEMANTIC_CONFIRM_TOP = 5
+const SEMANTIC_CONFIRM_BONUS = 0.05
 
 export type CatalogHit = {
   id: string
@@ -187,14 +190,21 @@ export async function searchCatalog(
     const sorted = [...similarities].sort((a, b) => a - b)
     const noise = sorted[Math.floor(sorted.length / 2)]
     let kept = 0
-    for (const hit of semanticArm.hits) {
+    semanticArm.hits.forEach((hit, rank) => {
       docs.set(hit.id, hit)
       const lift = (hit._rankingScore ?? 0) - noise
-      if (lift < SEMANTIC_LIFT || kept >= SEMANTIC_MAX) continue
+      // Requête « dans le thème » (peau sèche) : tout le catalogue est proche,
+      // le meilleur ne se détache pas du bruit. Il départage alors les
+      // résultats texte qu'il confirme — sans jamais en créer seul.
+      const entry = scores.get(hit.id)
+      if (lift < SEMANTIC_LIFT && entry && lift > 0 && rank < SEMANTIC_CONFIRM_TOP) {
+        entry.best += SEMANTIC_CONFIRM_BONUS * (1 - rank / SEMANTIC_CONFIRM_TOP)
+      }
+      if (lift < SEMANTIC_LIFT || kept >= SEMANTIC_MAX) return
       kept += 1
       // 0.86 (juste au-dessus du bruit) → 1 (très net)
       add(hit.id, 0.86 + Math.min(1, (lift - SEMANTIC_LIFT) / 0.025) * 0.14)
-    }
+    })
   }
 
   const ranked = [...scores.entries()]
