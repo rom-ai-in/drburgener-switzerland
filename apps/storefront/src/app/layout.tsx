@@ -1,6 +1,6 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
-import { cookies } from "next/headers"
+import { resolveLocale } from "@lib/i18n/server"
 import { I18nProvider } from "@lib/i18n"
 import "styles/globals.css"
 
@@ -14,8 +14,7 @@ const RTL_PREFIXES = ["ar"]
 export default async function RootLayout(props: {
   children: React.ReactNode
 }) {
-  const cookieStore = await cookies()
-  const locale = cookieStore.get("_medusa_locale")?.value ?? "en-US"
+  const locale = await resolveLocale()
   const isRTL = RTL_PREFIXES.some((p) => locale.toLowerCase().startsWith(p))
 
   return (
@@ -33,7 +32,7 @@ export default async function RootLayout(props: {
             honour the visitor's locale cookie — RTL for Arabic, correct lang tag. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var m=document.cookie.match(/(?:^|; )_medusa_locale=([^;]+)/);var l=m?decodeURIComponent(m[1]):'en-US';var e=document.documentElement;e.lang=l;e.dir=(l.toLowerCase().indexOf('ar')===0)?'rtl':'ltr';}catch(x){}})();`,
+            __html: `(function(){try{var m=document.cookie.match(/(?:^|; )_medusa_locale=([^;]+)/);if(!m)return;var l=decodeURIComponent(m[1]);var e=document.documentElement;e.lang=l;e.dir=(l.toLowerCase().indexOf('ar')===0)?'rtl':'ltr';}catch(x){}})();`,
           }}
         />
         {/* Sans JS (ou IO indisponible) : le système de scroll-reveal ne doit

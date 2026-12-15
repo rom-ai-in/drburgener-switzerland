@@ -9,6 +9,7 @@ import X from "@modules/common/icons/x"
 import { getProductPrice } from "@lib/util/get-product-price"
 import OptionSelect from "./option-select"
 import { HttpTypes } from "@medusajs/types"
+import { useT } from "@lib/i18n"
 import { isSimpleProduct } from "@lib/util/product"
 
 type MobileActionsProps = {
@@ -40,6 +41,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
     product: product,
     variantId: variant?.id,
   })
+
+  const t = useT()
 
   const selectedPrice = useMemo(() => {
     if (!price) {
@@ -126,10 +129,10 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                 data-testid="mobile-cart-button"
               >
                 {!variant
-                  ? "Select variant"
+                  ? t("common.selectVariant")
                   : !inStock
-                  ? "Out of stock"
-                  : "Add to cart"}
+                  ? t("common.outOfStock")
+                  : t("pdp.addToBag")}
               </Button>
             </div>
           </div>
