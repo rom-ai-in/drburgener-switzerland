@@ -1,6 +1,6 @@
 "use client"
 
-import { Heading, Text, clx } from "@modules/common/components/ui"
+import { Heading, clx } from "@modules/common/components/ui"
 
 import PaymentButton from "../payment-button"
 import CheckoutExtrasFields, {
@@ -46,13 +46,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
       {isOpen && <CheckoutExtrasFields state={extras} />}
       {isOpen && previousStepsCompleted && (
         <>
-          <div className="mb-6 w-full">
-            <div className="w-full">
-              <Text className="t-label mb-2">
-                {t("checkout.legalNotice")}
-              </Text>
-            </div>
-          </div>
+          {/* mention légale remplacée par la case CGV obligatoire (checkout-extras) */}
           {!extras.isValid && (
             <p
               id={CHECKOUT_EXTRAS_BLOCKED_REASON_ID}

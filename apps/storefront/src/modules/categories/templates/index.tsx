@@ -2,10 +2,13 @@ import { catName } from "@lib/i18n/core"
 import { getServerT } from "@lib/i18n/server"
 import { notFound } from "next/navigation"
 
+import { getCategoryCopy } from "@lib/content/category-copy"
+
 import { getCatalogMap } from "@lib/data/catalog-map"
 import { Universe, universeOf, universeHref } from "@lib/catalog/universes"
 import Breadcrumbs, { Crumb } from "@modules/catalog/components/breadcrumbs"
 import CategoryRail from "@modules/catalog/components/category-rail"
+import CategorySeo from "@modules/categories/components/category-seo"
 import ContinueExploring from "@modules/catalog/components/continue-exploring"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import SortSelect from "@modules/store/components/sort-select"
@@ -20,7 +23,8 @@ import { SortOptions } from "@lib/util/sort-products"
  *  3. carrousel des catégories sœurs (tuiles visuelles, courante en or) ;
  *  4. barre collante : nombre de créations + tri (jamais de prix) ;
  *  5. grille ratio naturel + pagination ;
- *  6. suite : vous aimerez aussi · récemment consultés · autres univers ·
+ *  6. bloc éditorial SEO (textes du site d'origine, ×10 langues) ;
+ *  7. suite : vous aimerez aussi · récemment consultés · autres univers ·
  *     services de la maison.
  */
 export default async function CategoryTemplate({
@@ -38,7 +42,11 @@ export default async function CategoryTemplate({
 }) {
   if (!category || !countryCode) notFound()
 
-  const [t, map] = await Promise.all([getServerT(), getCatalogMap()])
+  const [t, map, copy] = await Promise.all([
+    getServerT(),
+    getCatalogMap(),
+    getCategoryCopy(category.handle),
+  ])
   const pageNumber = page ? parseInt(page) : 1
 
   // univers éditorial ; une catégorie à enfants (arborescence Medusa) devient
@@ -85,6 +93,10 @@ export default async function CategoryTemplate({
   const count =
     map.get(category.handle)?.count ?? category.products?.length ?? 0
 
+  // accroche : texte maison localisé, sinon description Medusa (non traduite)
+  const intro = copy?.intro || category.description
+  const seoBody = copy?.body?.filter(Boolean) ?? []
+
   return (
     <div data-testid="category-container">
       <div className="content-container">
@@ -101,8 +113,13 @@ export default async function CategoryTemplate({
             <h1 className="mt-4 t-page-title" data-testid="category-page-title">
               {title}
             </h1>
-            {category.description && (
-              <p className="mt-5 max-w-2xl t-body">{category.description}</p>
+            {intro && (
+              <p
+                className="mt-5 max-w-2xl t-body"
+                data-testid="category-intro"
+              >
+                {intro}
+              </p>
             )}
           </div>
         </header>
@@ -143,6 +160,18 @@ export default async function CategoryTemplate({
           </div>
         </div>
       </div>
+
+      {seoBody.length > 0 && (
+        <div className="content-container">
+          <CategorySeo
+            eyebrow={t("plp.seo.eyebrow")}
+            title={title}
+            paragraphs={seoBody}
+            moreLabel={t("plp.seo.more")}
+            lessLabel={t("plp.seo.less")}
+          />
+        </div>
+      )}
 
       <div className="content-container">
         <ContinueExploring

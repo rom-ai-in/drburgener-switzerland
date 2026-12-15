@@ -6,6 +6,10 @@ import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@lib/util/sort-products"
 import { catName } from "@lib/i18n/core"
 import { getServerT } from "@lib/i18n/server"
+import {
+  getCategoryCopy,
+  toMetaDescription,
+} from "@lib/content/category-copy"
 import { parseOptionValueIds } from "@lib/util/product-option-filters"
 
 type Props = {
@@ -23,12 +27,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
   try {
     const productCategory = await getCategoryByHandle(params.category)
-    const t = await getServerT()
+    const [t, copy] = await Promise.all([
+      getServerT(),
+      getCategoryCopy(productCategory.handle),
+    ])
     const catTitle = catName(t, productCategory)
 
     const title = `${catTitle} | Dr Burgener Switzerland`
 
     const description =
+      (copy?.intro && toMetaDescription(copy.intro)) ||
       productCategory.description ||
       `${catTitle} — Swiss longevity skincare by Dr Burgener.`
 
