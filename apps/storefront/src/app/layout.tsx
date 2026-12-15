@@ -50,7 +50,7 @@ export default async function RootLayout(props: {
           </style>
         </noscript>
       </head>
-      <body className="bg-ivory text-ink font-sans antialiased">
+      <body className="bg-ivory-paper text-ink font-sans antialiased">
         <Suspense fallback={null}>
           <NavigationProgress />
         </Suspense>

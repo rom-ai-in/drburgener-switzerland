@@ -139,7 +139,7 @@ export default async function CategoryTemplate({
       {/* barre collante sous le header (compte + tri), limitée à la grille :
           elle se retire avec les produits, jamais par-dessus la suite */}
       <div>
-        <div className="sticky top-[104px] z-subnav border-y border-hairline bg-ivory/95 backdrop-blur-sm">
+        <div className="sticky top-[104px] z-subnav border-y border-hairline bg-ivory-paper/95 backdrop-blur-sm">
           <div className="content-container flex h-14 items-center justify-between gap-4">
             <p className="t-label" data-testid="category-count">
               {t("store.productsCount", { count })}

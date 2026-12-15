@@ -370,7 +370,7 @@ export default async function Nav() {
       />
 
       {/* ── Header ── */}
-      <header className="relative border-b border-hairline bg-ivory/95 backdrop-blur-md">
+      <header className="relative border-b border-hairline bg-ivory-paper/95 backdrop-blur-md">
         <div className="content-container grid h-[72px] grid-cols-[1fr_auto_1fr] items-center">
           {/* Left: menu mobile / méga-nav desktop */}
           <div className="flex items-center">
