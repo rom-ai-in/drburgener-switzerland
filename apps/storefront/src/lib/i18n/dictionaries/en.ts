@@ -253,7 +253,7 @@ const en: Record<string, string> = {
   "footer.services.consultation": "Personalised consultations",
   "footer.services.consultationCopy": "Online consultations with our professionals included for purchases over CHF 3,000",
   "footer.services.samples": "Complimentary samples",
-  "footer.services.samplesCopy": "For orders over CHF 1,000",
+  "footer.services.samplesCopy": "Choose 2 with every order",
   "footer.follow": "Follow the maison",
   "home.founder.eyebrow": "A word from our founder",
   "home.founder.title": "Understanding the skin to care for it better",

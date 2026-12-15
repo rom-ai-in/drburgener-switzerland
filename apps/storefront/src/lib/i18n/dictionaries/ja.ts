@@ -253,7 +253,7 @@ const ja: Record<string, string> = {
   "footer.services.consultation": "パーソナルカウンセリング",
   "footer.services.consultationCopy": "CHF 3,000以上のご購入で専門スタッフによるオンラインカウンセリング付き",
   "footer.services.samples": "サンプルのプレゼント",
-  "footer.services.samplesCopy": "CHF 1,000以上のご注文",
+  "footer.services.samplesCopy": "すべてのご注文に2点をお選びいただけます",
   "footer.follow": "メゾンをフォロー",
   "home.founder.eyebrow": "創業者からのメッセージ",
   "home.founder.title": "肌を理解し、より良くケアするために",

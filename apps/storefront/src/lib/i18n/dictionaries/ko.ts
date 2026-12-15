@@ -253,7 +253,7 @@ const ko: Record<string, string> = {
   "footer.services.consultation": "맞춤 상담",
   "footer.services.consultationCopy": "CHF 3,000 이상 구매 시 전문가 온라인 상담 포함",
   "footer.services.samples": "증정 샘플",
-  "footer.services.samplesCopy": "CHF 1,000 이상 주문 시",
+  "footer.services.samplesCopy": "모든 주문 시 2종 선택",
   "footer.follow": "메종 팔로우",
   "home.founder.eyebrow": "창립자의 메시지",
   "home.founder.title": "피부를 이해해야 더 잘 돌볼 수 있습니다",

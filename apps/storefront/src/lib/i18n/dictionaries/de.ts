@@ -253,7 +253,7 @@ const de: Record<string, string> = {
   "footer.services.consultation": "Persönliche Beratung",
   "footer.services.consultationCopy": "Online-Beratung durch unsere Fachleute inklusive bei Einkäufen ab CHF 3’000",
   "footer.services.samples": "Geschenkte Proben",
-  "footer.services.samplesCopy": "Für Bestellungen ab CHF 1’000",
+  "footer.services.samplesCopy": "2 nach Wahl zu jeder Bestellung",
   "footer.follow": "Dem Haus folgen",
   "home.founder.eyebrow": "Ein Wort unserer Gründerin",
   "home.founder.title": "Die Haut verstehen, um sie besser zu pflegen",

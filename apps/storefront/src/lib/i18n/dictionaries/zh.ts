@@ -253,7 +253,7 @@ const zh: Record<string, string> = {
   "footer.services.consultation": "个性化咨询",
   "footer.services.consultationCopy": "消费满 CHF 3,000 即享专业顾问在线咨询",
   "footer.services.samples": "赠送小样",
-  "footer.services.samplesCopy": "订单满 CHF 1,000",
+  "footer.services.samplesCopy": "每笔订单自选 2 份",
   "footer.follow": "关注品牌",
   "home.founder.eyebrow": "创始人寄语",
   "home.founder.title": "了解肌肤，方能更好地呵护",

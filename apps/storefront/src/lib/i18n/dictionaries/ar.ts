@@ -253,7 +253,7 @@ const ar: Record<string, string> = {
   "footer.services.consultation": "استشارات مخصّصة",
   "footer.services.consultationCopy": "استشارات عبر الإنترنت مع خبرائنا مشمولة للمشتريات التي تتجاوز 3000 فرنك سويسري",
   "footer.services.samples": "عيّنات مُهداة",
-  "footer.services.samplesCopy": "للطلبات التي تتجاوز 1000 فرنك سويسري",
+  "footer.services.samplesCopy": "عيّنتان من اختياركم مع كل طلب",
   "footer.follow": "تابعي الدار",
   "home.founder.eyebrow": "كلمة من مؤسِّستنا",
   "home.founder.title": "فهم البشرة للعناية بها على نحو أفضل",

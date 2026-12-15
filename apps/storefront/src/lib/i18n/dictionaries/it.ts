@@ -253,7 +253,7 @@ const it: Record<string, string> = {
   "footer.services.consultation": "Consulenze personalizzate",
   "footer.services.consultationCopy": "Consulenze online con i nostri professionisti incluse per acquisti superiori a CHF 3’000",
   "footer.services.samples": "Campioni omaggio",
-  "footer.services.samplesCopy": "Per ordini superiori a CHF 1’000",
+  "footer.services.samplesCopy": "2 a scelta con ogni ordine",
   "footer.follow": "Seguite la maison",
   "home.founder.eyebrow": "La parola della fondatrice",
   "home.founder.title": "Comprendere la pelle per prendersene cura al meglio",
