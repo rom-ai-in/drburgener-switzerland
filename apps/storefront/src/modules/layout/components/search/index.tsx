@@ -15,6 +15,7 @@ import {
 
 import useSearchSettled from "@lib/hooks/use-search-settled"
 import useToggleState from "@lib/hooks/use-toggle-state"
+import { useT } from "@lib/i18n"
 import { PRODUCT_INDEX_NAME, searchClient } from "@lib/search-client"
 import SearchDrawer from "./drawer"
 import SearchHit, { ProductHit } from "./hit"
@@ -23,6 +24,7 @@ const HITS_PER_PAGE = 12
 const DEBOUNCE_MS = 250
 
 const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
+  const t = useT()
   const timer = useRef<number | undefined>(undefined)
 
   const queryHook = useCallback(
@@ -57,8 +59,8 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
             setInputValue(event.target.value)
             refine(event.target.value)
           }}
-          placeholder="Search products"
-          aria-label="Search products"
+          placeholder={t("search.placeholder")}
+          aria-label={t("search.button")}
           autoFocus
           className="w-full bg-transparent py-5 text-[0.9rem] text-ink outline-none placeholder:text-ink-muted"
           data-testid="search-input"
@@ -115,6 +117,7 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
 }
 
 const Search = () => {
+  const t = useT()
   const { state: isOpen, open, close } = useToggleState()
   const { countryCode } = useParams<{ countryCode: string }>()
 
@@ -127,7 +130,7 @@ const Search = () => {
           event.preventDefault()
           open()
         }}
-        aria-label="Search products"
+        aria-label={t("search.button")}
         className="flex items-center text-ink-soft transition-colors duration-200 hover:text-gold-deep"
         data-testid="nav-search-button"
       >
